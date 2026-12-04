@@ -139,9 +139,9 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -.01em; margin: 0; }
 }
 .btn-grad {
   width: 100%; background: var(--grad); color: #fff;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 10px 40px -10px rgba(204, 49, 139, .7);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 10px 40px -10px rgba(227, 33, 28, .6);
 }
-.btn-grad:hover { transform: translateY(-1px); filter: brightness(1.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 14px 50px -10px rgba(204, 49, 139, .9); }
+.btn-grad:hover { transform: translateY(-1px); filter: brightness(1.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 14px 50px -10px rgba(227, 33, 28, .8); }
 .btn-dark { background: var(--bg); color: #fff; }
 .btn-dark:hover { transform: translateY(-1px); background: #000; }
 .btn:focus-visible, .filter:focus-visible, input:focus-visible, .pill-cta:focus-visible { outline: 2px solid var(--pink-glow); outline-offset: 3px; }
@@ -293,7 +293,7 @@ a.vcard:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   height: 44px; font-size: 12px; margin-top: 4px; width: 100%;
   background: rgba(255,255,255,.04); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-2);
 }
-.card .btn:hover { background: var(--grad); box-shadow: 0 10px 34px -12px rgba(204, 49, 139, .8); }
+.card .btn:hover { background: var(--grad); box-shadow: 0 10px 34px -12px rgba(227, 33, 28, .7); }
 /* checklist "Me candidatei" */
 .card-acoes { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
 .card-acoes .btn { margin-top: 0; }
@@ -394,7 +394,7 @@ a.vcard:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 @media (max-width: 640px) { .btn-grad { font-size: 12px; padding: 0 16px; } }
 
 /* ---------- HERO estilo pôster ---------- */
-:root { --cond: "Anton", "Bebas Neue", Impact, "Arial Narrow", sans-serif; }
+:root { --spray: "Sedgwick Ave Display", "Permanent Marker", cursive; --cond: "Anton", "Bebas Neue", Impact, "Arial Narrow", sans-serif; }
 .hero-sticky { display: block; padding: 0; }
 .hero-nomes {
   position: absolute; z-index: 1; left: 0; right: 0; top: 74px; margin: 0; padding: 0 clamp(20px, 5vw, 72px);
@@ -580,3 +580,21 @@ a.vcard:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .poster-vermelho, .poster .poster-spray { animation: none; } }
 
 .brand-ico { width: 26px; height: 26px; border-radius: 7px; display: block; }
+
+/* ===== mesma fonte de spray da capa em títulos e botões ===== */
+.todas h2, .cartao-head h2, .como h2, .final h2, .section-head h2,
+.step h3, .step-n, .vcard .top-n {
+  font-family: var(--spray); font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; line-height: .95;
+}
+.todas h2, .cartao-head h2, .como h2, .final h2, .section-head h2 { font-size: clamp(34px, 5vw, 66px); }
+.step h3 { font-size: 30px; }
+.step-n, .vcard .top-n { color: var(--pink-glow); }
+.btn, .pill-cta, .filter {
+  font-family: var(--spray); font-weight: 400; text-transform: uppercase; letter-spacing: .02em;
+}
+.btn { font-size: 19px; line-height: 1; }
+.pill-cta { font-size: 15px; padding: 7px 14px; }
+.filter { font-size: 16px; }
+.check span:last-child { font-family: var(--spray); font-size: 16px; text-transform: uppercase; font-weight: 400; letter-spacing: .02em; }
+.card .btn { font-size: 17px; }
+@media (max-width: 640px) { .btn-grad { font-size: 17px; } }
