@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-04T09:00:20-03:00",
+  "atualizadoEm": "2026-12-04T09:04:43-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -820,18 +820,6 @@ window.VAGAS_DATA = {
       "agencia": ""
     },
     {
-      "vaga": "Designer Pleno | Motion Designer (Remoto)",
-      "empresa": "VML",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4494211233/",
-      "obs": "LinkedIn. Foco em motion (After Effects). Também anunciada pela WPP.",
-      "tipo": "Designer Pleno",
-      "publicada": "2026-12-02",
-      "agencia": "Grande"
-    },
-    {
       "vaga": "Designer de Branding Sênior",
       "empresa": "SuperFrete",
       "local": "Brasil – Remoto",
@@ -986,18 +974,6 @@ window.VAGAS_DATA = {
       "tipo": "Designer Gráfico",
       "publicada": null,
       "agencia": "Grande"
-    },
-    {
-      "vaga": "Motion Designer",
-      "empresa": "P3K Comunicação",
-      "local": "São Paulo – Híbrido",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://trampos.co/oportunidades/775144",
-      "obs": "Trampos e LinkedIn. Agência associada ao Sinapro-SP. Animação para campanhas, redes sociais e apresentações.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-16",
-      "agencia": "Pequena"
     }
   ]
 };

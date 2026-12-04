@@ -82,7 +82,8 @@ def main():
         if not titulo:
             continue
         # vagas encerradas ficam só na planilha (histórico); InfoJobs não entra no site
-        if texto(r[4]) == "Encerrada" or "infojobs.com.br" in (link(r[5]) or ""):
+        # Motion Designer não entra (pedido da Nanda em 04/12)
+        if texto(r[4]) == "Encerrada" or "infojobs.com.br" in (link(r[5]) or "") or "motion designer" in titulo.lower():
             continue
         vagas.append({
             "vaga": titulo,
