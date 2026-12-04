@@ -31,8 +31,16 @@
   var isRemoto = function (v) { return /remoto|home office/i.test(v.local); };
   var isSP = function (v) { return /^são paulo/i.test(v.local); };
 
+  // prioridade: agências (grande, média, pequena) antes das outras empresas
+  var PORTE = { "Grande": 0, "Média": 1, "Pequena": 2 };
+  var rankAg = function (v) { return v.agencia in PORTE ? PORTE[v.agencia] : 3; };
+  var isAgencia = function (v) { return rankAg(v) < 3; };
   vagas.sort(function (a, b) {
+    var g = (isAgencia(a) ? 0 : 1) - (isAgencia(b) ? 0 : 1);
+    if (g) return g;
     var r = (RANK[a.aderencia] ?? 1) - (RANK[b.aderencia] ?? 1);
+    if (r) return r;
+    r = rankAg(a) - rankAg(b);
     if (r) return r;
     return (b.publicada || "").localeCompare(a.publicada || "");
   });
@@ -84,14 +92,14 @@
   requestAnimationFrame(function () { setTimeout(progresso, 300); });
 
   // ---- destaques (cards do carrossel dentro do cartão) ----
-  var top = vagas.filter(function (v) { return v.aderencia === "Alta"; }).slice(0, 8);
+  var top = vagas.filter(function (v) { return v.aderencia === "Alta"; }).slice(0, 8); // já vem com as agências na frente
   $("carrossel-trilho").innerHTML = top.map(function (v, i) {
     var url = safeUrl(v.link);
     var tag = url ? '<a class="vcard" href="' + esc(url) + '" target="_blank" rel="noopener">' : '<article class="vcard">';
     return tag +
       '<span class="top-n">.' + String(i + 1).padStart(2, "0") + "</span>" +
       "<h3>" + esc(v.vaga) + "</h3>" +
-      '<p class="meta">' + esc(v.empresa) + " · " + esc(v.local) + (v.publicada ? " · " + ddmm(v.publicada) : "") + "</p>" +
+      '<p class="meta">' + (isAgencia(v) ? '<b class="ag">Agência ' + esc(v.agencia.toLowerCase()) + "</b> · " : "") + esc(v.empresa) + " · " + esc(v.local) + (v.publicada ? " · " + ddmm(v.publicada) : "") + "</p>" +
       (v.obs ? '<p class="obs">' + esc(v.obs) + "</p>" : '<p class="obs"></p>') +
       (url ? '<span class="pill-cta">Abrir vaga ↗</span></a>' : "</article>");
   }).join("");
@@ -107,6 +115,7 @@
     designer: function (v) { return !isDA(v); },
     sp: isSP,
     remoto: isRemoto,
+    agencias: isAgencia,
     pendentes: function (v) { return !candidatei(v); },
     candidatei: candidatei
   };
@@ -120,6 +129,7 @@
       '<div class="card-top"><div class="tags">' +
         '<span class="tag ' + classe + '">' + esc(v.aderencia) + "</span>" +
         (isNova(v) ? '<span class="tag nova">Nova</span>' : "") +
+        (isAgencia(v) ? '<span class="tag agencia">Agência ' + esc(v.agencia.toLowerCase()) + "</span>" : "") +
       "</div>" +
       '<span class="status' + (feito || marcou ? " feito" : "") + '">' + esc(marcou ? "Candidatei ✓" : v.status) + "</span></div>" +
       "<h3>" + esc(v.vaga) + "</h3>" +

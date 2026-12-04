@@ -8,7 +8,7 @@ Uso:
 `leitura.json` é o resultado de um `readCells` da aba "Vagas" (A1:I...),
 com o objeto "rows" (linhas numeradas) dentro de "value" ou na raiz.
 A primeira linha é o cabeçalho:
-Vaga | Empresa | Local e modalidade | Aderência | Status | Link | Observações | Tipo | Publicada em
+Vaga | Empresa | Local e modalidade | Aderência | Status | Link | Observações | Tipo | Publicada em | Agência (porte)
 """
 import csv
 import json
@@ -77,7 +77,7 @@ def main():
     for n in numeros:
         if n == 1:
             continue  # cabeçalho
-        r = list(rows[str(n)]) + [None] * 9
+        r = list(rows[str(n)]) + [None] * 10
         titulo = texto(r[0])
         if not titulo:
             continue
@@ -91,6 +91,7 @@ def main():
             "obs": texto(r[6]),
             "tipo": texto(r[7]),
             "publicada": data_iso(r[8]),
+            "agencia": texto(r[9]),  # Grande, Média, Pequena ou vazio (não é agência)
         })
 
     agora = datetime.now(TZ_SP).strftime("%Y-%m-%dT%H:%M:%S-03:00")
@@ -104,11 +105,11 @@ def main():
     csv_path = os.path.join(os.path.dirname(destino) or ".", "vagas.csv")
     with open(csv_path, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["Vaga", "Empresa", "Local e modalidade", "Aderência", "Status", "Link", "Observações", "Tipo", "Publicada em"])
+        w.writerow(["Vaga", "Empresa", "Local e modalidade", "Aderência", "Status", "Link", "Observações", "Tipo", "Publicada em", "Agência (porte)"])
         for v in vagas:
             d = v["publicada"]
             w.writerow([v["vaga"], v["empresa"], v["local"], v["aderencia"], v["status"], v["link"], v["obs"], v["tipo"],
-                        f"{d[8:10]}/{d[5:7]}/{d[0:4]}" if d else ""])
+                        f"{d[8:10]}/{d[5:7]}/{d[0:4]}" if d else "", v["agencia"]])
     print(f"{len(vagas)} vagas gravadas em {destino} e {csv_path} ({agora})")
 
 

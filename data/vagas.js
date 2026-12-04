@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-04T06:57:43-03:00",
+  "atualizadoEm": "2026-12-04T08:32:16-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -12,7 +12,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4492640189/",
       "obs": "CLT, remoto. Candidatura simplificada. O LinkedIn indica que seu perfil corresponde bem. Agência de live marketing (Red Bull, adidas, Netflix).",
       "tipo": "Diretor de Arte Júnior",
-      "publicada": "2026-11-23"
+      "publicada": "2026-11-23",
+      "agencia": "Média"
     },
     {
       "vaga": "Pessoa Diretora de Arte Jr",
@@ -23,7 +24,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4490475775/",
       "obs": "Tempo integral. Candidatura pelo site da empresa. 3 conexões suas trabalham lá.",
       "tipo": "Diretor de Arte Júnior",
-      "publicada": "2026-11-17"
+      "publicada": "2026-11-17",
+      "agencia": "Grande"
     },
     {
       "vaga": "Diretor de Arte Digital",
@@ -34,7 +36,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4490817570/",
       "obs": "Contrato (não CLT). Pede KV e geração de imagem e vídeo com IA. Nível não informado. O LinkedIn indica boa correspondência.",
       "tipo": "Diretor de Arte",
-      "publicada": "2026-11-18"
+      "publicada": "2026-11-18",
+      "agencia": "Pequena"
     },
     {
       "vaga": "IA Creator",
@@ -45,7 +48,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4490811892/",
       "obs": "Contrato (não CLT). Criação de imagens e vídeos com IA.",
       "tipo": "Criação com IA",
-      "publicada": "2026-11-18"
+      "publicada": "2026-11-18",
+      "agencia": "Pequena"
     },
     {
       "vaga": "Designer gráfico",
@@ -56,7 +60,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4492627199/",
       "obs": "Tempo integral. Peças para campanhas publicitárias, redes sociais e e-mail.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23"
+      "publicada": "2026-11-23",
+      "agencia": ""
     },
     {
       "vaga": "Designer",
@@ -67,7 +72,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4484476829/",
       "obs": "Agência global. Tempo integral.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-19"
+      "publicada": "2026-11-19",
+      "agencia": "Grande"
     },
     {
       "vaga": "Diretor(a) de Arte Jr (Freela)",
@@ -78,7 +84,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4489982902/",
       "obs": "Temporário (freela). Candidatura simplificada.",
       "tipo": "Diretor de Arte Júnior",
-      "publicada": "2026-11-16"
+      "publicada": "2026-11-16",
+      "agencia": "Grande"
     },
     {
       "vaga": "Diretor(a) de Arte Jr. (Conteúdo) – Freela",
@@ -89,7 +96,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4488998043/",
       "obs": "Freela de conteúdo. Candidatura simplificada.",
       "tipo": "Diretor de Arte Júnior",
-      "publicada": "2026-11-16"
+      "publicada": "2026-11-16",
+      "agencia": "Grande"
     },
     {
       "vaga": "Designer & Art Director (Remote)",
@@ -100,7 +108,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4487415241/",
       "obs": "Para operação americana (Farmers). Inglês provavelmente exigido. Candidatura simplificada.",
       "tipo": "Diretor de Arte",
-      "publicada": "2026-11-16"
+      "publicada": "2026-11-16",
+      "agencia": ""
     },
     {
       "vaga": "Banco de Talentos – Profissionais de Criação",
@@ -111,7 +120,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4300405994/",
       "obs": "Banco de talentos, não é uma vaga aberta.",
       "tipo": "Banco de talentos",
-      "publicada": null
+      "publicada": null,
+      "agencia": "Grande"
     },
     {
       "vaga": "Designer Gráfico / Bilíngue (espanhol)",
@@ -122,7 +132,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4492974759/",
       "obs": "Adaptação de campanhas de marca conhecida. Exige espanhol. Candidatura simplificada.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-20"
+      "publicada": "2026-11-20",
+      "agencia": "Média"
     },
     {
       "vaga": "Designer Integrado Júnior",
@@ -133,7 +144,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4491454335/",
       "obs": "Agência in-house. Nível júnior.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-18"
+      "publicada": "2026-11-18",
+      "agencia": "Grande"
     },
     {
       "vaga": "Designer Gráfico – Casa & Decoração",
@@ -144,7 +156,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4492445602/",
       "obs": "Marcas Buba, Buba Care e Mart.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-19"
+      "publicada": "2026-11-19",
+      "agencia": ""
     },
     {
       "vaga": "Analista de Design Jr – Jd Paulista",
@@ -155,7 +168,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4491770530/",
       "obs": "Varejo. Nível júnior.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-18"
+      "publicada": "2026-11-18",
+      "agencia": ""
     },
     {
       "vaga": "Analista de Comunicação Visual – Automotivo",
@@ -166,7 +180,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4492766070/",
       "obs": "Comunicação visual para o setor automotivo.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-20"
+      "publicada": "2026-11-20",
+      "agencia": ""
     },
     {
       "vaga": "Designer",
@@ -177,7 +192,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4489632752/",
       "obs": "Tempo integral. Hub de soluções de comunicação.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-16"
+      "publicada": "2026-11-16",
+      "agencia": "Pequena"
     },
     {
       "vaga": "Designer Sênior",
@@ -188,7 +204,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4489943401/",
       "obs": "Nível sênior, compatível com seu cargo na Ar Propaganda. Setor de educação.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-16"
+      "publicada": "2026-11-16",
+      "agencia": ""
     },
     {
       "vaga": "Graphic Designer – Ecommerce",
@@ -199,7 +216,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4481103125/",
       "obs": "US$ 2.500/mês. Empresa americana, horário da costa leste dos EUA. Inglês provavelmente exigido. Candidatura simplificada.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-19"
+      "publicada": "2026-11-19",
+      "agencia": ""
     },
     {
       "vaga": "Designer Pleno – Queensberry Incentivos (BeFly)",
@@ -210,7 +228,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4481597358/",
       "obs": "Você já se candidatou a esta vaga.",
       "tipo": "Designer Gráfico",
-      "publicada": null
+      "publicada": null,
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico",
@@ -221,7 +240,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4491544993/",
       "obs": "PJ, R$ 2.000 a 3.500/mês. Mercado imobiliário.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-17"
+      "publicada": "2026-11-17",
+      "agencia": ""
     },
     {
       "vaga": "Designer Junior",
@@ -232,7 +252,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4490486259/",
       "obs": "ONG, Bom Retiro. Nível júnior.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-17"
+      "publicada": "2026-11-17",
+      "agencia": ""
     },
     {
       "vaga": "Designer Sênior (100% remoto)",
@@ -243,7 +264,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4490167566/",
       "obs": "Pede forte experiência em FMCG e embalagem.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-17"
+      "publicada": "2026-11-17",
+      "agencia": ""
     },
     {
       "vaga": "Designer gráfico",
@@ -254,7 +276,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4492337072/",
       "obs": "PJ, R$ 2.000 inicial.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-22"
+      "publicada": "2026-11-22",
+      "agencia": ""
     },
     {
       "vaga": "Designer Digital – Bibliotequinha",
@@ -265,7 +288,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4492540001/",
       "obs": "Selo de livros infantis.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-19"
+      "publicada": "2026-11-19",
+      "agencia": ""
     },
     {
       "vaga": "Designer Digital Pleno",
@@ -276,7 +300,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4493643663/",
       "obs": "Nível pleno, remoto. Publicada há poucas horas.",
       "tipo": "Designer Pleno",
-      "publicada": "2026-11-23"
+      "publicada": "2026-11-23",
+      "agencia": ""
     },
     {
       "vaga": "Analista de Criação Sênior",
@@ -287,7 +312,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4490812839/",
       "obs": "Nível sênior, criação.",
       "tipo": "Designer Sênior",
-      "publicada": "2026-11-18"
+      "publicada": "2026-11-18",
+      "agencia": ""
     },
     {
       "vaga": "Analista Criação Pleno (+BIG5)",
@@ -298,7 +324,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4487187356/",
       "obs": "Marca de beleza, combina com seu portfólio de cosméticos e perfumes.",
       "tipo": "Designer Pleno",
-      "publicada": "2026-11-09"
+      "publicada": "2026-11-09",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico Pleno",
@@ -309,7 +336,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4492048493/",
       "obs": "Consultoria de recrutamento, empresa contratante não informada.",
       "tipo": "Designer Pleno",
-      "publicada": "2026-11-18"
+      "publicada": "2026-11-18",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico",
@@ -320,7 +348,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4491041364/",
       "obs": "Consultoria de recrutamento. Nível não informado.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-16"
+      "publicada": "2026-11-16",
+      "agencia": ""
     },
     {
       "vaga": "Analista de Criação Pl.",
@@ -331,7 +360,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4489654812/",
       "obs": "Nível pleno, terceiro setor.",
       "tipo": "Designer Pleno",
-      "publicada": "2026-11-16"
+      "publicada": "2026-11-16",
+      "agencia": ""
     },
     {
       "vaga": "Senior Designer",
@@ -342,7 +372,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4491198668/",
       "obs": "Nível sênior. Vaga em inglês, provável exigência de idioma.",
       "tipo": "Designer Sênior",
-      "publicada": "2026-11-17"
+      "publicada": "2026-11-17",
+      "agencia": "Grande"
     },
     {
       "vaga": "Especialista em Design Gráfico e Visual",
@@ -353,7 +384,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4481107326/",
       "obs": "Exige inglês avançado.",
       "tipo": "Designer Sênior",
-      "publicada": "2026-11-16"
+      "publicada": "2026-11-16",
+      "agencia": "Grande"
     },
     {
       "vaga": "Senior Brand Designer",
@@ -364,7 +396,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4456292874/",
       "obs": "Foco em branding, empresa de tecnologia industrial.",
       "tipo": "Designer Sênior",
-      "publicada": "2026-11-16"
+      "publicada": "2026-11-16",
+      "agencia": ""
     },
     {
       "vaga": "Especialista de Branding",
@@ -375,7 +408,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4489068159/",
       "obs": "Mais branding que campanha.",
       "tipo": "Designer Sênior",
-      "publicada": "2026-11-16"
+      "publicada": "2026-11-16",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico",
@@ -386,7 +420,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4493940386/",
       "obs": "Tempo integral. KVs, campanhas, social, e-commerce, OOH, PDV e CRM das marcas Mash e She; diferencial em fitness/wellness. Candidatura pelo site da empresa.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23"
+      "publicada": "2026-11-23",
+      "agencia": ""
     },
     {
       "vaga": "Designer (360°)",
@@ -397,7 +432,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4493910895/",
       "obs": "Designer 360°: CRM, e-mail marketing, redes sociais e campanhas. Exige inglês intermediário/avançado. Desejável IA no processo criativo.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23"
+      "publicada": "2026-11-23",
+      "agencia": ""
     },
     {
       "vaga": "Brand Designer Jr",
@@ -408,7 +444,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4492652948/",
       "obs": "Branding + web: pede WordPress/Elementor, CSS e noções de HTML. Empresa B2B/SaaS. Nível júnior.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23"
+      "publicada": "2026-11-23",
+      "agencia": ""
     },
     {
       "vaga": "AI Content Creator (Video & Graphic Design)",
@@ -419,7 +456,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4489029406/",
       "obs": "Meio período (20h/semana), contrato de longo prazo (não CLT), horário EST. Cliente americano de produtos pet (Amazon): imagem e vídeo com IA. Vaga em inglês, idioma provavelmente exigido.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23"
+      "publicada": "2026-11-23",
+      "agencia": ""
     },
     {
       "vaga": "FBS – Print & Design Specialist",
@@ -430,7 +468,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4483408060/",
       "obs": "Peças impressas e digitais para time de marketing (operação americana). Vaga em inglês, idioma exigido. Candidatura simplificada. Republicada nas últimas 24h.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23"
+      "publicada": "2026-11-23",
+      "agencia": ""
     },
     {
       "vaga": "Designer",
@@ -441,7 +480,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4493013230/",
       "obs": "R$ 2.300 + premiação. Social media, banners e vídeo em CapCut/Canva; nível abaixo do seu. Candidatura simplificada.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-24"
+      "publicada": "2026-11-24",
+      "agencia": ""
     },
     {
       "vaga": "Diretor de Arte (Remoto)",
@@ -452,7 +492,8 @@ window.VAGAS_DATA = {
       "link": "",
       "obs": "Post de Jhônata Pires (repassa vagas, sem ligação com a empresa). Detalhes só na imagem do post; nível e empresa não informados. Link não capturado: busque em Publicações por \"vaga diretor de arte remoto\".",
       "tipo": "Publicação",
-      "publicada": "2026-11-23"
+      "publicada": "2026-11-23",
+      "agencia": ""
     },
     {
       "vaga": "Analista de Design Gráfico Jr",
@@ -463,7 +504,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4494405650/",
       "obs": "Nível júnior, híbrido em SP. Candidatura simplificada.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-24"
+      "publicada": "2026-11-24",
+      "agencia": ""
     },
     {
       "vaga": "Designer Pleno",
@@ -474,7 +516,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4494420122/",
       "obs": "PJ. Nível pleno, híbrido em SP. Empresa de eventos e entretenimento.",
       "tipo": "Designer Pleno",
-      "publicada": "2026-11-24"
+      "publicada": "2026-11-24",
+      "agencia": ""
     },
     {
       "vaga": "Junior Graphic Designer",
@@ -485,7 +528,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4477913847/",
       "obs": "Remoto, nível júnior. Vaga em inglês, idioma provavelmente exigido.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-25"
+      "publicada": "2026-11-25",
+      "agencia": ""
     },
     {
       "vaga": "Senior Graphic Designer [Presentations/Templates]",
@@ -496,7 +540,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4493071162/",
       "obs": "Foco em apresentações e templates. Exige inglês.",
       "tipo": "Designer Sênior",
-      "publicada": "2026-11-24"
+      "publicada": "2026-11-24",
+      "agencia": "Grande"
     },
     {
       "vaga": "Senior Designer & Creative Strategist (Amazon & DTC)",
@@ -507,7 +552,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4494904051/",
       "obs": "US$ 3.000 a 5.000/mês, contrato (não CLT). Criativos para Amazon e e-commerce. Exige inglês.",
       "tipo": "Designer Sênior",
-      "publicada": "2026-11-25"
+      "publicada": "2026-11-25",
+      "agencia": ""
     },
     {
       "vaga": "Especialista em Criação, Conteúdo e Eventos",
@@ -518,7 +564,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4494799963/",
       "obs": "Presencial perto do metrô Santana. Mais gestão de agências e fornecedores do que criação.",
       "tipo": "Designer Sênior",
-      "publicada": "2026-11-24"
+      "publicada": "2026-11-24",
+      "agencia": ""
     },
     {
       "vaga": "Diretor de Arte",
@@ -529,7 +576,8 @@ window.VAGAS_DATA = {
       "link": "",
       "obs": "Post da MRH Seleção (consultoria). Nível e local não informados. Candidatura em mrh.tweezer.jobs, vaga nº 10279.",
       "tipo": "Publicação",
-      "publicada": "2026-11-24"
+      "publicada": "2026-11-24",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico Sênior",
@@ -540,7 +588,8 @@ window.VAGAS_DATA = {
       "link": "https://www.infojobs.com.br/vaga-de-designer-grafico-senior-em-sao-paulo__12232001.aspx",
       "obs": "InfoJobs. Conceito e direção de arte de campanhas e coleções, acompanhamento de set, curadoria e tratamento de imagem. Pede 5 a 10 anos de experiência.",
       "tipo": "Designer Sênior",
-      "publicada": "2026-11-18"
+      "publicada": "2026-11-18",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico Pleno",
@@ -551,7 +600,8 @@ window.VAGAS_DATA = {
       "link": "https://www.infojobs.com.br/vaga-de-designer-grafico-pleno-em-sao-paulo__12241492.aspx",
       "obs": "InfoJobs. CLT, período integral. Produção gráfica, design digital e identidade visual; diferencial ter atuado com produto de tecnologia.",
       "tipo": "Designer Pleno",
-      "publicada": "2026-11-23"
+      "publicada": "2026-11-23",
+      "agencia": ""
     },
     {
       "vaga": "Assistente de Produção Digital – Design Gráfico",
@@ -562,7 +612,8 @@ window.VAGAS_DATA = {
       "link": "https://www.infojobs.com.br/vaga-de-assistente-producao-digital-design-grafico-em-sao-paulo__12238816.aspx",
       "obs": "InfoJobs. R$ 3.500. Cargo de assistente, abaixo do seu nível. Contratação urgente.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-20"
+      "publicada": "2026-11-20",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico",
@@ -573,7 +624,8 @@ window.VAGAS_DATA = {
       "link": "https://www.infojobs.com.br/vaga-de-designer-grafico-em-sao-paulo__12123006.aspx",
       "obs": "InfoJobs. R$ 2.512.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-19"
+      "publicada": "2026-11-19",
+      "agencia": ""
     },
     {
       "vaga": "Designer e Editor(a) de Vídeo",
@@ -584,7 +636,8 @@ window.VAGAS_DATA = {
       "link": "https://www.infojobs.com.br/vaga-de-designer-editora-video-design-grafico,-web-design-audiovisual-em-sao-paulo__12244601.aspx",
       "obs": "InfoJobs. R$ 1.500 a 1.900; pede menos de 1 ano de experiência, bem abaixo do seu nível.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-24"
+      "publicada": "2026-11-24",
+      "agencia": "Pequena"
     },
     {
       "vaga": "Diretor de Arte",
@@ -595,7 +648,8 @@ window.VAGAS_DATA = {
       "link": "https://br.indeed.com/viewjob?jk=ea6b036d34f595a4",
       "obs": "Indeed e Trampos. Remoto. Desdobramento de KVs e layouts de campanha (social, PDV, OOH, impresso) a partir de conceitos dos seniores: perfil de DA júnior, apesar do título. Candidatura no site da empresa.",
       "tipo": "Diretor de Arte Júnior",
-      "publicada": null
+      "publicada": null,
+      "agencia": "Pequena"
     },
     {
       "vaga": "Designer Gráfico Pleno",
@@ -606,7 +660,8 @@ window.VAGAS_DATA = {
       "link": "https://br.indeed.com/viewjob?jk=b6ca98cc74e208f8",
       "obs": "Indeed e Trampos. Prestação de serviço (PJ). Campanhas, lançamentos, mídia digital, catálogos, lojas e eventos.",
       "tipo": "Designer Pleno",
-      "publicada": "2026-11-19"
+      "publicada": "2026-11-19",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico",
@@ -617,7 +672,8 @@ window.VAGAS_DATA = {
       "link": "https://br.indeed.com/viewjob?jk=539c66ff39a550bd",
       "obs": "Indeed. CLT, R$ 1.621 a 6.000. Campanhas, lojas próprias, franquias, redes sociais e PDV.",
       "tipo": "Designer Gráfico",
-      "publicada": null
+      "publicada": null,
+      "agencia": ""
     },
     {
       "vaga": "Designer Pleno",
@@ -628,7 +684,8 @@ window.VAGAS_DATA = {
       "link": "https://br.indeed.com/viewjob?jk=7b85f3d37b2cb3c2",
       "obs": "Indeed. Escola: redes sociais, campanhas, eventos e conteúdo audiovisual.",
       "tipo": "Designer Pleno",
-      "publicada": null
+      "publicada": null,
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico Júnior",
@@ -639,7 +696,8 @@ window.VAGAS_DATA = {
       "link": "https://www.catho.com.br/vagas/designer-grafico-junior/39417813/",
       "obs": "Catho. R$ 3.000. Você já enviou o CV pela Catho.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-25"
+      "publicada": "2026-11-25",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico Júnior",
@@ -650,7 +708,8 @@ window.VAGAS_DATA = {
       "link": "https://www.catho.com.br/vagas/designer-grafico-junior/39390901/",
       "obs": "Catho. A partir de R$ 2.000.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23"
+      "publicada": "2026-11-23",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico Pleno",
@@ -661,7 +720,8 @@ window.VAGAS_DATA = {
       "link": "https://www.catho.com.br/vagas/designer-grafico-pleno/39388518/",
       "obs": "Catho. Pode ser a mesma vaga confidencial de Designer Gráfico Pleno do InfoJobs (mesma data).",
       "tipo": "Designer Pleno",
-      "publicada": "2026-11-23"
+      "publicada": "2026-11-23",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico e Audiovisual Júnior",
@@ -672,7 +732,8 @@ window.VAGAS_DATA = {
       "link": "https://www.catho.com.br/vagas/designer-grafico-e-audiovisual-junior/39387847/",
       "obs": "Catho. Você já enviou o CV pela Catho.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23"
+      "publicada": "2026-11-23",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico",
@@ -683,7 +744,8 @@ window.VAGAS_DATA = {
       "link": "https://www.catho.com.br/vagas/designer-grafico/39324417/",
       "obs": "Catho. R$ 3.500. Você já enviou o CV pela Catho.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-18"
+      "publicada": "2026-11-18",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico Sênior",
@@ -694,7 +756,8 @@ window.VAGAS_DATA = {
       "link": "https://www.catho.com.br/vagas/designer-grafico-senior/39327594/",
       "obs": "Catho. Pode ser a mesma vaga de marca de moda do InfoJobs (mesma data).",
       "tipo": "Designer Sênior",
-      "publicada": "2026-11-18"
+      "publicada": "2026-11-18",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico Pleno/Sênior – Marketing Digital",
@@ -705,7 +768,8 @@ window.VAGAS_DATA = {
       "link": "https://www.catho.com.br/vagas/designer-grafico-plenosenior-marketing-digital/39324772/",
       "obs": "Catho.",
       "tipo": "Designer Sênior",
-      "publicada": "2026-11-18"
+      "publicada": "2026-11-18",
+      "agencia": ""
     },
     {
       "vaga": "Diretor de Arte",
@@ -716,7 +780,8 @@ window.VAGAS_DATA = {
       "link": "https://www.catho.com.br/vagas/diretor-de-arte/39313255/",
       "obs": "Catho. Você já enviou o CV pela Catho.",
       "tipo": "Diretor de Arte",
-      "publicada": "2026-11-17"
+      "publicada": "2026-11-17",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico",
@@ -727,7 +792,8 @@ window.VAGAS_DATA = {
       "link": "https://trampos.co/oportunidades/775261",
       "obs": "Trampos e Indeed. Prestação de serviço (PJ). Conceito criativo de campanhas publicitárias e Key Visual.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": "Pequena"
     },
     {
       "vaga": "Designer Gráfico",
@@ -738,7 +804,8 @@ window.VAGAS_DATA = {
       "link": "https://trampos.co/oportunidades/775307",
       "obs": "Trampos. CLT. Designer gráfico/digital com foco em redes sociais e e-mail marketing.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-03"
+      "publicada": "2026-12-03",
+      "agencia": ""
     },
     {
       "vaga": "Designer – Inteligência Artificial (IA)",
@@ -749,7 +816,8 @@ window.VAGAS_DATA = {
       "link": "https://br.indeed.com/viewjob?jk=edc5a4b1f80e8d55",
       "obs": "Indeed. CLT. Design com IA generativa, um dos seus pontos fortes.",
       "tipo": "Designer Gráfico",
-      "publicada": null
+      "publicada": null,
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico",
@@ -760,7 +828,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4498296294/",
       "obs": "LinkedIn e Catho. CLT. Marca de beleza.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-03"
+      "publicada": "2026-12-03",
+      "agencia": ""
     },
     {
       "vaga": "Analista II – Designer Gráfico I E-commerce",
@@ -771,7 +840,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4498186225/",
       "obs": "LinkedIn. Peças de e-commerce para marca de beleza.",
       "tipo": "Designer Pleno",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": ""
     },
     {
       "vaga": "Analista de Criação Junior",
@@ -782,7 +852,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4487192098/",
       "obs": "LinkedIn. Marca de beleza; combina com seu portfólio de cosméticos.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico Sênior – Mart",
@@ -793,7 +864,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4498244490/",
       "obs": "LinkedIn. Nível sênior, casa e decoração.",
       "tipo": "Designer Sênior",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico",
@@ -804,7 +876,8 @@ window.VAGAS_DATA = {
       "link": "https://www.catho.com.br/vagas/designer-grafico/39538788/",
       "obs": "Catho. A partir de R$ 5.000.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-03"
+      "publicada": "2026-12-03",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico Sênior",
@@ -815,7 +888,8 @@ window.VAGAS_DATA = {
       "link": "https://www.catho.com.br/vagas/designer-grafico-senior/39508394/",
       "obs": "Catho. A partir de R$ 5.000. Consultoria de recrutamento.",
       "tipo": "Designer Sênior",
-      "publicada": "2026-12-01"
+      "publicada": "2026-12-01",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico – Pleno",
@@ -826,7 +900,8 @@ window.VAGAS_DATA = {
       "link": "https://www.catho.com.br/vagas/designer-grafico-pleno/39524597/",
       "obs": "Catho.",
       "tipo": "Designer Pleno",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": ""
     },
     {
       "vaga": "Graphic Designer",
@@ -837,7 +912,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4498237597/",
       "obs": "LinkedIn. Hotel de luxo. Pede inglês e motion.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico Jr.",
@@ -848,7 +924,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4498195898/",
       "obs": "LinkedIn e Catho. CLT, R$ 2.704 a 3.515. Nível júnior.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-03"
+      "publicada": "2026-12-03",
+      "agencia": ""
     },
     {
       "vaga": "Designer",
@@ -859,7 +936,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4495895250/",
       "obs": "LinkedIn. CLT.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": "Média"
     },
     {
       "vaga": "Designer Júnior – SP",
@@ -870,7 +948,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4487375219/",
       "obs": "LinkedIn. Escritório de advocacia. Nível júnior.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": ""
     },
     {
       "vaga": "Pessoa Analista de Marketing/Designer I – Genesis Genomics",
@@ -881,7 +960,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4498210993/",
       "obs": "LinkedIn. Marketing e design para marca de saúde.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": ""
     },
     {
       "vaga": "Analista de MKT – Criação e Conteúdo para Drogarias",
@@ -892,7 +972,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4493898871/",
       "obs": "LinkedIn. Criação e conteúdo para varejo.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": ""
     },
     {
       "vaga": "[Novos Negócios] Designer Pleno",
@@ -903,7 +984,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4488055921/",
       "obs": "LinkedIn. Nível pleno.",
       "tipo": "Designer Pleno",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": ""
     },
     {
       "vaga": "Designer Pleno | Motion Designer (Remoto)",
@@ -914,7 +996,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4494211233/",
       "obs": "LinkedIn. Foco em motion (After Effects). Também anunciada pela WPP.",
       "tipo": "Designer Pleno",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": "Grande"
     },
     {
       "vaga": "Designer de Branding Sênior",
@@ -925,7 +1008,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4497360837/",
       "obs": "LinkedIn. Mais branding que campanha; startup de logística.",
       "tipo": "Designer Sênior",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": ""
     },
     {
       "vaga": "Advertising Marketing Designer",
@@ -936,7 +1020,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4497680738/",
       "obs": "LinkedIn. Empresa americana de saúde; inglês provavelmente exigido.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": ""
     },
     {
       "vaga": "Creative Marketing Designer",
@@ -947,7 +1032,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4495995281/",
       "obs": "LinkedIn. Vaga em inglês, idioma provavelmente exigido.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico | Social Media & Creative Design",
@@ -958,7 +1044,8 @@ window.VAGAS_DATA = {
       "link": "https://trampos.co/oportunidades/775278",
       "obs": "Trampos. Prestação de serviço (PJ). Agência de branding.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-03"
+      "publicada": "2026-12-03",
+      "agencia": "Pequena"
     },
     {
       "vaga": "Diretor de Arte",
@@ -969,7 +1056,8 @@ window.VAGAS_DATA = {
       "link": "https://www.catho.com.br/vagas/diretor-de-arte/39422272/",
       "obs": "Catho. Nível não informado.",
       "tipo": "Diretor de Arte",
-      "publicada": "2026-11-25"
+      "publicada": "2026-11-25",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico",
@@ -980,7 +1068,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4495843253/",
       "obs": "LinkedIn e Catho. CLT. Brindes.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-27"
+      "publicada": "2026-11-27",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico Júnior",
@@ -991,7 +1080,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4495875926/",
       "obs": "LinkedIn. R$ 3.200. Consultoria de recrutamento.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": ""
     },
     {
       "vaga": "Assistente Criação – Venda Direta",
@@ -1002,7 +1092,8 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4487192097/",
       "obs": "LinkedIn. Cargo de assistente, abaixo do seu nível.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02"
+      "publicada": "2026-12-02",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico",
@@ -1013,7 +1104,8 @@ window.VAGAS_DATA = {
       "link": "https://www.catho.com.br/vagas/designer-grafico/39434590/",
       "obs": "Catho.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-26"
+      "publicada": "2026-11-26",
+      "agencia": ""
     },
     {
       "vaga": "Designer Gráfico | Óticas Prevent",
@@ -1024,7 +1116,8 @@ window.VAGAS_DATA = {
       "link": "https://www.catho.com.br/vagas/designer-grafico-oticas-prevent/39438126/",
       "obs": "Catho.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-26"
+      "publicada": "2026-11-26",
+      "agencia": ""
     },
     {
       "vaga": "Auxiliar de Design Gráfico",
@@ -1035,7 +1128,8 @@ window.VAGAS_DATA = {
       "link": "https://br.indeed.com/viewjob?jk=4bc2708067745858",
       "obs": "Indeed. Cargo de auxiliar, abaixo do seu nível.",
       "tipo": "Designer Gráfico",
-      "publicada": null
+      "publicada": null,
+      "agencia": ""
     },
     {
       "vaga": "Designer",
@@ -1046,7 +1140,20 @@ window.VAGAS_DATA = {
       "link": "https://trampos.co/oportunidades/775303",
       "obs": "Trampos. Prestação de serviço (PJ). Indústria.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-12-03"
+      "publicada": "2026-12-03",
+      "agencia": ""
+    },
+    {
+      "vaga": "Designer JR (Remoto)",
+      "empresa": "VML",
+      "local": "Brasil – Remoto",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4493839929/",
+      "obs": "LinkedIn. Agência grande (grupo WPP), nível júnior, 100% remoto. Também anunciada pela WPP.",
+      "tipo": "Designer Gráfico",
+      "publicada": null,
+      "agencia": "Grande"
     }
   ]
 };
