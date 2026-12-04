@@ -285,7 +285,7 @@
         var r = c.getBoundingClientRect();
         var d = (r.left + r.width / 2 - meio) / meio; // -1 (esq) .. 1 (dir)
         var dd = Math.max(-1.4, Math.min(1.4, d));
-        c.style.transform = "rotateY(" + (-dd * 16) + "deg) translateZ(" + (-Math.abs(dd) * 60) + "px)";
+        c.style.transform = "perspective(1400px) rotateY(" + (-dd * 16) + "deg) scale(" + (1 - Math.min(Math.abs(dd), 2) * 0.05) + ")";
       });
       cartao.style.pointerEvents = toma > .95 ? "auto" : "none";
     }
