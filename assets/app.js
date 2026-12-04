@@ -87,13 +87,13 @@
   var top = vagas.filter(function (v) { return v.aderencia === "Alta"; }).slice(0, 8);
   $("carrossel-trilho").innerHTML = top.map(function (v, i) {
     var url = safeUrl(v.link);
-    return '<article class="vcard">' +
+    var tag = url ? '<a class="vcard" href="' + esc(url) + '" target="_blank" rel="noopener">' : '<article class="vcard">';
+    return tag +
       '<span class="top-n">.' + String(i + 1).padStart(2, "0") + "</span>" +
       "<h3>" + esc(v.vaga) + "</h3>" +
       '<p class="meta">' + esc(v.empresa) + " · " + esc(v.local) + (v.publicada ? " · " + ddmm(v.publicada) : "") + "</p>" +
       (v.obs ? '<p class="obs">' + esc(v.obs) + "</p>" : '<p class="obs"></p>') +
-      (url ? '<a class="pill-cta" href="' + esc(url) + '" target="_blank" rel="noopener">Abrir vaga ↗</a>' : "") +
-      "</article>";
+      (url ? '<span class="pill-cta">Abrir vaga ↗</span></a>' : "</article>");
   }).join("");
 
   // ---- grade com filtros ----

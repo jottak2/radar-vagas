@@ -6,12 +6,13 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Radar de Vagas · Jottak2</title>
   <meta name="description" content="Painel pessoal de vagas de Diretor de Arte Jr e Designer Gráfico, atualizado todo dia.">
-  <meta name="theme-color" content="#08060d">
+  <meta name="theme-color" content="#0b0909">
   <meta property="og:title" content="Radar de Vagas · Jottak2">
   <meta property="og:description" content="Vagas de Diretor de Arte Jr e Designer Gráfico, atualizadas todo dia.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://jottak2.github.io/radar-vagas/assets/zip-aberto.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2308060d'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23f070f0'/%3E%3Ccircle cx='16' cy='8' r='2' fill='%23fff'/%3E%3Ccircle cx='8' cy='16' r='2' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23c826d8'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b0909'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23e3211c'/%3E%3Ccircle cx='16' cy='8' r='2' fill='%23fff'/%3E%3Ccircle cx='8' cy='16' r='2' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23e3211c'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" href="assets/sedgwick-ave-display.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/capa-fundo.webp" fetchpriority="high">
   <link rel="preload" as="image" href="assets/capa-jogador.webp" fetchpriority="high">
   <link rel="preconnect" href="https://api.fontshare.com">
@@ -20,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=19">
+  <link rel="stylesheet" href="assets/style.css?v=22">
 </head>
 <body>
   <a class="pular" href="#vagas">Pular para as vagas</a>
@@ -39,28 +40,28 @@
 
   <main id="topo">
 
-    <!-- HERO (estilo pôster: foto em camadas com parallax: fundo, nome e jogador na frente) -->
+    <!-- HERO (pôster editorial: foto escura, "criativos" em spray, "VAGAS" vermelho gigante atrás do jogador) -->
     <section class="hero" id="hero">
-     <div class="hero-sticky">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-fog" aria-hidden="true"></div>
-      <div class="hero-arc" aria-hidden="true"></div>
-
-      <ul class="hero-nomes" aria-hidden="true">
-        <li>Diretor de Arte Jr</li><li>Designer Gráfico</li><li>São Paulo</li><li>Remoto</li>
-      </ul>
-
-      <h1 class="wordmark" id="wordmark"><span class="sr-only">Radar de vagas de Diretor de Arte Jr e Designer Gráfico · </span><span class="wm" aria-hidden="true"><b>J</b><b>O</b><b>T</b><b>T</b><b>A</b><b>K</b><b>2</b></span></h1>
-      <span class="wordmark-ano" aria-hidden="true">[2026]</span>
+     <div class="hero-sticky poster">
+      <svg class="sr-only" aria-hidden="true" focusable="false"><filter id="spray"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg>
 
       <div class="capa-fundo" id="capa-fundo" aria-hidden="true"><img src="assets/capa-fundo.webp" alt="" width="1376" height="768" fetchpriority="high"></div>
+      <p class="poster-vermelho" aria-hidden="true">Vagas</p>
       <div class="hero-photo capa-jogador" id="hero-photo" aria-hidden="true"><img src="assets/capa-jogador.webp" alt="" width="1376" height="768" fetchpriority="high"></div>
 
-      <div class="faixa" aria-hidden="true"><div class="faixa-trilho"></div></div>
+      <p class="poster-tag topo">Est. 2017 · Design</p>
+      <p class="poster-cred topo">Radar de vagas<br>feito por Jottak2</p>
+
+      <div class="poster-titulo">
+        <p class="poster-aspas">“Vagas” para</p>
+        <h1 class="poster-spray" id="wordmark"><span class="sr-only">Vagas para criativos em São Paulo e remoto: Diretor de Arte Jr e Designer Gráfico</span><span aria-hidden="true">criativos</span></h1>
+      </div>
+
+      <p class="poster-texto">Se você é criativo<br>e tá em São Paulo<br>ou quer remoto,<br>essa lista<br>é pra você</p>
 
       <div class="hero-inner hero-base">
         <div class="base-esq">
-          <p class="kicker">Vagas atualizadas todo dia</p>
+          <p class="poster-tag">Diretor de Arte Jr · Designer</p>
           <a class="btn btn-grad" id="cta-planilha" href="#" target="_blank" rel="noopener">Abrir planilha <span aria-hidden="true">↗</span></a>
           <div class="bar" role="img" id="bar-wrap" aria-label="Progresso das candidaturas"><span id="bar"></span></div>
           <p class="bar-label" id="bar-label">—</p>
@@ -78,10 +79,10 @@
     <!-- ZÍPER: fecha, abre e o personagem entrega o painel -->
     <section class="zip" id="zip" aria-label="Apresentação">
       <div class="zip-sticky">
-        <div class="zip-aberto" id="zip-aberto" aria-hidden="true"><img src="assets/zip-aberto.jpg?v=19" alt=""></div>
+        <div class="zip-aberto" id="zip-aberto" aria-hidden="true"><img src="assets/zip-aberto.jpg?v=22" alt=""></div>
         <div class="zip-fechado" id="zip-fechado" aria-hidden="true">
-          <div class="zip-metade zip-cima" id="zip-cima"><img src="assets/zip-fechado.jpg?v=19" alt=""></div>
-          <div class="zip-metade zip-baixo" id="zip-baixo"><img src="assets/zip-fechado.jpg?v=19" alt=""></div>
+          <div class="zip-metade zip-cima" id="zip-cima"><img src="assets/zip-fechado.jpg?v=22" alt=""></div>
+          <div class="zip-metade zip-baixo" id="zip-baixo"><img src="assets/zip-fechado.jpg?v=22" alt=""></div>
         </div>
 
         <div class="fundo-azul" id="fundo-azul" aria-hidden="true"></div>
@@ -171,8 +172,8 @@
   </footer>
 
   <noscript><p class="noscript">Ative o JavaScript para ver as vagas, ou <a href="https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo">abra a planilha</a>.</p></noscript>
-  <script src="data/vagas.js?v=19"></script>
-  <script src="assets/app.js?v=19"></script>
-  <script src="assets/capa.js?v=19" defer></script>
+  <script src="data/vagas.js?v=22"></script>
+  <script src="assets/app.js?v=22"></script>
+  <script src="assets/capa.js?v=22" defer></script>
 </body>
 </html>
