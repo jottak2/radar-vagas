@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-04T09:04:43-03:00",
+  "atualizadoEm": "2026-12-04T09:10:11-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -28,18 +28,6 @@ window.VAGAS_DATA = {
       "agencia": "Pequena"
     },
     {
-      "vaga": "IA Creator",
-      "empresa": "StormX Creative Tech",
-      "local": "Brasil – Remoto",
-      "aderencia": "Alta",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4490811892/",
-      "obs": "Contrato (não CLT). Criação de imagens e vídeos com IA.",
-      "tipo": "Criação com IA",
-      "publicada": "2026-11-18",
-      "agencia": "Pequena"
-    },
-    {
       "vaga": "Designer",
       "empresa": "Monks",
       "local": "São Paulo – Híbrido",
@@ -55,7 +43,7 @@ window.VAGAS_DATA = {
       "vaga": "Diretor(a) de Arte Jr (Freela)",
       "empresa": "Omnicom Media Brazil",
       "local": "São Paulo – Híbrido",
-      "aderencia": "Média",
+      "aderencia": "Alta",
       "status": "A candidatar",
       "link": "https://www.linkedin.com/jobs/view/4489982902/",
       "obs": "Temporário (freela). Candidatura simplificada.",
@@ -67,7 +55,7 @@ window.VAGAS_DATA = {
       "vaga": "Diretor(a) de Arte Jr. (Conteúdo) – Freela",
       "empresa": "BETC Havas",
       "local": "São Paulo – Híbrido",
-      "aderencia": "Média",
+      "aderencia": "Alta",
       "status": "Salva",
       "link": "https://www.linkedin.com/jobs/view/4488998043/",
       "obs": "Freela de conteúdo. Candidatura simplificada.",
@@ -88,22 +76,10 @@ window.VAGAS_DATA = {
       "agencia": ""
     },
     {
-      "vaga": "Banco de Talentos – Profissionais de Criação",
-      "empresa": "Publicis Groupe Brasil",
-      "local": "São Paulo – Híbrido",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4300405994/",
-      "obs": "Banco de talentos, não é uma vaga aberta.",
-      "tipo": "Banco de talentos",
-      "publicada": null,
-      "agencia": "Grande"
-    },
-    {
       "vaga": "Designer Integrado Júnior",
       "empresa": "OLIVER Latin America",
       "local": "São Paulo – Presencial",
-      "aderencia": "Média",
+      "aderencia": "Alta",
       "status": "Salva",
       "link": "https://www.linkedin.com/jobs/view/4491454335/",
       "obs": "Agência in-house. Nível júnior.",
@@ -223,7 +199,7 @@ window.VAGAS_DATA = {
       "vaga": "Designer Digital Pleno",
       "empresa": "Fácil Consulta",
       "local": "Brasil – Remoto",
-      "aderencia": "Alta",
+      "aderencia": "Média",
       "status": "A candidatar",
       "link": "https://www.linkedin.com/jobs/view/4493643663/",
       "obs": "Nível pleno, remoto. Publicada há poucas horas.",
@@ -316,30 +292,6 @@ window.VAGAS_DATA = {
       "agencia": "Grande"
     },
     {
-      "vaga": "Senior Brand Designer",
-      "empresa": "Tractian",
-      "local": "São Paulo – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4456292874/",
-      "obs": "Foco em branding, empresa de tecnologia industrial.",
-      "tipo": "Designer Sênior",
-      "publicada": "2026-11-16",
-      "agencia": ""
-    },
-    {
-      "vaga": "Especialista de Branding",
-      "empresa": "Barte",
-      "local": "São Paulo – Híbrido",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4489068159/",
-      "obs": "Mais branding que campanha.",
-      "tipo": "Designer Sênior",
-      "publicada": "2026-11-16",
-      "agencia": ""
-    },
-    {
       "vaga": "Designer Gráfico",
       "empresa": "Mash",
       "local": "São Paulo – Híbrido",
@@ -376,18 +328,6 @@ window.VAGAS_DATA = {
       "agencia": ""
     },
     {
-      "vaga": "AI Content Creator (Video & Graphic Design)",
-      "empresa": "Talent Global LLC",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4489029406/",
-      "obs": "Meio período (20h/semana), contrato de longo prazo (não CLT), horário EST. Cliente americano de produtos pet (Amazon): imagem e vídeo com IA. Vaga em inglês, idioma provavelmente exigido.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23",
-      "agencia": ""
-    },
-    {
       "vaga": "FBS – Print & Design Specialist",
       "empresa": "Capgemini",
       "local": "Brasil – Remoto",
@@ -396,18 +336,6 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4483408060/",
       "obs": "Peças impressas e digitais para time de marketing (operação americana). Vaga em inglês, idioma exigido. Candidatura simplificada. Republicada nas últimas 24h.",
       "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23",
-      "agencia": ""
-    },
-    {
-      "vaga": "Diretor de Arte (Remoto)",
-      "empresa": "Não informada",
-      "local": "Brasil – Remoto",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "",
-      "obs": "Post de Jhônata Pires (repassa vagas, sem ligação com a empresa). Detalhes só na imagem do post; nível e empresa não informados. Link não capturado: busque em Publicações por \"vaga diretor de arte remoto\".",
-      "tipo": "Publicação",
       "publicada": "2026-11-23",
       "agencia": ""
     },
@@ -427,7 +355,7 @@ window.VAGAS_DATA = {
       "vaga": "Designer Pleno",
       "empresa": "30e",
       "local": "São Paulo – Híbrido",
-      "aderencia": "Alta",
+      "aderencia": "Média",
       "status": "A candidatar",
       "link": "https://www.linkedin.com/jobs/view/4494420122/",
       "obs": "PJ. Nível pleno, híbrido em SP. Empresa de eventos e entretenimento.",
@@ -458,30 +386,6 @@ window.VAGAS_DATA = {
       "tipo": "Designer Sênior",
       "publicada": "2026-11-24",
       "agencia": "Grande"
-    },
-    {
-      "vaga": "Especialista em Criação, Conteúdo e Eventos",
-      "empresa": "Brunel (para empresa de tecnologia)",
-      "local": "São Paulo – Presencial",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4494799963/",
-      "obs": "Presencial perto do metrô Santana. Mais gestão de agências e fornecedores do que criação.",
-      "tipo": "Designer Sênior",
-      "publicada": "2026-11-24",
-      "agencia": ""
-    },
-    {
-      "vaga": "Diretor de Arte",
-      "empresa": "MRH Seleção",
-      "local": "Não informado",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "",
-      "obs": "Post da MRH Seleção (consultoria). Nível e local não informados. Candidatura em mrh.tweezer.jobs, vaga nº 10279.",
-      "tipo": "Publicação",
-      "publicada": "2026-11-24",
-      "agencia": ""
     },
     {
       "vaga": "Diretor de Arte",
@@ -631,7 +535,7 @@ window.VAGAS_DATA = {
       "vaga": "Designer Gráfico",
       "empresa": "BBDA",
       "local": "São Paulo – modalidade não informada",
-      "aderencia": "Alta",
+      "aderencia": "Média",
       "status": "A candidatar",
       "link": "https://trampos.co/oportunidades/775307",
       "obs": "Trampos. CLT. Designer gráfico/digital com foco em redes sociais e e-mail marketing.",
@@ -691,7 +595,7 @@ window.VAGAS_DATA = {
       "vaga": "Designer Gráfico Sênior – Mart",
       "empresa": "Grupo Moas",
       "local": "São Paulo – Presencial",
-      "aderencia": "Alta",
+      "aderencia": "Média",
       "status": "A candidatar",
       "link": "https://www.linkedin.com/jobs/view/4498244490/",
       "obs": "LinkedIn. Nível sênior, casa e decoração.",
@@ -763,7 +667,7 @@ window.VAGAS_DATA = {
       "vaga": "Designer",
       "empresa": "Seven Trade",
       "local": "São Paulo – Híbrido",
-      "aderencia": "Média",
+      "aderencia": "Alta",
       "status": "A candidatar",
       "link": "https://www.linkedin.com/jobs/view/4495895250/",
       "obs": "LinkedIn. CLT.",
@@ -796,18 +700,6 @@ window.VAGAS_DATA = {
       "agencia": ""
     },
     {
-      "vaga": "Analista de MKT – Criação e Conteúdo para Drogarias",
-      "empresa": "Grupo D'avó",
-      "local": "São Paulo – Presencial",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4493898871/",
-      "obs": "LinkedIn. Criação e conteúdo para varejo.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02",
-      "agencia": ""
-    },
-    {
       "vaga": "[Novos Negócios] Designer Pleno",
       "empresa": "Contabilizei",
       "local": "São Paulo – Híbrido",
@@ -816,18 +708,6 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4488055921/",
       "obs": "LinkedIn. Nível pleno.",
       "tipo": "Designer Pleno",
-      "publicada": "2026-12-02",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer de Branding Sênior",
-      "empresa": "SuperFrete",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4497360837/",
-      "obs": "LinkedIn. Mais branding que campanha; startup de logística.",
-      "tipo": "Designer Sênior",
       "publicada": "2026-12-02",
       "agencia": ""
     },
@@ -904,18 +784,6 @@ window.VAGAS_DATA = {
       "agencia": ""
     },
     {
-      "vaga": "Assistente Criação – Venda Direta",
-      "empresa": "L'Occitane en Provence",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4487192097/",
-      "obs": "LinkedIn. Cargo de assistente, abaixo do seu nível.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02",
-      "agencia": ""
-    },
-    {
       "vaga": "Designer Gráfico",
       "empresa": "Riccó Móveis",
       "local": "São Paulo – modalidade não informada",
@@ -937,18 +805,6 @@ window.VAGAS_DATA = {
       "obs": "Catho.",
       "tipo": "Designer Gráfico",
       "publicada": "2026-11-26",
-      "agencia": ""
-    },
-    {
-      "vaga": "Auxiliar de Design Gráfico",
-      "empresa": "Fundação Osesp",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://br.indeed.com/viewjob?jk=4bc2708067745858",
-      "obs": "Indeed. Cargo de auxiliar, abaixo do seu nível.",
-      "tipo": "Designer Gráfico",
-      "publicada": null,
       "agencia": ""
     },
     {
