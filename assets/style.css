@@ -578,3 +578,5 @@ a.vcard:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   .poster-tag.topo { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .poster-vermelho, .poster .poster-spray { animation: none; } }
+
+.brand-ico { width: 26px; height: 26px; border-radius: 7px; display: block; }
