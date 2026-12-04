@@ -35,6 +35,9 @@
   var PORTE = { "Grande": 0, "Média": 1, "Pequena": 2 };
   var rankAg = function (v) { return v.agencia in PORTE ? PORTE[v.agencia] : 3; };
   var isAgencia = function (v) { return rankAg(v) < 3; };
+  // agências associadas ao Sinapro-SP com sede na cidade de São Paulo (sinaprosp.org.br, filtro Cidade = São Paulo)
+  var SINAPRO = /tbwa|\bvml|oliver|dentsu|babel|p3k|accenture|almap|ogilvy|leo burnett|\bdpz|mullen|cheil|innocean|cp\+b|talent|lew.?lara|galeria|ampfy|ref\+|brick|cantaloop|chleba|greenz|heisenberg|jotacom|lovaz|netza|purpple|puxe|unobvious|tugare|archote|audaz|benjamim|blister|zeroacem|abille|gana black|moma propaganda|so what|omz|pefran/i;
+  var isSinapro = function (v) { return isAgencia(v) && SINAPRO.test(v.empresa); };
   vagas.sort(function (a, b) {
     var g = (isAgencia(a) ? 0 : 1) - (isAgencia(b) ? 0 : 1);
     if (g) return g;
@@ -117,6 +120,7 @@
     remoto: isRemoto,
     agencias: isAgencia,
     empresas: function (v) { return !isAgencia(v); },
+    sinapro: function (v) { return isSinapro(v); },
     pendentes: function (v) { return !candidatei(v); },
     candidatei: candidatei
   };
@@ -131,6 +135,7 @@
         '<span class="tag ' + classe + '">' + esc(v.aderencia) + "</span>" +
         (isNova(v) ? '<span class="tag nova">Nova</span>' : "") +
         (isAgencia(v) ? '<span class="tag agencia">Agência ' + esc(v.agencia.toLowerCase()) + "</span>" : '<span class="tag emp">Empresa</span>') +
+        (isSinapro(v) ? '<span class="tag sinapro" title="Agência associada ao Sinapro-SP, sediada em São Paulo">Sinapro-SP</span>' : "") +
       "</div>" +
       '<span class="status' + (feito || marcou ? " feito" : "") + '">' + esc(marcou ? "Candidatei ✓" : v.status) + "</span></div>" +
       "<h3>" + esc(v.vaga) + "</h3>" +

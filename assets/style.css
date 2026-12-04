@@ -611,3 +611,4 @@ a.vcard:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .grupo-titulo h3 { font-family: var(--spray); font-size: 34px; font-weight: 400; margin: 0; color: #f5f1ef; }
 .grupo-titulo h3 span { font-family: inherit; color: var(--magenta); margin-left: 6px; }
 .grupo-titulo p { margin: 0; color: var(--muted); font-size: 14px; }
+.tag.sinapro { background: transparent; color: var(--pink-glow); box-shadow: inset 0 0 0 1px rgba(255,90,78,.55); }
