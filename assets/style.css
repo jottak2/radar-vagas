@@ -598,3 +598,6 @@ a.vcard:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .check span:last-child { font-family: var(--spray); font-size: 16px; text-transform: uppercase; font-weight: 400; letter-spacing: .02em; }
 .card .btn { font-size: 17px; }
 @media (max-width: 640px) { .btn-grad { font-size: 17px; } }
+/* a máscara de spray e o filtro só pintam dentro da caixa: folga para as letras altas do grafite */
+.poster .poster-spray { padding: .28em .12em .18em; margin: -.28em -.12em -.18em; }
+.poster-vermelho { padding-top: .25em; }
