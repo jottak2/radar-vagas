@@ -1,20 +1,8 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-04T08:32:16-03:00",
+  "atualizadoEm": "2026-12-04T08:44:28-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
-    {
-      "vaga": "Diretor de Arte Jr.",
-      "empresa": "oito.agency",
-      "local": "Brasil – Remoto",
-      "aderencia": "Alta",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4492640189/",
-      "obs": "CLT, remoto. Candidatura simplificada. O LinkedIn indica que seu perfil corresponde bem. Agência de live marketing (Red Bull, adidas, Netflix).",
-      "tipo": "Diretor de Arte Júnior",
-      "publicada": "2026-11-23",
-      "agencia": "Média"
-    },
     {
       "vaga": "Pessoa Diretora de Arte Jr",
       "empresa": "ID\\TBWA",
@@ -50,18 +38,6 @@ window.VAGAS_DATA = {
       "tipo": "Criação com IA",
       "publicada": "2026-11-18",
       "agencia": "Pequena"
-    },
-    {
-      "vaga": "Designer gráfico",
-      "empresa": "Onzze",
-      "local": "São Paulo – Híbrido",
-      "aderencia": "Alta",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4492627199/",
-      "obs": "Tempo integral. Peças para campanhas publicitárias, redes sociais e e-mail.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23",
-      "agencia": ""
     },
     {
       "vaga": "Designer",
@@ -124,18 +100,6 @@ window.VAGAS_DATA = {
       "agencia": "Grande"
     },
     {
-      "vaga": "Designer Gráfico / Bilíngue (espanhol)",
-      "empresa": "Ariadna Communications Group",
-      "local": "São Paulo – Híbrido",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4492974759/",
-      "obs": "Adaptação de campanhas de marca conhecida. Exige espanhol. Candidatura simplificada.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-20",
-      "agencia": "Média"
-    },
-    {
       "vaga": "Designer Integrado Júnior",
       "empresa": "OLIVER Latin America",
       "local": "São Paulo – Presencial",
@@ -169,18 +133,6 @@ window.VAGAS_DATA = {
       "obs": "Varejo. Nível júnior.",
       "tipo": "Designer Gráfico",
       "publicada": "2026-11-18",
-      "agencia": ""
-    },
-    {
-      "vaga": "Analista de Comunicação Visual – Automotivo",
-      "empresa": "Foursales",
-      "local": "São Paulo – Híbrido",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4492766070/",
-      "obs": "Comunicação visual para o setor automotivo.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-20",
       "agencia": ""
     },
     {
@@ -244,18 +196,6 @@ window.VAGAS_DATA = {
       "agencia": ""
     },
     {
-      "vaga": "Designer Junior",
-      "empresa": "LBV – Legião da Boa Vontade",
-      "local": "São Paulo – Presencial",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4490486259/",
-      "obs": "ONG, Bom Retiro. Nível júnior.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-17",
-      "agencia": ""
-    },
-    {
       "vaga": "Designer Sênior (100% remoto)",
       "empresa": "CBA B+G",
       "local": "São Paulo – Remoto",
@@ -265,18 +205,6 @@ window.VAGAS_DATA = {
       "obs": "Pede forte experiência em FMCG e embalagem.",
       "tipo": "Designer Gráfico",
       "publicada": "2026-11-17",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer gráfico",
-      "empresa": "Balzia",
-      "local": "Brasil – Remoto",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4492337072/",
-      "obs": "PJ, R$ 2.000 inicial.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-22",
       "agencia": ""
     },
     {
@@ -472,18 +400,6 @@ window.VAGAS_DATA = {
       "agencia": ""
     },
     {
-      "vaga": "Designer",
-      "empresa": "Casa das Essências",
-      "local": "São Paulo – Presencial",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4493013230/",
-      "obs": "R$ 2.300 + premiação. Social media, banners e vídeo em CapCut/Canva; nível abaixo do seu. Candidatura simplificada.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-24",
-      "agencia": ""
-    },
-    {
       "vaga": "Diretor de Arte (Remoto)",
       "empresa": "Não informada",
       "local": "Brasil – Remoto",
@@ -544,18 +460,6 @@ window.VAGAS_DATA = {
       "agencia": "Grande"
     },
     {
-      "vaga": "Senior Designer & Creative Strategist (Amazon & DTC)",
-      "empresa": "Remotivate",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4494904051/",
-      "obs": "US$ 3.000 a 5.000/mês, contrato (não CLT). Criativos para Amazon e e-commerce. Exige inglês.",
-      "tipo": "Designer Sênior",
-      "publicada": "2026-11-25",
-      "agencia": ""
-    },
-    {
       "vaga": "Especialista em Criação, Conteúdo e Eventos",
       "empresa": "Brunel (para empresa de tecnologia)",
       "local": "São Paulo – Presencial",
@@ -578,66 +482,6 @@ window.VAGAS_DATA = {
       "tipo": "Publicação",
       "publicada": "2026-11-24",
       "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico Sênior",
-      "empresa": "Empresa confidencial (marca de moda)",
-      "local": "São Paulo – Presencial",
-      "aderencia": "Alta",
-      "status": "A candidatar",
-      "link": "https://www.infojobs.com.br/vaga-de-designer-grafico-senior-em-sao-paulo__12232001.aspx",
-      "obs": "InfoJobs. Conceito e direção de arte de campanhas e coleções, acompanhamento de set, curadoria e tratamento de imagem. Pede 5 a 10 anos de experiência.",
-      "tipo": "Designer Sênior",
-      "publicada": "2026-11-18",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico Pleno",
-      "empresa": "Empresa confidencial",
-      "local": "São Paulo – Presencial",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.infojobs.com.br/vaga-de-designer-grafico-pleno-em-sao-paulo__12241492.aspx",
-      "obs": "InfoJobs. CLT, período integral. Produção gráfica, design digital e identidade visual; diferencial ter atuado com produto de tecnologia.",
-      "tipo": "Designer Pleno",
-      "publicada": "2026-11-23",
-      "agencia": ""
-    },
-    {
-      "vaga": "Assistente de Produção Digital – Design Gráfico",
-      "empresa": "Modi7",
-      "local": "São Paulo – Presencial",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.infojobs.com.br/vaga-de-assistente-producao-digital-design-grafico-em-sao-paulo__12238816.aspx",
-      "obs": "InfoJobs. R$ 3.500. Cargo de assistente, abaixo do seu nível. Contratação urgente.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-20",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico",
-      "empresa": "GS Consultoria Comercial",
-      "local": "São Paulo – Presencial",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.infojobs.com.br/vaga-de-designer-grafico-em-sao-paulo__12123006.aspx",
-      "obs": "InfoJobs. R$ 2.512.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-19",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer e Editor(a) de Vídeo",
-      "empresa": "Mira leads",
-      "local": "São Paulo – Híbrido",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.infojobs.com.br/vaga-de-designer-editora-video-design-grafico,-web-design-audiovisual-em-sao-paulo__12244601.aspx",
-      "obs": "InfoJobs. R$ 1.500 a 1.900; pede menos de 1 ano de experiência, bem abaixo do seu nível.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-24",
-      "agencia": "Pequena"
     },
     {
       "vaga": "Diretor de Arte",
@@ -685,18 +529,6 @@ window.VAGAS_DATA = {
       "obs": "Indeed. Escola: redes sociais, campanhas, eventos e conteúdo audiovisual.",
       "tipo": "Designer Pleno",
       "publicada": null,
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico Júnior",
-      "empresa": "Empresa confidencial",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Média",
-      "status": "Candidatado",
-      "link": "https://www.catho.com.br/vagas/designer-grafico-junior/39417813/",
-      "obs": "Catho. R$ 3.000. Você já enviou o CV pela Catho.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-25",
       "agencia": ""
     },
     {
