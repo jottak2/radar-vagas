@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-11-25T13:51:13-03:00",
+  "atualizadoEm": "2026-12-04T06:57:43-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -717,6 +717,336 @@ window.VAGAS_DATA = {
       "obs": "Catho. Você já enviou o CV pela Catho.",
       "tipo": "Diretor de Arte",
       "publicada": "2026-11-17"
+    },
+    {
+      "vaga": "Designer Gráfico",
+      "empresa": "Nest Comunicação",
+      "local": "Brasil – Home office",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://trampos.co/oportunidades/775261",
+      "obs": "Trampos e Indeed. Prestação de serviço (PJ). Conceito criativo de campanhas publicitárias e Key Visual.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Designer Gráfico",
+      "empresa": "BBDA",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://trampos.co/oportunidades/775307",
+      "obs": "Trampos. CLT. Designer gráfico/digital com foco em redes sociais e e-mail marketing.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-03"
+    },
+    {
+      "vaga": "Designer – Inteligência Artificial (IA)",
+      "empresa": "Grupo IEST",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://br.indeed.com/viewjob?jk=edc5a4b1f80e8d55",
+      "obs": "Indeed. CLT. Design com IA generativa, um dos seus pontos fortes.",
+      "tipo": "Designer Gráfico",
+      "publicada": null
+    },
+    {
+      "vaga": "Designer Gráfico",
+      "empresa": "Wepink",
+      "local": "São Paulo – Presencial",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4498296294/",
+      "obs": "LinkedIn e Catho. CLT. Marca de beleza.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-03"
+    },
+    {
+      "vaga": "Analista II – Designer Gráfico I E-commerce",
+      "empresa": "Grupo Boticário",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4498186225/",
+      "obs": "LinkedIn. Peças de e-commerce para marca de beleza.",
+      "tipo": "Designer Pleno",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Analista de Criação Junior",
+      "empresa": "L'Occitane en Provence",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4487192098/",
+      "obs": "LinkedIn. Marca de beleza; combina com seu portfólio de cosméticos.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Designer Gráfico Sênior – Mart",
+      "empresa": "Grupo Moas",
+      "local": "São Paulo – Presencial",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4498244490/",
+      "obs": "LinkedIn. Nível sênior, casa e decoração.",
+      "tipo": "Designer Sênior",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Designer Gráfico",
+      "empresa": "Neocoder",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.catho.com.br/vagas/designer-grafico/39538788/",
+      "obs": "Catho. A partir de R$ 5.000.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-03"
+    },
+    {
+      "vaga": "Designer Gráfico Sênior",
+      "empresa": "Recruta Expert",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.catho.com.br/vagas/designer-grafico-senior/39508394/",
+      "obs": "Catho. A partir de R$ 5.000. Consultoria de recrutamento.",
+      "tipo": "Designer Sênior",
+      "publicada": "2026-12-01"
+    },
+    {
+      "vaga": "Designer Gráfico – Pleno",
+      "empresa": "Empresa confidencial",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.catho.com.br/vagas/designer-grafico-pleno/39524597/",
+      "obs": "Catho.",
+      "tipo": "Designer Pleno",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Graphic Designer",
+      "empresa": "Rosewood São Paulo",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4498237597/",
+      "obs": "LinkedIn. Hotel de luxo. Pede inglês e motion.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Designer Gráfico Jr.",
+      "empresa": "Brida Distribuidora",
+      "local": "São Paulo – Presencial",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4498195898/",
+      "obs": "LinkedIn e Catho. CLT, R$ 2.704 a 3.515. Nível júnior.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-03"
+    },
+    {
+      "vaga": "Designer",
+      "empresa": "Seven Trade",
+      "local": "São Paulo – Híbrido",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4495895250/",
+      "obs": "LinkedIn. CLT.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Designer Júnior – SP",
+      "empresa": "Mattos Filho",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4487375219/",
+      "obs": "LinkedIn. Escritório de advocacia. Nível júnior.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Pessoa Analista de Marketing/Designer I – Genesis Genomics",
+      "empresa": "Grupo Fleury",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4498210993/",
+      "obs": "LinkedIn. Marketing e design para marca de saúde.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Analista de MKT – Criação e Conteúdo para Drogarias",
+      "empresa": "Grupo D'avó",
+      "local": "São Paulo – Presencial",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4493898871/",
+      "obs": "LinkedIn. Criação e conteúdo para varejo.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "[Novos Negócios] Designer Pleno",
+      "empresa": "Contabilizei",
+      "local": "São Paulo – Híbrido",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4488055921/",
+      "obs": "LinkedIn. Nível pleno.",
+      "tipo": "Designer Pleno",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Designer Pleno | Motion Designer (Remoto)",
+      "empresa": "VML",
+      "local": "Brasil – Remoto",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4494211233/",
+      "obs": "LinkedIn. Foco em motion (After Effects). Também anunciada pela WPP.",
+      "tipo": "Designer Pleno",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Designer de Branding Sênior",
+      "empresa": "SuperFrete",
+      "local": "Brasil – Remoto",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4497360837/",
+      "obs": "LinkedIn. Mais branding que campanha; startup de logística.",
+      "tipo": "Designer Sênior",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Advertising Marketing Designer",
+      "empresa": "Winona",
+      "local": "Brasil – Remoto",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4497680738/",
+      "obs": "LinkedIn. Empresa americana de saúde; inglês provavelmente exigido.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Creative Marketing Designer",
+      "empresa": "Jobgether (empresa parceira)",
+      "local": "Brasil – Remoto",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4495995281/",
+      "obs": "LinkedIn. Vaga em inglês, idioma provavelmente exigido.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Designer Gráfico | Social Media & Creative Design",
+      "empresa": "Kora Agency",
+      "local": "Brasil – Home office",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://trampos.co/oportunidades/775278",
+      "obs": "Trampos. Prestação de serviço (PJ). Agência de branding.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-03"
+    },
+    {
+      "vaga": "Diretor de Arte",
+      "empresa": "Soccer Hospitality Holding",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.catho.com.br/vagas/diretor-de-arte/39422272/",
+      "obs": "Catho. Nível não informado.",
+      "tipo": "Diretor de Arte",
+      "publicada": "2026-11-25"
+    },
+    {
+      "vaga": "Designer Gráfico",
+      "empresa": "XBZ Brindes",
+      "local": "São Paulo – Presencial",
+      "aderencia": "Baixa",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4495843253/",
+      "obs": "LinkedIn e Catho. CLT. Brindes.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-11-27"
+    },
+    {
+      "vaga": "Designer Gráfico Júnior",
+      "empresa": "Jobbol",
+      "local": "São Paulo – Presencial",
+      "aderencia": "Baixa",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4495875926/",
+      "obs": "LinkedIn. R$ 3.200. Consultoria de recrutamento.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Assistente Criação – Venda Direta",
+      "empresa": "L'Occitane en Provence",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Baixa",
+      "status": "A candidatar",
+      "link": "https://www.linkedin.com/jobs/view/4487192097/",
+      "obs": "LinkedIn. Cargo de assistente, abaixo do seu nível.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-02"
+    },
+    {
+      "vaga": "Designer Gráfico",
+      "empresa": "Riccó Móveis",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Baixa",
+      "status": "A candidatar",
+      "link": "https://www.catho.com.br/vagas/designer-grafico/39434590/",
+      "obs": "Catho.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-11-26"
+    },
+    {
+      "vaga": "Designer Gráfico | Óticas Prevent",
+      "empresa": "Ótica Prevent",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Baixa",
+      "status": "A candidatar",
+      "link": "https://www.catho.com.br/vagas/designer-grafico-oticas-prevent/39438126/",
+      "obs": "Catho.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-11-26"
+    },
+    {
+      "vaga": "Auxiliar de Design Gráfico",
+      "empresa": "Fundação Osesp",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Baixa",
+      "status": "A candidatar",
+      "link": "https://br.indeed.com/viewjob?jk=4bc2708067745858",
+      "obs": "Indeed. Cargo de auxiliar, abaixo do seu nível.",
+      "tipo": "Designer Gráfico",
+      "publicada": null
+    },
+    {
+      "vaga": "Designer",
+      "empresa": "Metalúrgica Barra do Piraí",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Baixa",
+      "status": "A candidatar",
+      "link": "https://trampos.co/oportunidades/775303",
+      "obs": "Trampos. Prestação de serviço (PJ). Indústria.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-03"
     }
   ]
 };
