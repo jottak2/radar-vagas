@@ -126,6 +126,7 @@ const GROUND=(()=>{const h=65,b=buf(TW,h),n=vnoise(TW,h,16);
   for(let k=0;k<5;k++){const px0=SI(0,TW),py0=SI(14,48),pw=SI(24,60),ph=SI(6,14);for(let y=0;y<ph;y++)for(let i=0;i<pw;i++){const e=Math.min(i,pw-1-i,y,ph-1-y);if(e<2&&sr()<.5)continue;b.set(px0+i,py0+y,shade(mix('#29272a','#333033',n(px0+i,py0+y)),.9+sr()*.06))}}
   for(let k=0;k<8;k++){let cx=SI(0,TW),cy=SI(14,60);for(let s=0;s<SI(8,26);s++){b.set(cx,cy,'#1c1a1d');cx+=1;cy+=SI(-1,1)}}
   return b.canvas()})();
+const IMG={};for(const n of ['casas','muro']){const im=new Image();im.onload=()=>{im.ok=true};im.src='img/'+n+'.png?v=1';IMG[n]=im}
 const layer=(img,f,y,ext=0)=>{const o=Math.floor((scroll*f+ext)%TW);x.drawImage(img,-o,y);x.drawImage(img,TW-o,y)};
 
 /* ---------- obstáculos (maiores) ---------- */
@@ -293,7 +294,7 @@ function skater(){
   board(PX,y0-8-(!ground&&flipA>0&&flipA<.6?3:0),ground?0:Math.min(flipA*1.6,1));puppet(pose());x.drawImage(PC,PX-OX,y0-OY);
   if(ground&&!duck){const sp=Math.floor(fr/3)%2;x.fillStyle='#8d7f73';x.fillRect(PX-14+sp,GY-2,1,1);x.fillRect(PX+10+sp,GY-2,1,1)}}
 function draw(){x.save();if(shake>.2){x.translate(Math.round(R(-1,1)*shake),Math.round(R(-1,1)*shake));shake*=.86}
-  x.drawImage(SKY,0,0);layer(CLOUD,.03,0,fr*.05);layer(FAR,.08,46);layer(MID,.2,98);layer(NEAR,.45,26);layer(WALLT,1,130);layer(GROUND,1,205);
+  x.drawImage(SKY,0,0);layer(CLOUD,.03,0,fr*.05);layer(FAR,.08,46);layer(MID,.2,98);if(IMG.casas.ok)layer(IMG.casas,.45,10);else layer(NEAR,.45,26);if(IMG.muro.ok)layer(IMG.muro,1,130);else{layer(WALLT,1,130);layer(GROUND,1,205)}
   for(const o of ob)drawOb(o);skater();for(const p of parts){x.fillStyle=p.c;x.globalAlpha=Math.min(1,p.l/14);x.fillRect(Math.round(p.x),Math.round(p.y),1,1)}x.globalAlpha=1;
   const v=x.createLinearGradient(0,0,0,H);v.addColorStop(0,'rgba(20,10,30,.18)');v.addColorStop(.55,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.28)');x.fillStyle=v;x.fillRect(0,0,W,H);x.restore()}
 let last=performance.now();
