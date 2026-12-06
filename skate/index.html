@@ -110,8 +110,17 @@ h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
 .rec li em{font-style:normal;color:var(--mut);font-family:var(--font);font-size:13px;letter-spacing:0}
 .rec li.vazio{display:block;color:var(--mut);font-family:var(--font);font-size:15px;letter-spacing:0}
 footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
-@media(max-width:600px){.rec{grid-template-columns:minmax(0,1fr)}}
+.trilha{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;border-top:1px solid var(--line);padding-top:24px}
+.trilha h2{font:400 34px/1 var(--spray);text-transform:uppercase;margin:0 0 8px}
+.trilha p{margin:0 0 14px;color:var(--mut);font-size:14px}
+.yt{width:356px;max-width:100%;min-height:200px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000}
+.yt iframe{display:block;width:100%;height:200px;border:0}
+@media(max-width:600px){.rec,.trilha{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section class="trilha">
+  <div><h2>Trilha do rolê</h2><p>Céu Azul, do Charlie Brown Jr., toca desde o primeiro clique e começa de novo quando acaba.</p><button class="ghost" id="bMus" type="button">Música: ligada</button></div>
+  <div class="yt"><div id="yt"></div></div>
+</section>
 <section class="rec">
   <div><h2>Seus melhores rolês</h2><p>Os 5 maiores percursos, com as 4 letras de quem fez, ficam salvos neste navegador.</p></div>
   <ol id="lst"></ol>
@@ -119,6 +128,6 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 <footer><span>Feito em pixel, em São Paulo.</span><span>Pule cones, tambores, sacos, caixotes e cavaletes. Abaixe dos pombos.</span></footer>
 </div>
 
-<script src="game.js?v=18"></script>
+<script src="game.js?v=19"></script>
 </body>
 </html>

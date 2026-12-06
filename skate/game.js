@@ -29,7 +29,17 @@ const MPX=12;
 /* ---------- som ---------- */
 let AC=null,mute=false;try{mute=localStorage.getItem('snr-mute')==='1'}catch(e){}
 const bSom=document.getElementById('bSom');const somTxt=()=>bSom.textContent='Som: '+(mute?'desligado':'ligado');somTxt();
-function au(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})}
+const MUS=['0dLX40UMUKo','4P5Qvpni4NU','r3ijnlHHxbA'];let yt=null,ytOk=false,mi=0,musOn=true;try{musOn=localStorage.getItem('snr-mus')!=='0'}catch(e){}
+const bMus=document.getElementById('bMus');const musTxt=()=>{if(bMus)bMus.textContent='Música: '+(musOn?'ligada':'desligada')};musTxt();
+function musica(){if(!musOn)return;if(yt){if(ytOk)try{yt.playVideo()}catch(e){}return}yt='carregando';
+  window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:'356',height:'200',videoId:MUS[mi],playerVars:{autoplay:1,playsinline:1,rel:0},events:{
+    onReady:e=>{ytOk=true;e.target.setVolume(45);if(mute)e.target.mute();if(musOn)e.target.playVideo()},
+    onStateChange:e=>{if(e.data===0){e.target.seekTo(0,true);e.target.playVideo()}},
+    onError:e=>{if(++mi<MUS.length)e.target.loadVideoById(MUS[mi])}}})};
+  const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}
+function toggleMus(){musOn=!musOn;try{localStorage.setItem('snr-mus',musOn?'1':'0')}catch(e){}musTxt();if(musOn)musica();else if(ytOk)try{yt.pauseVideo()}catch(e){}}
+if(bMus)bMus.addEventListener('click',toggleMus);
+function au(){musica();if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})}
 function snd(t){if(mute||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime,P={jump:['square',300,620,.09,.045],land:['triangle',140,70,.06,.06],hit:['sawtooth',240,45,.38,.07],blip:['square',880,1320,.07,.03]}[t];
   o.type=P[0];o.frequency.setValueAtTime(P[1],n);o.frequency.exponentialRampToValueAtTime(P[2],n+P[3]);g.gain.setValueAtTime(P[4],n);g.gain.exponentialRampToValueAtTime(.0001,n+P[3]);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+P[3]+.02)}catch(e){}}
 
@@ -69,7 +79,7 @@ const pJ=document.getElementById('pJ'),pD=document.getElementById('pD');
 function jumpDown(){au();if(st==='menu'||st==='over'){reset();screen('playing');return}if(st!=='playing')return;holdJ=true;if(ground&&!duck){ground=false;vy=-5.7;holdT=0;flipA=0;snd('jump')}}
 const jumpUp=()=>{holdJ=false};
 function pause(){if(st==='playing')screen('paused');else if(st==='paused')screen('playing')}
-function toggleMute(){mute=!mute;if(mute)tremSomFim();try{localStorage.setItem('snr-mute',mute?'1':'0')}catch(e){}somTxt()}
+function toggleMute(){mute=!mute;if(mute)tremSomFim();if(ytOk)try{mute?yt.mute():yt.unMute()}catch(e){}try{localStorage.setItem('snr-mute',mute?'1':'0')}catch(e){}somTxt()}
 addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;const k=e.key;
   if(k===' '||k==='ArrowUp'||k==='w'||k==='W'){if(e.target.tagName==='BUTTON'&&k===' '&&st!=='playing')return;e.preventDefault();if(!e.repeat)jumpDown();pJ.classList.add('on')}
   else if(k==='ArrowDown'||k==='s'||k==='S'){e.preventDefault();duck=true;pD.classList.add('on')}
@@ -91,8 +101,8 @@ function box(){if(ground&&duck)return{x:PX-18,y:GY-58,w:36,h:58};if(!ground)retu
 function die(){st='dead';shake=5;snd('hit');dead={x:PX,y:GY+py,vx:1.8,vy:-3.4,a:0,bx:PX,by:GY-8+py,bvx:4,bvy:-2.4,ba:0};
   for(let i=0;i<16;i++)parts.push({x:PX+R(-6,12),y:GY-2,vx:R(-1,3),vy:R(-2.6,-.6),l:R(18,36),r:R(.6,1.6),c:i%2?'200,186,170':'150,136,126'})}
 function dust(){for(let i=0;i<9;i++)parts.push({x:PX+R(-18,18),y:GY-1,vx:R(-2,-.4),vy:R(-1,-.2),l:R(12,24),r:R(.6,1.5),c:'170,156,144'})}
-/* trem passando atrás do muro a cada 10 s, alternando o sentido */
-let trem=null,tremT=420,tremD=1,lastScroll=0;const TL=4*153;
+/* trem passando atrás do muro a cada 30 s, alternando o sentido */
+const VT=4.2;let trem=null,tremT=1500,tremD=1,lastScroll=0;const TL=4*153;
 /* som do trem: ronco grave + chiado do trilho, batidas ta-tá das rodas nas juntas e buzina na chegada */
 let TS=null,NB=null;
 function ruido(){if(NB)return NB;const n=AC.sampleRate*2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=l*3.2+w*.08}return NB=b}
@@ -109,12 +119,12 @@ function clack(p){if(mute||!AC||!TS)return;try{const t=AC.currentTime;[0,.075].f
   const g=AC.createGain();g.gain.setValueAtTime(.0001,t+dt);g.gain.exponentialRampToValueAtTime(.32*p,t+dt+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dt+.06);s.connect(f).connect(g).connect(TS.pan||AC.destination);s.start(t+dt,Math.random());s.stop(t+dt+.08)})}catch(e){}}
 const TRUQ=[];for(let c=0;c<4;c++){TRUQ.push(c*153+22,c*153+128)}
 function moveTrem(k){const ds=scroll-lastScroll;lastScroll=scroll;tremT+=k;
-  if(!trem&&tremT>=600){tremT=0;tremD=-tremD;trem={d:tremD,x:tremD>0?-TL-10:W+10};tremSomIni()}
-  if(trem){const x0=trem.x;trem.x+=trem.d*11*k-ds*.85;
+  if(!trem&&tremT>=1800){tremT=0;tremD=-tremD;const vs=tremD*VT-(ds/Math.max(k,.01))*.85;trem={d:tremD,x:vs>0?-TL-10:W+10};tremSomIni()}
+  if(trem){const x0=trem.x;trem.x+=trem.d*VT*k-ds*.85;
     const vis=Math.max(0,Math.min(trem.x+TL,W)-Math.max(trem.x,0))/W,near=Math.min(1,vis*1.6+(Math.max(0,1-Math.min(Math.abs(trem.x+TL-0),Math.abs(trem.x-W))/160))*.25);
     if(TS){try{TS.gm.gain.setTargetAtTime(mute?0:.2*near,AC.currentTime,.08);if(TS.pan)TS.pan.pan.setTargetAtTime(Math.max(-.8,Math.min(.8,((trem.x+TL/2)-W/2)/W)),AC.currentTime,.1)}catch(e){}}
     for(const q of TRUQ){const a=x0+(trem.d<0?TL-q:q),b=trem.x+(trem.d<0?TL-q:q);if((a-W/2)*(b-W/2)<=0&&a!==b)clack(.6+.4*vis)}
-    if((trem.d>0&&trem.x>W+20)||(trem.d<0&&trem.x<-TL-20)){trem=null;tremSomFim()}}}
+    if(trem.x>W+20||trem.x<-TL-20){trem=null;tremSomFim()}}}
 function update(k){fr+=k;moveTrem(k);
   if(st==='menu'){scroll+=1.6*k;return}
   if(st==='playing'){spd=Math.min(9,spd+.001*k);const dx=spd*k;dist+=dx;scroll+=dx;
