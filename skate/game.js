@@ -226,22 +226,29 @@ function snd(t){if(mute||!AC)return;try{const o=AC.createOscillator(),g=AC.creat
 
 /* ---------- recordes ---------- */
 function recs(){try{const r=JSON.parse(localStorage.getItem('snr-recordes')||'[]');return Array.isArray(r)?r:[]}catch(e){return[]}}
-function saveRec(m){const r=recs();r.push({m,d:new Date().toLocaleDateString('pt-BR')});r.sort((a,b)=>b.m-a.m);const t=r.slice(0,5);try{localStorage.setItem('snr-recordes',JSON.stringify(t))}catch(e){}return t}
+let lastNome='';try{lastNome=localStorage.getItem('snr-nome')||''}catch(e){}
+const limpaNome=s=>String(s||'').toUpperCase().normalize('NFD').replace(/[^A-Z0-9]/g,'').slice(0,4);
+const entraNoTop=m=>{const r=recs();return m>0&&(r.length<5||m>(+r[r.length-1].m||0))};
+function saveRec(m,n){const r=recs();r.push({n:limpaNome(n)||'????',m,d:new Date().toLocaleDateString('pt-BR')});r.sort((a,b)=>b.m-a.m);const t=r.slice(0,5);try{localStorage.setItem('snr-recordes',JSON.stringify(t))}catch(e){}return t}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad5=n=>String(Math.floor(n)).padStart(5,'0');
 function listHTML(r,small){if(!r.length)return small?'<li><span>Nenhum rolê ainda.</span></li>':'<li class="vazio">Nenhum rolê ainda. Bora andar?</li>';
-  return r.map((v,i)=>small?`<li><span>${i+1}. ${esc(v.m)} m</span><span>${esc(v.d)}</span></li>`:`<li><span>${i+1}º</span><span>${esc(v.m)} m</span><em>${esc(v.d)}</em></li>`).join('')}
+  return r.map((v,i)=>small?`<li><span>${i+1}. <b>${esc(v.n||'----')}</b></span><span>${esc(v.m)} m</span></li>`:`<li><span>${i+1}º</span><span><b>${esc(v.n||'----')}</b> ${esc(v.m)} m</span><em>${esc(v.d)}</em></li>`).join('')}
 function paintRecs(){const r=recs();best=r.length?+r[0].m||0:0;document.getElementById('lst').innerHTML=listHTML(r,false);document.getElementById('hR').textContent=pad5(best)}
 paintRecs();
 
 /* ---------- telas ---------- */
 const ov=document.getElementById('ov'),hD=document.getElementById('hD'),bP=document.getElementById('bPausa');
-function screen(s){prev=st==='rec'?prev:st;st=s;bP.textContent=s==='paused'?'Continuar':'Pausar';
+function screen(s,opt){prev=st==='rec'?prev:st;st=s;bP.textContent=s==='paused'?'Continuar':'Pausar';
   if(s==='playing'){ov.hidden=true;return}ov.hidden=false;
   if(s==='menu')ov.innerHTML='<div><p class="k">São Paulo, fim de tarde</p><h2>Partiu sessão?</h2><p>Pule cones, tambores, sacos de lixo, caixotes e cavaletes. Abaixe quando os pombos vierem. Quanto mais longe, mais rápido.</p><div class="bt"><button class="btn" data-a="play">Andar →</button><button class="btn sec" data-a="rec">Recordes</button></div></div>';
   if(s==='paused')ov.innerHTML='<div><h2>Pausado</h2><p>Respira e volta pro rolê.</p><div class="bt"><button class="btn" data-a="resume">Continuar →</button><button class="btn sec" data-a="play">Recomeçar</button></div></div>';
-  if(s==='over'){const m=Math.floor(dist/MPX),nb=m>best;saveRec(m);paintRecs();
-    ov.innerHTML=`<div><p class="k">Tomou um tombo</p><h2>${m} m</h2><p>${nb?'Novo recorde! Esse foi o seu melhor rolê.':'Seu recorde é '+best+' m. Dá pra ir mais longe.'}</p><div class="bt"><button class="btn" data-a="play">De novo →</button><button class="btn sec" data-a="rec">Recordes</button></div></div>`}
+  if(s==='nome'){const m=Math.floor(dist/MPX),nb=m>best;
+    ov.innerHTML=`<div><p class="k">${nb?'Novo recorde!':'Você entrou no top 5'}</p><h2>${m} m</h2><p>Deixe sua marca no ranking: até 4 letras.</p><form class="nome" id="fNome" autocomplete="off"><input id="iNome" maxlength="4" autocapitalize="characters" spellcheck="false" aria-label="Suas 4 letras" placeholder="AAAA" value="${esc(lastNome)}"><button class="btn" type="submit">Salvar →</button></form></div>`;
+    const fi=document.getElementById('iNome');fi.addEventListener('input',()=>{fi.value=limpaNome(fi.value)});setTimeout(()=>{try{fi.focus({preventScroll:true});fi.select()}catch(_){}},60);
+    document.getElementById('fNome').addEventListener('submit',e=>{e.preventDefault();const n=limpaNome(fi.value);if(!n){fi.focus();return}lastNome=n;try{localStorage.setItem('snr-nome',n)}catch(_){}saveRec(m,n);paintRecs();screen('over',{salvo:true,nb})});return}
+  if(s==='over'){const m=Math.floor(dist/MPX),nb=opt&&opt.salvo?opt.nb:m>best;if(!(opt&&opt.salvo))paintRecs();
+    ov.innerHTML=`<div><p class="k">Tomou um tombo</p><h2>${m} m</h2><p>${nb?'Novo recorde, '+esc(lastNome)+'! Esse foi o melhor rolê.':'O recorde é '+best+' m. Dá pra ir mais longe.'}</p><div class="bt"><button class="btn" data-a="play">De novo →</button><button class="btn sec" data-a="rec">Recordes</button></div></div>`}
   if(s==='rec')ov.innerHTML=`<div><h2>Recordes</h2><ol>${listHTML(recs(),true)}</ol><div class="bt"><button class="btn sec" data-a="back">Voltar</button></div></div>`;
   const f=ov.querySelector('.btn');if(f&&matchMedia('(pointer:fine)').matches)f.focus({preventScroll:true})}
 ov.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;au();const v=a.dataset.a;
@@ -254,7 +261,7 @@ function jumpDown(){au();if(st==='menu'||st==='over'){reset();screen('playing');
 const jumpUp=()=>{holdJ=false};
 function pause(){if(st==='playing')screen('paused');else if(st==='paused')screen('playing')}
 function toggleMute(){mute=!mute;try{localStorage.setItem('snr-mute',mute?'1':'0')}catch(e){}somTxt()}
-addEventListener('keydown',e=>{const k=e.key;
+addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;const k=e.key;
   if(k===' '||k==='ArrowUp'||k==='w'||k==='W'){if(e.target.tagName==='BUTTON'&&k===' '&&st!=='playing')return;e.preventDefault();if(!e.repeat)jumpDown();pJ.classList.add('on')}
   else if(k==='ArrowDown'||k==='s'||k==='S'){e.preventDefault();duck=true;pD.classList.add('on')}
   else if(k==='p'||k==='P'||k==='Escape')pause();else if(k==='m'||k==='M')toggleMute()});
@@ -287,7 +294,7 @@ function update(k){fr+=k;
   if(dead){deadT+=k;spd*=Math.pow(.94,k);scroll+=spd*k;for(const o of ob)o.x-=spd*k;const d=dead;
     d.vy+=.22*k;d.x+=d.vx*k;d.y+=d.vy*k;if(d.y<GY)d.a+=.17*k;if(d.y>=GY){d.y=GY;d.vy=0;d.vx*=.85}
     const bf=IMG.skatista.ok?GY-5:GY-8;d.bvy+=.28*k;d.bx+=d.bvx*k;d.by+=d.bvy*k;if(d.by<bf)d.ba+=.32*k;if(d.by>bf){d.by=bf;d.bvy*=-.35;d.bvx*=.9;d.ba*=.6}
-    if(st==='dead'&&deadT>55)screen('over')}
+    if(st==='dead'&&deadT>55)screen(entraNoTop(Math.floor(dist/MPX))?'nome':'over')}
   for(const p of parts){p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=.07*k;p.l-=k}parts=parts.filter(p=>p.l>0)}
 function drawOb(o){const a=Math.round(o.x);if(o.t!=='pombo'&&IMG.obstaculos.ok){const f=OBF[o.t];x.fillStyle='rgba(10,8,8,.35)';x.fillRect(a-2,GY,o.w+4,2);x.drawImage(IMG.obstaculos,f[0]*60,0,60,40,a-f[1],GY-40,60,40);return}if(o.t==='pombo'&&IMG.pombos.ok){const q=[0,1,2,1][Math.floor(fr/5)%4];x.drawImage(IMG.pombos,q*32,0,32,24,a-5,o.y-7,32,24);return}if(o.t==='pombo'){const f=Math.floor(fr/5)%4;x.drawImage(POMBO[[0,1,2,1][f]],a-1,o.y-1);return}
   const s=OB[o.t][2];x.fillStyle='rgba(10,8,8,.35)';x.fillRect(a-1,GY,o.w+3,2);x.drawImage(s,a-1,o.y-1)}

@@ -72,6 +72,11 @@ h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
 .btn.sec{background:transparent;border:1px solid #6b5a52}
 .ov ol{list-style:none;margin:0 auto 14px;padding:0;min-width:220px;max-width:300px;font:16px var(--cond);letter-spacing:.03em}
 .ov li{display:flex;justify-content:space-between;gap:16px;padding:4px 0;border-bottom:1px solid #3a2e2a}
+.ov li b,.rec li b{font-weight:400;color:var(--red2);margin-right:6px}
+.nome{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.nome input{width:8.4ch;height:52px;padding:0 0 0 .45em;border:2px solid var(--red);border-radius:4px;background:#120c0c;color:#fff;font:30px var(--cond);letter-spacing:.35em;text-transform:uppercase;text-align:left}
+.nome input:focus{outline:2px solid var(--red2);outline-offset:2px}
+@media(max-width:600px){.nome input{height:44px;font-size:24px}}
 @media(max-width:600px){.ov p{font-size:13px;margin-bottom:8px}.ov .k{display:none}.ov h2{font-size:28px;margin-bottom:4px}.btn{height:44px;padding:0 16px;font-size:16px}.hud{font-size:12px;top:6px}.top>span{display:none}}
 </style>
 <div class="game">
@@ -108,12 +113,12 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 @media(max-width:600px){.rec{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="rec">
-  <div><h2>Seus melhores rolês</h2><p>Os 5 maiores percursos ficam salvos só neste navegador.</p></div>
+  <div><h2>Seus melhores rolês</h2><p>Os 5 maiores percursos, com as 4 letras de quem fez, ficam salvos neste navegador.</p></div>
   <ol id="lst"></ol>
 </section>
 <footer><span>Feito em pixel, em São Paulo.</span><span>Pule cones, tambores, sacos, caixotes e cavaletes. Abaixe dos pombos.</span></footer>
 </div>
 
-<script src="game.js?v=9"></script>
+<script src="game.js?v=10"></script>
 </body>
 </html>
