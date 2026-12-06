@@ -14,8 +14,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
 /* VOICE: rua, fim de tarde, gíria de pista; curto e direto.
-   IDEA: um fliperama de bolso, com a calçada de São Paulo dentro da caixa.
-   PICTURE: o jogo em pixel art (prédios com caixa d'água, muro pixado, poste aceso) é a peça principal.
+   IDEA: um rolê de fim de tarde, com a calçada de São Paulo dentro da caixa.
+   PICTURE: o jogo em alta resolução, renderizado em 3D (céu de fim de tarde, paredão de prédios, favela com caixa d'água, fiação, muro pixado) é a peça principal.
    COLOUR and TYPE: noite quente fixa nos dois temas; vermelho do shape e da mochila como acento. Mesma tipografia do Radar de vagas: Sedgwick (spray) nos títulos e botões, Anton nos rótulos e no placar, Clash Grotesk no texto.
    LAYOUT: título modesto, jogo largo logo abaixo, controles grandes embaixo, recordes no fim. */
 @font-face{font-family:"Sedgwick Ave Display";src:url(../assets/sedgwick-ave-display.woff2) format("woff2");font-display:swap}
@@ -45,7 +45,7 @@ h1{font:400 clamp(40px,8vw,64px)/.95 var(--spray);text-transform:uppercase;margi
 h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
 </style>
 <header class="top">
-  <a href="../">← Radar de vagas</a><span>Jottak2 · um rolê em pixel</span>
+  <a href="../">← Radar de vagas</a><span>Jottak2 · um rolê em São Paulo</span>
   <div class="acts">
     <button class="ghost" id="bSom" type="button">Som: ligado</button>
     <button class="ghost" id="bPausa" type="button">Pausar</button>
@@ -58,7 +58,7 @@ h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
 
 <style>
 .game{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#120c0c;box-shadow:0 30px 60px -30px rgba(227,33,28,.35)}
-#c{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}
+#c{display:block;width:100%;aspect-ratio:16/9;touch-action:none}
 .hud{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;font:15px var(--cond);text-transform:uppercase;letter-spacing:.04em;color:#cbbdb2;pointer-events:none;text-shadow:0 1px 0 #000}
 .hud b{color:#fff;font-weight:400;margin-left:8px}
 .ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;background:rgba(14,10,9,.58)}
@@ -72,6 +72,11 @@ h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
 .btn.sec{background:transparent;border:1px solid #6b5a52}
 .ov ol{list-style:none;margin:0 auto 14px;padding:0;min-width:220px;max-width:300px;font:16px var(--cond);letter-spacing:.03em}
 .ov li{display:flex;justify-content:space-between;gap:16px;padding:4px 0;border-bottom:1px solid #3a2e2a}
+.ov li b,.rec li b{font-weight:400;color:var(--red2);margin-right:6px}
+.nome{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.nome input{width:8.4ch;height:52px;padding:0 0 0 .45em;border:2px solid var(--red);border-radius:4px;background:#120c0c;color:#fff;font:30px var(--cond);letter-spacing:.35em;text-transform:uppercase;text-align:left}
+.nome input:focus{outline:2px solid var(--red2);outline-offset:2px}
+@media(max-width:600px){.nome input{height:44px;font-size:24px}}
 @media(max-width:600px){.ov p{font-size:13px;margin-bottom:8px}.ov .k{display:none}.ov h2{font-size:28px;margin-bottom:4px}.btn{height:44px;padding:0 16px;font-size:16px}.hud{font-size:12px;top:6px}.top>span{display:none}}
 </style>
 <div class="game">
@@ -108,12 +113,12 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 @media(max-width:600px){.rec{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="rec">
-  <div><h2>Seus melhores rolês</h2><p>Os 5 maiores percursos ficam salvos só neste navegador.</p></div>
+  <div><h2>Seus melhores rolês</h2><p>Os 5 maiores percursos, com as 4 letras de quem fez, ficam salvos neste navegador.</p></div>
   <ol id="lst"></ol>
 </section>
-<footer><span>Feito em pixel, em São Paulo.</span><span>Pule cones, tambores, sacos, caixotes e cavaletes. Abaixe dos pombos.</span></footer>
+<footer><span>Feito em 3D no Blender, em São Paulo.</span><span>Pule cones, tambores, sacos, caixotes e cavaletes. Abaixe dos pombos.</span></footer>
 </div>
 
-<script src="game.js?v=2"></script>
+<script src="game.js?v=13"></script>
 </body>
 </html>
