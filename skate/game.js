@@ -29,12 +29,40 @@ const MPX=12;
 /* ---------- som ---------- */
 let AC=null,mute=false;try{mute=localStorage.getItem('snr-mute')==='1'}catch(e){}
 const bSom=document.getElementById('bSom');const somTxt=()=>bSom.textContent='Som: '+(mute?'desligado':'ligado');somTxt();
-/* CD em meio-tom: gira e pulsa numa batida fixa, como enfeite da página */
-const tocando=true;
+/* trilha: a pessoa escolhe uma música do próprio aparelho (nada é enviado) ou toca a trilha original do jogo,
+   gerada aqui no navegador. O CD em meio-tom pulsa com o som de verdade (analisador de áudio). */
+let AN=null,FD=null,MG=null,fonte=null,elA=null,gerada=null;
+const fx=document.getElementById('faixa');const setFx=t=>{if(fx)fx.textContent=t};
+function rotaMus(){au();if(!AC)return false;if(!AN){AN=AC.createAnalyser();AN.fftSize=512;AN.smoothingTimeConstant=.7;FD=new Uint8Array(AN.frequencyBinCount);MG=AC.createGain();MG.gain.value=mute?0:.9;MG.connect(AN);AN.connect(AC.destination)}return true}
+function pararMus(){if(elA){elA.pause()}if(gerada){clearInterval(gerada.t);gerada=null}}
+const inArq=document.getElementById('arq');
+if(inArq)inArq.addEventListener('change',()=>{const f=inArq.files&&inArq.files[0];if(!f||!rotaMus())return;pararMus();
+  if(!elA){elA=new Audio();elA.loop=true;fonte=AC.createMediaElementSource(elA);fonte.connect(MG)}
+  elA.src=URL.createObjectURL(f);elA.play().catch(()=>{});setFx('Tocando: '+f.name.replace(/\.[^.]+$/,''))});
+/* trilha original: rock de fim de tarde, 92 bpm, Ré – Si menor – Sol – Lá */
+const NT=n=>440*Math.pow(2,(n-69)/12);
+function tocarGerada(){if(!rotaMus())return;pararMus();const bpm=92,sp=60/bpm/2;let passo=0,prox=AC.currentTime+.08;
+  const PROG=[[50,54,57],[47,50,54],[43,47,50],[45,49,52]],BAIXO=[38,35,31,33],MEL=[66,null,69,66,64,null,62,null,62,64,66,null,64,62,59,null];
+  const nota=(f,t,d,tipo,vol,corte)=>{const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type=tipo;o.frequency.value=f;lp.type='lowpass';lp.frequency.value=corte;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(lp).connect(g).connect(MG);o.start(t);o.stop(t+d+.02)};
+  const ruidoBate=(t,d,f,vol,tipo)=>{const s=AC.createBufferSource();s.buffer=ruido();const fl=AC.createBiquadFilter();fl.type=tipo;fl.frequency.value=f;const g=AC.createGain();
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl).connect(g).connect(MG);s.start(t,Math.random());s.stop(t+d+.02)};
+  const bumbo=t=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(MG);o.start(t);o.stop(t+.32)};
+  function agenda(){while(prox<AC.currentTime+.2){const p=passo%16,c=Math.floor(passo/16)%4,t=prox;
+      if(p%8===0||p===11)bumbo(t);if(p===4||p===12)ruidoBate(t,.18,1800,.5,'bandpass');ruidoBate(t,p%2?.03:.05,7000,p%2?.08:.14,'highpass');
+      if(p%2===0)nota(NT(BAIXO[c]),t,sp*1.8,'triangle',.32,600);
+      if(p===0||p===6||p===10)PROG[c].forEach(n=>nota(NT(n),t,sp*(p===0?5:3.5),'sawtooth',.045,1400));
+      const m=MEL[(p+c*3)%16];if(m&&c%2===1)nota(NT(m),t,sp*1.6,'square',.04,2200);
+      passo++;prox+=sp}}
+  agenda();gerada={t:setInterval(agenda,50)};setFx('Tocando: Fim de tarde (trilha do jogo)')}
+const bGer=document.getElementById('bGer'),bPar=document.getElementById('bPar');
+if(bGer)bGer.addEventListener('click',tocarGerada);if(bPar)bPar.addEventListener('click',()=>{pararMus();setFx('Música parada')});
+let tocando=false;
 {const cd=document.getElementById('cd');if(cd){const g=cd.getContext('2d'),S=cd.width,C=S/2,R=C-6,HOLE=R*.13,LAB=R*.34,ST=6;let ang=0,env=0,t0=performance.now(),nb=0;
   function frame(t){const dt=Math.min(50,t-t0);t0=t;const bpm=92,beat=60000/bpm;
-    if(tocando){const ph=(t%beat)/beat;if(ph<.05&&t-nb>beat*.6){nb=t;env=1}ang+=dt*.0009}else ang+=dt*.00015;
-    env*=Math.pow(.9,dt/16.7);const sc=1+env*.05;g.clearRect(0,0,S,S);
+    let lv=0;if(AN&&(gerada||(elA&&!elA.paused))){AN.getByteFrequencyData(FD);let b=0;for(let i=1;i<10;i++)b+=FD[i];lv=b/9/255}
+    tocando=lv>.05;if(tocando){if(lv>env)env=lv;ang+=dt*(.0006+lv*.0012)}else ang+=dt*.00015;
+    env*=Math.pow(.88,dt/16.7);const sc=1+env*.05;g.clearRect(0,0,S,S);
     for(let r=HOLE+3;r<=R;r+=ST){const n=Math.max(8,Math.floor(2*Math.PI*r/ST));
       for(let i=0;i<n;i++){const a=i/n*Math.PI*2,x=C+Math.cos(a+ang)*r*sc,y=C+Math.sin(a+ang)*r*sc;let v;
       if(r<LAB){v=.3+.1*Math.cos(a*2);g.fillStyle='#f1ece4'}
@@ -83,7 +111,7 @@ const pJ=document.getElementById('pJ'),pD=document.getElementById('pD');
 function jumpDown(){au();if(st==='menu'||st==='over'){reset();screen('playing');return}if(st!=='playing')return;holdJ=true;if(ground&&!duck){ground=false;vy=-5.7;holdT=0;flipA=0;snd('jump')}}
 const jumpUp=()=>{holdJ=false};
 function pause(){if(st==='playing')screen('paused');else if(st==='paused')screen('playing')}
-function toggleMute(){mute=!mute;if(mute)tremSomFim();try{localStorage.setItem('snr-mute',mute?'1':'0')}catch(e){}somTxt()}
+function toggleMute(){mute=!mute;if(mute)tremSomFim();if(MG)MG.gain.value=mute?0:.9;try{localStorage.setItem('snr-mute',mute?'1':'0')}catch(e){}somTxt()}
 addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;const k=e.key;
   if(k===' '||k==='ArrowUp'||k==='w'||k==='W'){if(e.target.tagName==='BUTTON'&&k===' '&&st!=='playing')return;e.preventDefault();if(!e.repeat)jumpDown();pJ.classList.add('on')}
   else if(k==='ArrowDown'||k==='s'||k==='S'){e.preventDefault();duck=true;pD.classList.add('on')}
