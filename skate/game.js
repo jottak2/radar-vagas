@@ -29,16 +29,31 @@ const MPX=12;
 /* ---------- som ---------- */
 let AC=null,mute=false;try{mute=localStorage.getItem('snr-mute')==='1'}catch(e){}
 const bSom=document.getElementById('bSom');const somTxt=()=>bSom.textContent='Som: '+(mute?'desligado':'ligado');somTxt();
-const MUS=['0dLX40UMUKo','4P5Qvpni4NU','r3ijnlHHxbA'];let yt=null,ytOk=false,mi=0,musOn=true;try{musOn=localStorage.getItem('snr-mus')!=='0'}catch(e){}
-const bMus=document.getElementById('bMus');const musTxt=()=>{if(bMus)bMus.textContent='Música: '+(musOn?'ligada':'desligada')};musTxt();
+/* trilha: playlist do Charlie Brown Jr. no player oficial do YouTube (pequeno e visível, como o YouTube exige),
+   com um CD em meio-tom que gira e pulsa no ritmo enquanto toca */
+const MUS=['0dLX40UMUKo','JRJj4z-prvM','DzhwydXmtH4','NFADwNLNSd4','LG1Qi1UbQ-8'];let yt=null,ytOk=false,tocando=false,musOn=true;try{musOn=localStorage.getItem('snr-mus')!=='0'}catch(e){}
+const bMus=document.getElementById('bMus'),fx=document.getElementById('faixa');const musTxt=()=>{if(bMus)bMus.textContent='Música: '+(musOn?'ligada':'desligada')};musTxt();
+function nomeFaixa(){try{const d=yt.getVideoData();if(fx&&d&&d.title)fx.textContent=d.title}catch(e){}}
 function musica(){if(!musOn)return;if(yt){if(ytOk)try{yt.playVideo()}catch(e){}return}yt='carregando';
-  window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:'356',height:'200',videoId:MUS[mi],playerVars:{autoplay:1,playsinline:1,rel:0},events:{
-    onReady:e=>{ytOk=true;e.target.setVolume(45);if(mute)e.target.mute();if(musOn)e.target.playVideo()},
-    onStateChange:e=>{if(e.data===0){e.target.seekTo(0,true);e.target.playVideo()}},
-    onError:e=>{if(++mi<MUS.length)e.target.loadVideoById(MUS[mi])}}})};
+  window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:'200',height:'200',playerVars:{playsinline:1,rel:0,controls:1},events:{
+    onReady:e=>{ytOk=true;e.target.setVolume(45);if(mute)e.target.mute();e.target.loadPlaylist(MUS,0,0);e.target.setLoop(true);if(!musOn)e.target.pauseVideo()},
+    onStateChange:e=>{tocando=e.data===1;if(e.data===1)nomeFaixa()},
+    onError:e=>{try{e.target.nextVideo()}catch(x){}}}})};
   const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}
 function toggleMus(){musOn=!musOn;try{localStorage.setItem('snr-mus',musOn?'1':'0')}catch(e){}musTxt();if(musOn)musica();else if(ytOk)try{yt.pauseVideo()}catch(e){}}
 if(bMus)bMus.addEventListener('click',toggleMus);
+{const cd=document.getElementById('cd');if(cd){const g=cd.getContext('2d'),S=cd.width,C=S/2,R=C-6,HOLE=R*.13,LAB=R*.34,ST=6;let ang=0,env=0,t0=performance.now(),nb=0;
+  function frame(t){const dt=Math.min(50,t-t0);t0=t;const bpm=92,beat=60000/bpm;
+    if(tocando){const ph=(t%beat)/beat;if(ph<.05&&t-nb>beat*.6){nb=t;env=1}ang+=dt*.0009}else ang+=dt*.00015;
+    env*=Math.pow(.9,dt/16.7);const sc=1+env*.05;g.clearRect(0,0,S,S);
+    for(let r=HOLE+3;r<=R;r+=ST){const n=Math.max(8,Math.floor(2*Math.PI*r/ST));
+      for(let i=0;i<n;i++){const a=i/n*Math.PI*2,x=C+Math.cos(a+ang)*r*sc,y=C+Math.sin(a+ang)*r*sc;let v;
+      if(r<LAB){v=.3+.1*Math.cos(a*2);g.fillStyle='#f1ece4'}
+      else{const sheen=Math.pow(Math.max(0,Math.cos(a*2-.6)),3),groove=.5+.5*Math.sin(r*.35),wave=tocando?Math.max(0,Math.sin(r*.09-t*.006))*env:0;
+        v=.24+.5*sheen+.1*groove+.45*wave;g.fillStyle=sheen>.55||wave>.5?'#ff7a5c':'#e1251b'}
+      if(r>R-ST||(r>=LAB-ST&&r<LAB)){v=.85;g.fillStyle='#f1ece4'}
+      const rad=Math.min(ST*.6,ST*.5*v*sc*1.15);if(rad<.4)continue;g.beginPath();g.arc(x,y,rad,0,7);g.fill()}}
+    requestAnimationFrame(frame)}requestAnimationFrame(frame)}}
 function au(){musica();if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})}
 function snd(t){if(mute||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime,P={jump:['square',300,620,.09,.045],land:['triangle',140,70,.06,.06],hit:['sawtooth',240,45,.38,.07],blip:['square',880,1320,.07,.03]}[t];
   o.type=P[0];o.frequency.setValueAtTime(P[1],n);o.frequency.exponentialRampToValueAtTime(P[2],n+P[3]);g.gain.setValueAtTime(P[4],n);g.gain.exponentialRampToValueAtTime(.0001,n+P[3]);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+P[3]+.02)}catch(e){}}
