@@ -39,53 +39,56 @@ const inArq=document.getElementById('arq');
 if(inArq)inArq.addEventListener('change',()=>{musIni=true;const f=inArq.files&&inArq.files[0];if(!f||!rotaMus())return;pararMus();
   if(!elA){elA=new Audio();elA.loop=true;fonte=AC.createMediaElementSource(elA);fonte.connect(MG)}
   elA.src=URL.createObjectURL(f);elA.play().catch(()=>{});setFx('Tocando: '+f.name.replace(/\.[^.]+$/,''))});
-/* trilha original "Maré de fim de tarde": skate rock solar, verso com balanço reggae e refrão pesado. Lá maior, 88 bpm.
-   Estrutura: intro (4) → verso (8) → refrão (8) → ponte (4) → refrão (8) → volta pro verso. */
-const NT=n=>440*Math.pow(2,(n-69)/12);let BUS=null,ECO=null,DIST=null;
-function bus(){if(BUS)return;const c=AC.createDynamicsCompressor(),hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=30;c.threshold.value=-14;c.ratio.value=3;c.connect(hp).connect(MG);BUS=c;
-  const d=AC.createDelay(1),fb=AC.createGain(),lp=AC.createBiquadFilter(),wet=AC.createGain();d.delayTime.value=60/88*.75;fb.gain.value=.3;lp.type='lowpass';lp.frequency.value=2600;wet.gain.value=.35;
+/* trilha original "Ladeira abaixo": skate punk instrumental, 168 bpm, Mi.
+   intro com riff → verso com abafado (palm mute) → pré → refrão com solo → breakdown → refrão → volta pro verso. */
+const NT=n=>440*Math.pow(2,(n-69)/12);let BUS=null,ECO=null,DIST=null,CAB=null;
+function bus(){if(BUS)return;const c=AC.createDynamicsCompressor(),hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=30;c.threshold.value=-12;c.ratio.value=4;c.connect(hp).connect(MG);BUS=c;
+  const d=AC.createDelay(1),fb=AC.createGain(),lp=AC.createBiquadFilter(),wet=AC.createGain();d.delayTime.value=60/168*.75;fb.gain.value=.22;lp.type='lowpass';lp.frequency.value=2400;wet.gain.value=.25;
   d.connect(lp).connect(fb).connect(d);lp.connect(wet).connect(BUS);ECO=d;
-  const cv=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;cv[i]=Math.tanh(x*7)}DIST=cv}
-function tocarGerada(){if(!rotaMus())return;pararMus();bus();const sp=60/88/4;let passo=0,prox=AC.currentTime+.08;
-  const ACOR={A:[57,61,64],Cm:[61,64,68],Fm:[54,57,61],D:[62,66,69],E:[64,68,71]},RAIZ={A:45,Cm:49,Fm:42,D:38,E:40};
-  const VERSO=['A','A','Cm','Cm','Fm','Fm','D','E'],REF=['D','A','E','Fm','D','A','E','E'];
-  const SEC=[['intro',4],['verso',8],['refrao',8],['ponte',4],['refrao',8]],LOOP=1;
-  const SOLO=[[78,0,6],[76,6,2],[74,8,4],[73,12,4],[73,16,2],[76,18,2],[73,20,4],[69,24,8],[71,32,4],[73,36,2],[76,38,2],[78,40,8],[76,48,4],[73,52,4],[69,56,8],
-              [81,64,4],[78,68,4],[76,72,8],[74,80,4],[73,84,4],[71,88,8],[73,96,6],[76,102,2],[78,104,8],[76,112,4],[73,116,4],[69,120,8]];
+  const cv=new Float32Array(2048);for(let i=0;i<2048;i++){const x=i/1023.5-1;cv[i]=Math.tanh(x*14)*.9+Math.tanh(x*3)*.1}DIST=cv;
+  /* "caixa de guitarra": tira o agudo áspero e realça o médio */
+  const l1=AC.createBiquadFilter(),pk=AC.createBiquadFilter(),h1=AC.createBiquadFilter();l1.type='lowpass';l1.frequency.value=3400;pk.type='peaking';pk.frequency.value=1300;pk.gain.value=4;pk.Q.value=.9;h1.type='highpass';h1.frequency.value=90;
+  h1.connect(pk).connect(l1).connect(BUS);CAB=h1}
+function tocarGerada(){if(!rotaMus())return;pararMus();bus();const sp=60/168/4;let passo=0,prox=AC.currentTime+.08;
+  const R5={E:40,C:36,D:38,G:43,A:45};
+  const SEC=[['intro',4],['verso',8],['pre',4],['refrao',8],['quebra',4],['refrao',8]],LOOP=1;
+  const VERSO=['E','E','C','D','E','E','C','D'],PRE=['A','A','C','D'],REF=['E','C','G','D','E','C','G','D'];
+  const RIFF=[52,52,55,52,57,52,55,52,52,52,59,57,55,52,50,52];
+  const SOLO=[[76,0,4],[79,4,4],[81,8,4],[79,12,4],[79,16,4],[76,20,4],[74,24,4],[72,28,4],[74,32,4],[76,36,4],[79,40,4],[83,44,4],[81,48,6],[79,54,2],[78,56,4],[74,60,4],
+              [76,64,4],[79,68,4],[81,72,4],[84,76,4],[83,80,4],[79,84,4],[76,88,8],[74,96,4],[76,100,4],[79,104,8],[81,112,6],[79,118,2],[76,120,8]];
   const env=(g,t,v,a,d)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d)};
-  const palheta=(n,t,d,v,eco)=>{const g=AC.createGain(),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(3400,t);lp.frequency.exponentialRampToValueAtTime(900,t+.18);
-    [['sawtooth',0],['square',7]].forEach(([tp,dt])=>{const o=AC.createOscillator();o.type=tp;o.frequency.value=NT(n);o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+d+.05)});
-    env(g,t,v,.004,d);lp.connect(g).connect(BUS);if(eco)g.connect(ECO)};
-  const pesada=(raiz,t,d,v)=>{const ws=AC.createWaveShaper();ws.curve=DIST;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;const g=AC.createGain();
-    [raiz,raiz+7,raiz+12].forEach((n,i)=>{const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=NT(n);o.detune.value=i*4-4;const pre=AC.createGain();pre.gain.value=.5;o.connect(pre).connect(ws);o.start(t);o.stop(t+d+.05)});
-    env(g,t,v,.006,d);ws.connect(lp).connect(g).connect(BUS)};
-  const solo=(n,t,d)=>{const o=AC.createOscillator(),lfo=AC.createOscillator(),lg=AC.createGain(),ws=AC.createWaveShaper(),lp=AC.createBiquadFilter(),g=AC.createGain();
-    o.type='sawtooth';o.frequency.value=NT(n);lfo.frequency.value=5.6;lg.gain.value=NT(n)*.006;lfo.connect(lg).connect(o.frequency);ws.curve=DIST;lp.type='lowpass';lp.frequency.value=2300;
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+.02);g.gain.setValueAtTime(.06,t+d*.8);g.gain.exponentialRampToValueAtTime(.0001,t+d+.08);
-    o.connect(ws).connect(lp).connect(g);g.connect(BUS);g.connect(ECO);o.start(t);lfo.start(t);o.stop(t+d+.1);lfo.stop(t+d+.1)};
-  const baixo=(n,t,d,v)=>{const g=AC.createGain(),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;[['triangle',0],['sine',-12]].forEach(([tp,o2])=>{const o=AC.createOscillator();o.type=tp;o.frequency.value=NT(n+o2);o.connect(lp);o.start(t);o.stop(t+d+.05)});env(g,t,v,.008,d);lp.connect(g).connect(BUS)};
-  const ruidoBate=(t,d,f,v,tipo)=>{const s=AC.createBufferSource();s.buffer=ruido();const fl=AC.createBiquadFilter();fl.type=tipo;fl.frequency.value=f;const g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl).connect(g).connect(BUS);s.start(t,Math.random());s.stop(t+d+.02)};
-  const bumbo=(t,v=.9)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.32);o.connect(g).connect(BUS);o.start(t);o.stop(t+.34)};
-  const caixa=(t,v=.5)=>{ruidoBate(t,.2,1900,v,'bandpass');const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(150,t+.08);env(g,t,v*.5,.002,.1);o.connect(g).connect(BUS);o.start(t);o.stop(t+.12)};
+  const guit=(notas,t,d,v,abaf)=>{const ws=AC.createWaveShaper();ws.curve=DIST;ws.oversample='2x';const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=abaf?1100:5200;const g=AC.createGain();
+    notas.forEach((n,i)=>[-7,7].forEach(dt=>{const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=NT(n);o.detune.value=dt+i;const pre=AC.createGain();pre.gain.value=.35;o.connect(pre).connect(ws);o.start(t);o.stop(t+d+.06)}));
+    env(g,t,v,.004,d);ws.connect(lp).connect(g).connect(CAB)};
+  const pc=(r,t,d,v,abaf)=>guit([r+12,r+19,r+24],t,d,v,abaf);
+  const solo=(n,t,d)=>{const o=AC.createOscillator(),lfo=AC.createOscillator(),lg=AC.createGain(),ws=AC.createWaveShaper(),g=AC.createGain();
+    o.type='sawtooth';o.frequency.setValueAtTime(NT(n-1),t);o.frequency.exponentialRampToValueAtTime(NT(n),t+.04);lfo.frequency.value=6;lg.gain.value=NT(n)*.008;lfo.connect(lg).connect(o.frequency);ws.curve=DIST;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.015);g.gain.setValueAtTime(.07,t+d*.85);g.gain.exponentialRampToValueAtTime(.0001,t+d+.06);
+    o.connect(ws).connect(g);g.connect(CAB);g.connect(ECO);o.start(t);lfo.start(t);o.stop(t+d+.08);lfo.stop(t+d+.08)};
+  const baixo=(n,t,d,v)=>{const g=AC.createGain(),lp=AC.createBiquadFilter(),ws=AC.createWaveShaper();ws.curve=DIST;lp.type='lowpass';lp.frequency.value=900;
+    const o=AC.createOscillator(),s2=AC.createOscillator(),pg=AC.createGain();o.type='sawtooth';o.frequency.value=NT(n);s2.type='sine';s2.frequency.value=NT(n);pg.gain.value=.12;o.connect(pg).connect(ws).connect(lp);s2.connect(lp);
+    o.start(t);s2.start(t);o.stop(t+d+.05);s2.stop(t+d+.05);env(g,t,v,.005,d);lp.connect(g).connect(BUS)};
+  const ruidoBate=(t,d,f,v,tipo,q)=>{const s=AC.createBufferSource();s.buffer=ruido();const fl=AC.createBiquadFilter();fl.type=tipo;fl.frequency.value=f;if(q)fl.Q.value=q;const g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl).connect(g).connect(BUS);s.start(t,Math.random());s.stop(t+d+.02)};
+  const bumbo=(t,v=1)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.09);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g).connect(BUS);o.start(t);o.stop(t+.27);ruidoBate(t,.015,3000,v*.25,'bandpass')};
+  const caixa=(t,v=.6)=>{ruidoBate(t,.18,2200,v,'bandpass',.8);const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(240,t);o.frequency.exponentialRampToValueAtTime(170,t+.06);env(g,t,v*.6,.002,.09);o.connect(g).connect(BUS);o.start(t);o.stop(t+.11)};
+  const tom=(t,f)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+.2);env(g,t,.6,.003,.25);o.connect(g).connect(BUS);o.start(t);o.stop(t+.27)};
+  const prato=(t,v=.4)=>ruidoBate(t,1.3,6000,v,'highpass');const chimbal=(t,v)=>ruidoBate(t,.035,8500,v,'highpass');const condu=(t)=>ruidoBate(t,.25,5200,.09,'bandpass',.6);
+  const virada=(t,p)=>{if(p>=8){if(p%2===0)tom(t,[200,200,150,150,110,110,90,90][p-8]||90);else caixa(t,.35)}};
   const total=SEC.reduce((a,x)=>a+x[1],0)*16,loopIni=SEC.slice(0,LOOP).reduce((a,x)=>a+x[1],0)*16;
-  function onde(st){let b=Math.floor(st/16),i=0;for(const [nome,n] of SEC){if(b<n)return{nome,bar:b,idx:i};b-=n;i++}}
-  let refN=0;
+  function onde(st){let b=Math.floor(st/16);for(const [nome,n] of SEC){if(b<n)return{nome,bar:b,n};b-=n}}
   function agenda(){while(prox<AC.currentTime+.25){let st=passo;if(st>=total)st=loopIni+(st-total)%(total-loopIni);
-      const p=st%16,{nome,bar}=onde(st),t=prox;
-      if(nome==='intro'){const c=bar<2?'A':'D',ac=ACOR[c];if(p%2===0)palheta(ac[(p/2)%3]+(p%8===6?12:0),t,sp*3,.07,true);if(bar===3&&p>=8&&p%2===0)caixa(t,.2+p*.02)}
-      if(nome==='verso'){const c=VERSO[bar],ac=ACOR[c],r=RAIZ[c];
-        if(p===2||p===6||p===10||p===14)ac.forEach(n=>palheta(n+12,t,sp*.9,.05,p===14));
-        if(p===0||p===10)bumbo(t);if(p===8)caixa(t,.45);if(p%2===0)ruidoBate(t,.04,7500,p%4?.06:.1,'highpass');
-        const bl={0:r,6:r+7,8:r+12,12:r+7,14:r+4};if(bl[p]!==undefined)baixo(bl[p],t,sp*(p===0?5:1.8),.4)}
-      if(nome==='refrao'){const c=REF[bar],r=RAIZ[c]+12;if(p===0&&bar===0)ruidoBate(t,1.4,5200,.4,'highpass');
-        if(p%2===0)pesada(r,t,sp*(p%8===0?1.8:1.2),.09);if(p===0||p===6||p===8||p===11)bumbo(t);if(p===4||p===12)caixa(t,.55);ruidoBate(t,.05,7000,p%2?.05:.11,'highpass');
-        if(p%2===0)baixo(RAIZ[c]+(p===14?7:0),t,sp*1.7,.42);
-        const pos=bar*16+p;for(const [n,s0,d] of SOLO)if(s0===pos)solo(n+(refN%2?0:-12)*0,t,sp*d);
-        if(bar===7&&p===15)refN++}
-      if(nome==='ponte'){const c=['Fm','D','E','E'][bar],r=RAIZ[c];if(p%4===0)bumbo(t,.7);if(p%2===1)ruidoBate(t,.03,8000,.05,'highpass');if(p===0||p===8)baixo(r,t,sp*7,.38);
-        if(p%4===2)ACOR[c].forEach(n=>palheta(n+12,t,sp*1.2,.035,true));if(bar===3&&p>=12)caixa(t,.25+(p-12)*.1)}
+      const p=st%16,{nome,bar,n}=onde(st),t=prox,ult=bar===n-1;
+      if(nome==='intro'){guit([RIFF[p]],t,sp*.9,.09,p%4!==0);if(bar>=2){if(p%4===0)bumbo(t,.7);chimbal(t,p%2?.04:.08)}if(ult)virada(t,p)}
+      if(nome==='verso'){const r=R5[VERSO[bar]];if(p%2===0)pc(r,t,sp*1.6,p%8===0?.1:.075,p%8!==0);if(p===0||p===8)baixo(r,t,sp*1.8,.5);else if(p%2===0)baixo(r,t,sp*1.6,.42);
+        if(p===0||p===8||p===10)bumbo(t);if(p===4||p===12)caixa(t);if(p%2===0)chimbal(t,p%4?.05:.1);if(ult)virada(t,p)}
+      if(nome==='pre'){const r=R5[PRE[bar]];if(p===0||p===8)pc(r,t,sp*7.5,.1,false);if(p%2===0)baixo(r,t,sp*1.6,.45);if(p%4===0)bumbo(t);if(bar>=2?p%2===0:(p===4||p===12))caixa(t,.3+bar*.08+(bar===3?p*.015:0));if(p===0)prato(t,.25)}
+      if(nome==='refrao'){const r=R5[REF[bar]];if(p===0&&(bar===0||bar===4))prato(t,.5);if(p%2===0)pc(r,t,sp*1.8,.1,false);if(p%2===0)baixo(r,t,sp*1.7,.5);
+        if(p===0||p===6||p===8||p===10)bumbo(t);if(p===4||p===12)caixa(t,.7);if(p%4===0)condu(t);
+        const pos=bar*16+p;for(const [nn,s0,d] of SOLO)if(s0===pos)solo(nn,t,sp*d);if(ult)virada(t,p)}
+      if(nome==='quebra'){const r=R5.E;const chug=[0,3,6,8,11,14];if(chug.includes(p))pc(r,t,sp*1.2,.11,true);if(chug.includes(p))baixo(r,t,sp*1.2,.5);
+        if(p===0||p===3||p===6||p===11)bumbo(t);if(p===8)caixa(t,.8);if(p===0)prato(t,.3);if(ult&&p>=12)caixa(t,.4+(p-12)*.1)}
       passo++;prox+=sp}}
-  agenda();gerada={t:setInterval(agenda,50)};setFx('Tocando: Maré de fim de tarde (trilha do jogo)')}
+  agenda();gerada={t:setInterval(agenda,40)};setFx('Tocando: Ladeira abaixo (trilha do jogo)')}
 const bGer=document.getElementById('bGer'),bPar=document.getElementById('bPar');
 if(bGer)bGer.addEventListener('click',()=>{musIni=true;try{localStorage.setItem('snr-trilha','1')}catch(e){}musAuto=true;tocarGerada()});if(bPar)bPar.addEventListener('click',()=>{musIni=true;pararMus();setFx('Música parada');try{localStorage.setItem('snr-trilha','0')}catch(e){}musAuto=false});
 let tocando=false;
