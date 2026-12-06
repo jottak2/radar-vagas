@@ -110,22 +110,25 @@ h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
 .rec li em{font-style:normal;color:var(--mut);font-family:var(--font);font-size:13px;letter-spacing:0}
 .rec li.vazio{display:block;color:var(--mut);font-family:var(--font);font-size:15px;letter-spacing:0}
 footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
-.trilha{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;border-top:1px solid var(--line);padding-top:24px}
+.trilha{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:center;border-top:1px solid var(--line);padding-top:24px}
 .trilha h2{font:400 34px/1 var(--spray);text-transform:uppercase;margin:0 0 8px}
 .trilha p{margin:0 0 10px;color:var(--mut);font-size:14px}
 #cd{width:200px;height:200px}
 .trilha .faixa{color:var(--ink);font:15px var(--cond);text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px}
 .bmus{display:flex;gap:8px;flex-wrap:wrap}
+.yt{width:200px;height:200px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000}
+.yt iframe{display:block;width:200px;height:200px;border:0}
 .ghost.arq{display:inline-flex;align-items:center;cursor:pointer;position:relative}
 .ghost.arq input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .ghost.arq:focus-within{outline:2px solid var(--red);outline-offset:2px}
-@media(max-width:600px){.rec,.trilha{grid-template-columns:minmax(0,1fr)}#cd{justify-self:center}}
+@media(max-width:600px){.rec,.trilha{grid-template-columns:minmax(0,1fr)}#cd,.yt{justify-self:center}}
 </style>
 <section class="trilha">
-  <div><h2>Trilha do rolê</h2><p>A trilha original do jogo começa sozinha quando você dá o primeiro rolê. O CD pulsa no ritmo do som.</p>
-    <p class="faixa" id="faixa">Nenhuma música tocando</p>
-    <div class="bmus"><button class="ghost" id="bGer" type="button">Trilha do jogo</button><button class="ghost" id="bPar" type="button">Parar</button></div></div>
+  <div><h2>Trilha do rolê</h2><p>Céu Azul, do Charlie Brown Jr., começa no primeiro rolê e volta pro início quando acaba.</p>
+    <p class="faixa" id="faixa">Aperte "Andar" pra começar</p>
+    <div class="bmus"><button class="ghost" id="bMus" type="button">Música: ligada</button></div></div>
   <canvas id="cd" width="260" height="260" aria-label="CD em meio-tom pulsando com a música"></canvas>
+  <div class="yt"><div id="yt"></div></div>
 </section>
 <section class="rec">
   <div><h2>Seus melhores rolês</h2><p>Os 5 maiores percursos, com as 4 letras de quem fez, ficam salvos neste navegador.</p></div>
@@ -134,6 +137,6 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 <footer><span>Feito em pixel, em São Paulo.</span><span>Pule cones, tambores, sacos, caixotes e cavaletes. Abaixe dos pombos.</span></footer>
 </div>
 
-<script src="game.js?v=30"></script>
+<script src="game.js?v=31"></script>
 </body>
 </html>

@@ -89,13 +89,12 @@ function tocarGerada(){if(!rotaMus())return;pararMus();bus();const sp=60/168/4;l
         if(p===0||p===3||p===6||p===11)bumbo(t);if(p===8)caixa(t,.8);if(p===0)prato(t,.3);if(ult&&p>=12)caixa(t,.4+(p-12)*.1)}
       passo++;prox+=sp}}
   agenda();gerada={t:setInterval(agenda,40)};setFx('Tocando: Ladeira abaixo (trilha do jogo)')}
-const bGer=document.getElementById('bGer'),bPar=document.getElementById('bPar');
-if(bGer)bGer.addEventListener('click',()=>{musIni=true;try{localStorage.setItem('snr-trilha','1')}catch(e){}musAuto=true;tocarGerada()});if(bPar)bPar.addEventListener('click',()=>{musIni=true;pararMus();setFx('Música parada');try{localStorage.setItem('snr-trilha','0')}catch(e){}musAuto=false});
 let tocando=false;
 {const cd=document.getElementById('cd');if(cd){const g=cd.getContext('2d'),S=cd.width,C=S/2,R=C-6,HOLE=R*.13,LAB=R*.34,ST=6;let ang=0,env=0,t0=performance.now(),nb=0;
   function frame(t){const dt=Math.min(50,t-t0);t0=t;const bpm=92,beat=60000/bpm;
     let lv=0;if(AN&&(gerada||(elA&&!elA.paused))){AN.getByteFrequencyData(FD);let b=0;for(let i=1;i<10;i++)b+=FD[i];lv=b/9/255}
-    tocando=lv>.05;if(tocando){if(lv>env)env=lv;ang+=dt*(.0006+lv*.0012)}else ang+=dt*.00015;
+    if(ytTocando&&lv<.05){const bt=60000/78,ph=(t%bt)/bt;lv=ph<.12?.85*(1-ph/.12):0}
+    tocando=lv>.05||ytTocando;if(tocando){if(lv>env)env=lv;ang+=dt*(.0006+lv*.0012)}else ang+=dt*.00015;
     env*=Math.pow(.88,dt/16.7);const sc=1+env*.05;g.clearRect(0,0,S,S);
     for(let r=HOLE+3;r<=R;r+=ST){const n=Math.max(8,Math.floor(2*Math.PI*r/ST));
       for(let i=0;i<n;i++){const a=i/n*Math.PI*2,x=C+Math.cos(a+ang)*r*sc,y=C+Math.sin(a+ang)*r*sc;let v;
@@ -105,8 +104,18 @@ let tocando=false;
       if(r>R-ST||(r>=LAB-ST&&r<LAB)){v=.85;g.fillStyle='#f1ece4'}
       const rad=Math.min(ST*.6,ST*.5*v*sc*1.15);if(rad<.4)continue;g.beginPath();g.arc(x,y,rad,0,7);g.fill()}}
     requestAnimationFrame(frame)}requestAnimationFrame(frame)}}
+/* Céu Azul (Charlie Brown Jr.) pelo player oficial do YouTube, visível no tamanho mínimo, em loop */
+const MUS=['0dLX40UMUKo','r3ijnlHHxbA','4P5Qvpni4NU','DzhwydXmtH4'];let yt=null,ytOk=false,ytTocando=false,mi=0,musOn=true;try{musOn=localStorage.getItem('snr-mus')!=='0'}catch(e){}
+function ytMusica(){if(!musOn)return;if(yt){if(ytOk)try{yt.playVideo()}catch(e){}return}yt='carregando';
+  window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:'200',height:'200',videoId:MUS[mi],playerVars:{autoplay:1,playsinline:1,rel:0},events:{
+    onReady:e=>{ytOk=true;e.target.setVolume(50);if(mute)e.target.mute();if(musOn)e.target.playVideo()},
+    onStateChange:e=>{ytTocando=e.data===1;if(e.data===1)setFx('Tocando: Céu Azul · Charlie Brown Jr.');if(e.data===0){e.target.seekTo(0,true);e.target.playVideo()}},
+    onError:e=>{if(++mi<MUS.length)e.target.loadVideoById(MUS[mi])}}})};
+  const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}
+const bMus=document.getElementById('bMus');const musTxt=()=>{if(bMus)bMus.textContent='Música: '+(musOn?'ligada':'desligada')};musTxt();
+if(bMus)bMus.addEventListener('click',()=>{musOn=!musOn;musIni=true;try{localStorage.setItem('snr-mus',musOn?'1':'0')}catch(e){}musTxt();if(musOn)ytMusica();else{if(ytOk)try{yt.pauseVideo()}catch(e){}setFx('Música parada')}});
 let musAuto=true,musIni=false;try{musAuto=localStorage.getItem('snr-trilha')!=='0'}catch(e){}
-function au(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});if(AC&&!musIni&&musAuto){musIni=true;setTimeout(()=>{if(!gerada&&!(elA&&!elA.paused))tocarGerada()},0)}}
+function au(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});if(!musIni&&musOn){musIni=true;ytMusica()}}
 function snd(t){if(mute||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime,P={jump:['square',300,620,.09,.045],land:['triangle',140,70,.06,.06],hit:['sawtooth',240,45,.38,.07],blip:['square',880,1320,.07,.03]}[t];
   o.type=P[0];o.frequency.setValueAtTime(P[1],n);o.frequency.exponentialRampToValueAtTime(P[2],n+P[3]);g.gain.setValueAtTime(P[4],n);g.gain.exponentialRampToValueAtTime(.0001,n+P[3]);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+P[3]+.02)}catch(e){}}
 
@@ -146,7 +155,7 @@ const pJ=document.getElementById('pJ'),pD=document.getElementById('pD');
 function jumpDown(){au();if(st==='menu'||st==='over'){reset();screen('playing');return}if(st!=='playing')return;holdJ=true;if(ground&&!duck){ground=false;vy=-5.7;holdT=0;flipA=0;snd('jump')}}
 const jumpUp=()=>{holdJ=false};
 function pause(){if(st==='playing')screen('paused');else if(st==='paused')screen('playing')}
-function toggleMute(){mute=!mute;if(mute)tremSomFim();if(MG)MG.gain.value=mute?0:.9;try{localStorage.setItem('snr-mute',mute?'1':'0')}catch(e){}somTxt()}
+function toggleMute(){mute=!mute;if(mute)tremSomFim();if(MG)MG.gain.value=mute?0:.9;if(ytOk)try{mute?yt.mute():yt.unMute()}catch(e){}try{localStorage.setItem('snr-mute',mute?'1':'0')}catch(e){}somTxt()}
 addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;const k=e.key;
   if(k===' '||k==='ArrowUp'||k==='w'||k==='W'){if(e.target.tagName==='BUTTON'&&k===' '&&st!=='playing')return;e.preventDefault();if(!e.repeat)jumpDown();pJ.classList.add('on')}
   else if(k==='ArrowDown'||k==='s'||k==='S'){e.preventDefault();duck=true;pD.classList.add('on')}
