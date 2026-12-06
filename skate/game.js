@@ -5,18 +5,18 @@ const W=480,H=270,GY=246,PX=92,TW=960;
 const R=(a,b)=>a+Math.random()*(b-a);
 
 /* ---------- arte em alta resolução (arquivos em 2x/3x, desenhados em coordenadas lógicas) ---------- */
-const IMG={},SC={skatista:3,obstaculos:3,pombos:3,casas:2,muro:2,ceu:2,nuvens:2,longe:2,meio:2};
-for(const n in SC){const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true};im.src='img/'+n+'.webp?v=3';IMG[n]=im}
+const IMG={},SC={skatista:1,obstaculos:1,pombos:1,casas:1,muro:1,ceu:1,nuvens:1,longe:1,meio:1};
+for(const n in SC){const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true};im.src='img/'+n+'.png?v=7';IMG[n]=im}
 const ready=()=>Object.keys(SC).every(n=>IMG[n].ok);
 const SKN={ride0:0,ride1:1,push0:2,push1:3,push2:4,push3:5,push4:6,push5:7,push6:8,push7:9,duck:10,air:11,flip0:12,flip1:12,flip2:12,fall:13,shape:14};
-const spr=(n,dx,dy)=>x.drawImage(IMG.skatista,SKN[n]*420,0,420,330,dx,dy,140,110);
+const spr=(n,dx,dy)=>x.drawImage(IMG.skatista,SKN[n]*140,0,140,110,Math.round(dx),Math.round(dy),140,110);
 const OBF={cone:[0,18,24,32],tambor:[1,17,26,37],sacos:[2,7,42,25],cavalete:[3,8,44,22],caixote:[4,16,28,24],pombo:[0,9,22,11]};
 let K=2;
 /* camada em laço: posição arredondada no pixel da tela para não abrir costura entre as cópias */
 function layer(n,f,y,ext=0){const img=IMG[n],tw=Math.round(TW*K),h=Math.round(img.height/SC[n]*K),o=Math.round(((((scroll*f+ext)%TW)+TW)%TW)*K),yy=Math.round(y*K);
   x.drawImage(img,-o,yy,tw,h);if(tw-o<cv.width)x.drawImage(img,tw-o,yy,tw,h)}
-function fit(){const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.max(480,Math.min(1920,Math.round((r.width||960)*d)));
-  if(cv.width!==w){cv.width=w;cv.height=Math.round(w*H/W)}K=cv.width/W;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high'}
+/* pixel art nítida: o jogo desenha em 480×270 e o navegador amplia sem borrar */
+function fit(){if(cv.width!==W){cv.width=W;cv.height=H}K=1;x.imageSmoothingEnabled=false}
 fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else addEventListener('resize',fit);
 function shadow(cx,w,a){const g=x.createRadialGradient(cx,GY+1,0,cx,GY+1,w/2);g.addColorStop(0,'rgba(12,8,10,'+a+')');g.addColorStop(1,'rgba(12,8,10,0)');x.fillStyle=g;x.save();x.translate(cx,GY+1);x.scale(1,.16);x.translate(-cx,-(GY+1));x.beginPath();x.arc(cx,GY+1,w/2,0,7);x.fill();x.restore()}
 
@@ -106,8 +106,8 @@ function update(k){fr+=k;
   for(const p of parts){p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=.07*k;p.l-=k}parts=parts.filter(p=>p.l>0)}
 /* pombo: 3 batidas de asa (8 quadros, ~2,5 por segundo) e depois um planeio, com o corpo subindo na batida */
 function drawOb(o){if(o.t==='pombo'){const t=(fr+o.ph)%112,fl=t<72,u=(t%24)/24,q=fl?Math.floor(u*8):8,bob=fl?-Math.sin(u*Math.PI*2)*.9:(t-72)*.03-.6;
-    x.drawImage(IMG.pombos,q*120,0,120,96,o.x-9,o.y-12+bob,40,32);return}
-  const f=OBF[o.t];shadow(o.x+o.w/2+2,o.w+14,.55);x.drawImage(IMG.obstaculos,f[0]*180,0,180,120,o.x-f[1],GY-40,60,40)}
+    x.drawImage(IMG.pombos,q*40,0,40,32,Math.round(o.x-9),Math.round(o.y-12+bob),40,32);return}
+  const f=OBF[o.t];shadow(o.x+o.w/2+2,o.w+14,.55);x.drawImage(IMG.obstaculos,f[0]*60,0,60,40,Math.round(o.x-f[1]),GY-40,60,40)}
 function skater(){
   if(dead){const d=dead;shadow(d.x,44,.35);x.save();x.translate(d.bx,d.by);x.rotate(d.ba);spr('shape',-70,-100);x.restore();
     x.save();x.translate(d.x,d.y-40);x.rotate(d.a);spr('fall',-70,-65);x.restore();return}
