@@ -36,7 +36,7 @@ const fx=document.getElementById('faixa');const setFx=t=>{if(fx)fx.textContent=t
 function rotaMus(){au();if(!AC)return false;if(!AN){AN=AC.createAnalyser();AN.fftSize=512;AN.smoothingTimeConstant=.7;FD=new Uint8Array(AN.frequencyBinCount);MG=AC.createGain();MG.gain.value=mute?0:.9;MG.connect(AN);AN.connect(AC.destination)}return true}
 function pararMus(){if(elA){elA.pause()}if(gerada){clearInterval(gerada.t);gerada=null}}
 const inArq=document.getElementById('arq');
-if(inArq)inArq.addEventListener('change',()=>{const f=inArq.files&&inArq.files[0];if(!f||!rotaMus())return;pararMus();
+if(inArq)inArq.addEventListener('change',()=>{musIni=true;const f=inArq.files&&inArq.files[0];if(!f||!rotaMus())return;pararMus();
   if(!elA){elA=new Audio();elA.loop=true;fonte=AC.createMediaElementSource(elA);fonte.connect(MG)}
   elA.src=URL.createObjectURL(f);elA.play().catch(()=>{});setFx('Tocando: '+f.name.replace(/\.[^.]+$/,''))});
 /* trilha original: rock de fim de tarde, 92 bpm, Ré – Si menor – Sol – Lá */
@@ -56,7 +56,7 @@ function tocarGerada(){if(!rotaMus())return;pararMus();const bpm=92,sp=60/bpm/2;
       passo++;prox+=sp}}
   agenda();gerada={t:setInterval(agenda,50)};setFx('Tocando: Fim de tarde (trilha do jogo)')}
 const bGer=document.getElementById('bGer'),bPar=document.getElementById('bPar');
-if(bGer)bGer.addEventListener('click',tocarGerada);if(bPar)bPar.addEventListener('click',()=>{pararMus();setFx('Música parada')});
+if(bGer)bGer.addEventListener('click',()=>{musIni=true;try{localStorage.setItem('snr-trilha','1')}catch(e){}musAuto=true;tocarGerada()});if(bPar)bPar.addEventListener('click',()=>{musIni=true;pararMus();setFx('Música parada');try{localStorage.setItem('snr-trilha','0')}catch(e){}musAuto=false});
 let tocando=false;
 {const cd=document.getElementById('cd');if(cd){const g=cd.getContext('2d'),S=cd.width,C=S/2,R=C-6,HOLE=R*.13,LAB=R*.34,ST=6;let ang=0,env=0,t0=performance.now(),nb=0;
   function frame(t){const dt=Math.min(50,t-t0);t0=t;const bpm=92,beat=60000/bpm;
@@ -71,7 +71,8 @@ let tocando=false;
       if(r>R-ST||(r>=LAB-ST&&r<LAB)){v=.85;g.fillStyle='#f1ece4'}
       const rad=Math.min(ST*.6,ST*.5*v*sc*1.15);if(rad<.4)continue;g.beginPath();g.arc(x,y,rad,0,7);g.fill()}}
     requestAnimationFrame(frame)}requestAnimationFrame(frame)}}
-function au(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})}
+let musAuto=true,musIni=false;try{musAuto=localStorage.getItem('snr-trilha')!=='0'}catch(e){}
+function au(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});if(AC&&!musIni&&musAuto){musIni=true;setTimeout(()=>{if(!gerada&&!(elA&&!elA.paused))tocarGerada()},0)}}
 function snd(t){if(mute||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime,P={jump:['square',300,620,.09,.045],land:['triangle',140,70,.06,.06],hit:['sawtooth',240,45,.38,.07],blip:['square',880,1320,.07,.03]}[t];
   o.type=P[0];o.frequency.setValueAtTime(P[1],n);o.frequency.exponentialRampToValueAtTime(P[2],n+P[3]);g.gain.setValueAtTime(P[4],n);g.gain.exponentialRampToValueAtTime(.0001,n+P[3]);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+P[3]+.02)}catch(e){}}
 
