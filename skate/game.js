@@ -6,7 +6,7 @@ const R=(a,b)=>a+Math.random()*(b-a);
 
 /* ---------- arte em alta resolução (arquivos em 2x/3x, desenhados em coordenadas lógicas) ---------- */
 const IMG={},SC={trem:1,skatista:1,obstaculos:1,pombos:1,casas:1,muro:1,ceu:1,nuvens:1,longe:1,meio:1};
-for(const n in SC){const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true};im.src='img/'+n+'.png?v=8';IMG[n]=im}
+for(const n in SC){const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true};im.src='img/'+n+'.png?v=9';IMG[n]=im}
 const ready=()=>Object.keys(SC).every(n=>IMG[n].ok);
 const SKN={ride0:0,ride1:1,push0:2,push1:3,push2:4,push3:5,push4:6,push5:7,push6:8,push7:9,duck:10,air:11,flip0:12,flip1:12,flip2:12,fall:13,shape:14};
 const spr=(n,dx,dy)=>x.drawImage(IMG.skatista,SKN[n]*140,0,140,110,Math.round(dx),Math.round(dy),140,110);
