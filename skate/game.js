@@ -5,8 +5,8 @@ const W=480,H=270,GY=246,PX=92,TW=960;
 const R=(a,b)=>a+Math.random()*(b-a);
 
 /* ---------- arte em alta resolução (arquivos em 2x/3x, desenhados em coordenadas lógicas) ---------- */
-const IMG={},SC={skatista:1,obstaculos:1,pombos:1,casas:1,muro:1,ceu:1,nuvens:1,longe:1,meio:1};
-for(const n in SC){const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true};im.src='img/'+n+'.png?v=7';IMG[n]=im}
+const IMG={},SC={trem:1,skatista:1,obstaculos:1,pombos:1,casas:1,muro:1,ceu:1,nuvens:1,longe:1,meio:1};
+for(const n in SC){const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true};im.src='img/'+n+'.png?v=8';IMG[n]=im}
 const ready=()=>Object.keys(SC).every(n=>IMG[n].ok);
 const SKN={ride0:0,ride1:1,push0:2,push1:3,push2:4,push3:5,push4:6,push5:7,push6:8,push7:9,duck:10,air:11,flip0:12,flip1:12,flip2:12,fall:13,shape:14};
 const spr=(n,dx,dy)=>x.drawImage(IMG.skatista,SKN[n]*140,0,140,110,Math.round(dx),Math.round(dy),140,110);
@@ -91,7 +91,12 @@ function box(){if(ground&&duck)return{x:PX-18,y:GY-58,w:36,h:58};if(!ground)retu
 function die(){st='dead';shake=5;snd('hit');dead={x:PX,y:GY+py,vx:1.8,vy:-3.4,a:0,bx:PX,by:GY-8+py,bvx:4,bvy:-2.4,ba:0};
   for(let i=0;i<16;i++)parts.push({x:PX+R(-6,12),y:GY-2,vx:R(-1,3),vy:R(-2.6,-.6),l:R(18,36),r:R(.6,1.6),c:i%2?'200,186,170':'150,136,126'})}
 function dust(){for(let i=0;i<9;i++)parts.push({x:PX+R(-18,18),y:GY-1,vx:R(-2,-.4),vy:R(-1,-.2),l:R(12,24),r:R(.6,1.5),c:'170,156,144'})}
-function update(k){fr+=k;
+/* trem passando atrás do muro a cada 10 s, alternando o sentido */
+let trem=null,tremT=420,tremD=1,lastScroll=0;const TL=4*153;
+function moveTrem(k){const ds=scroll-lastScroll;lastScroll=scroll;tremT+=k;
+  if(!trem&&tremT>=600){tremT=0;tremD=-tremD;trem={d:tremD,x:tremD>0?-TL-10:W+10}}
+  if(trem){trem.x+=trem.d*11*k-ds*.85;if((trem.d>0&&trem.x>W+20)||(trem.d<0&&trem.x<-TL-20))trem=null}}
+function update(k){fr+=k;moveTrem(k);
   if(st==='menu'){scroll+=1.6*k;return}
   if(st==='playing'){spd=Math.min(9,spd+.001*k);const dx=spd*k;dist+=dx;scroll+=dx;
     if(!ground){const g=duck?.7:(holdJ&&holdT<14)?.1:.26;if(holdJ)holdT+=k;vy+=g*k;py+=vy*k;flipA+=k/40;if(py>=0){py=0;vy=0;ground=true;flipA=0;dust();snd('land')}}
@@ -118,7 +123,11 @@ function draw(){x.setTransform(1,0,0,1,0,0);x.fillStyle='#1a1418';x.fillRect(0,0
   if(!ready()){x.setTransform(K,0,0,K,0,0);x.fillStyle='#9b8d84';x.font='16px Anton, Impact, sans-serif';x.textAlign='center';x.fillText('CARREGANDO…',W/2,H/2);return}
   let sx=0,sy=0;if(shake>.2){sx=Math.round(R(-1,1)*shake*K);sy=Math.round(R(-1,1)*shake*K);shake*=.86}
   x.setTransform(1,0,0,1,sx,sy);x.drawImage(IMG.ceu,0,0,cv.width,Math.round(170*K));
-  layer('nuvens',.03,0,fr*.05);layer('longe',.07,26);layer('meio',.17,66);layer('casas',.45,10);layer('muro',1,130);
+  layer('nuvens',.03,0,fr*.05);layer('longe',.07,26);layer('meio',.17,66);layer('casas',.45,10);
+  if(trem){x.save();x.translate(Math.round(trem.x)+(trem.d<0?TL:0),0);if(trem.d<0)x.scale(-1,1);
+    x.save();x.translate(150,0);x.scale(-1,1);x.drawImage(IMG.trem,150,0,150,34,0,113,150,34);x.restore();
+    x.drawImage(IMG.trem,0,0,150,34,153,113,150,34);x.drawImage(IMG.trem,0,0,150,34,306,113,150,34);x.drawImage(IMG.trem,150,0,150,34,459,113,150,34);x.restore()}
+  layer('muro',1,130);
   x.setTransform(K,0,0,K,sx,sy);
   for(const o of ob)drawOb(o);skater();
   for(const p of parts){x.fillStyle='rgba('+p.c+','+Math.min(1,p.l/14).toFixed(2)+')';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
