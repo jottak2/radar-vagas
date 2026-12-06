@@ -69,7 +69,7 @@ const pJ=document.getElementById('pJ'),pD=document.getElementById('pD');
 function jumpDown(){au();if(st==='menu'||st==='over'){reset();screen('playing');return}if(st!=='playing')return;holdJ=true;if(ground&&!duck){ground=false;vy=-5.7;holdT=0;flipA=0;snd('jump')}}
 const jumpUp=()=>{holdJ=false};
 function pause(){if(st==='playing')screen('paused');else if(st==='paused')screen('playing')}
-function toggleMute(){mute=!mute;try{localStorage.setItem('snr-mute',mute?'1':'0')}catch(e){}somTxt()}
+function toggleMute(){mute=!mute;if(mute)tremSomFim();try{localStorage.setItem('snr-mute',mute?'1':'0')}catch(e){}somTxt()}
 addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;const k=e.key;
   if(k===' '||k==='ArrowUp'||k==='w'||k==='W'){if(e.target.tagName==='BUTTON'&&k===' '&&st!=='playing')return;e.preventDefault();if(!e.repeat)jumpDown();pJ.classList.add('on')}
   else if(k==='ArrowDown'||k==='s'||k==='S'){e.preventDefault();duck=true;pD.classList.add('on')}
@@ -93,9 +93,28 @@ function die(){st='dead';shake=5;snd('hit');dead={x:PX,y:GY+py,vx:1.8,vy:-3.4,a:
 function dust(){for(let i=0;i<9;i++)parts.push({x:PX+R(-18,18),y:GY-1,vx:R(-2,-.4),vy:R(-1,-.2),l:R(12,24),r:R(.6,1.5),c:'170,156,144'})}
 /* trem passando atrás do muro a cada 10 s, alternando o sentido */
 let trem=null,tremT=420,tremD=1,lastScroll=0;const TL=4*153;
+/* som do trem: ronco grave + chiado do trilho, batidas ta-tá das rodas nas juntas e buzina na chegada */
+let TS=null,NB=null;
+function ruido(){if(NB)return NB;const n=AC.sampleRate*2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=l*3.2+w*.08}return NB=b}
+function tremSomIni(){if(mute||!AC)return;try{const t=AC.currentTime,src=AC.createBufferSource();src.buffer=ruido();src.loop=true;
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2400;bp.Q.value=.7;
+  const g1=AC.createGain(),g2=AC.createGain(),gm=AC.createGain(),pan=AC.createStereoPanner?AC.createStereoPanner():null;g1.gain.value=1;g2.gain.value=.05;gm.gain.value=0;
+  src.connect(lp).connect(g1).connect(gm);src.connect(bp).connect(g2).connect(gm);if(pan){gm.connect(pan).connect(AC.destination)}else gm.connect(AC.destination);src.start(t);
+  TS={src,gm,pan};
+  [[330,0],[415,0]].forEach(([f])=>{const o=AC.createOscillator(),og=AC.createGain(),of=AC.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;of.type='lowpass';of.frequency.value=1100;
+    og.gain.setValueAtTime(0,t+.1);og.gain.linearRampToValueAtTime(.035,t+.18);og.gain.setValueAtTime(.035,t+.75);og.gain.linearRampToValueAtTime(0,t+.95);
+    o.connect(of).connect(og).connect(pan||AC.destination);o.start(t+.1);o.stop(t+1)})}catch(e){TS=null}}
+function tremSomFim(){if(!TS)return;try{const t=AC.currentTime;TS.gm.gain.cancelScheduledValues(t);TS.gm.gain.setTargetAtTime(0,t,.15);TS.src.stop(t+.8)}catch(e){}TS=null}
+function clack(p){if(mute||!AC||!TS)return;try{const t=AC.currentTime;[0,.075].forEach(dt=>{const s=AC.createBufferSource();s.buffer=ruido();const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=950;f.Q.value=2.5;
+  const g=AC.createGain();g.gain.setValueAtTime(.0001,t+dt);g.gain.exponentialRampToValueAtTime(.32*p,t+dt+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dt+.06);s.connect(f).connect(g).connect(TS.pan||AC.destination);s.start(t+dt,Math.random());s.stop(t+dt+.08)})}catch(e){}}
+const TRUQ=[];for(let c=0;c<4;c++){TRUQ.push(c*153+22,c*153+128)}
 function moveTrem(k){const ds=scroll-lastScroll;lastScroll=scroll;tremT+=k;
-  if(!trem&&tremT>=600){tremT=0;tremD=-tremD;trem={d:tremD,x:tremD>0?-TL-10:W+10}}
-  if(trem){trem.x+=trem.d*11*k-ds*.85;if((trem.d>0&&trem.x>W+20)||(trem.d<0&&trem.x<-TL-20))trem=null}}
+  if(!trem&&tremT>=600){tremT=0;tremD=-tremD;trem={d:tremD,x:tremD>0?-TL-10:W+10};tremSomIni()}
+  if(trem){const x0=trem.x;trem.x+=trem.d*11*k-ds*.85;
+    const vis=Math.max(0,Math.min(trem.x+TL,W)-Math.max(trem.x,0))/W,near=Math.min(1,vis*1.6+(Math.max(0,1-Math.min(Math.abs(trem.x+TL-0),Math.abs(trem.x-W))/160))*.25);
+    if(TS){try{TS.gm.gain.setTargetAtTime(mute?0:.2*near,AC.currentTime,.08);if(TS.pan)TS.pan.pan.setTargetAtTime(Math.max(-.8,Math.min(.8,((trem.x+TL/2)-W/2)/W)),AC.currentTime,.1)}catch(e){}}
+    for(const q of TRUQ){const a=x0+(trem.d<0?TL-q:q),b=trem.x+(trem.d<0?TL-q:q);if((a-W/2)*(b-W/2)<=0&&a!==b)clack(.6+.4*vis)}
+    if((trem.d>0&&trem.x>W+20)||(trem.d<0&&trem.x<-TL-20)){trem=null;tremSomFim()}}}
 function update(k){fr+=k;moveTrem(k);
   if(st==='menu'){scroll+=1.6*k;return}
   if(st==='playing'){spd=Math.min(9,spd+.001*k);const dx=spd*k;dist+=dx;scroll+=dx;
