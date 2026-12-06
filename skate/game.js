@@ -134,8 +134,8 @@ function box(){if(ground&&duck)return{x:PX-18,y:GY-58,w:36,h:58};if(!ground)retu
 function die(){st='dead';shake=5;snd('hit');dead={x:PX,y:GY+py,vx:1.8,vy:-3.4,a:0,bx:PX,by:GY-8+py,bvx:4,bvy:-2.4,ba:0};
   for(let i=0;i<16;i++)parts.push({x:PX+R(-6,12),y:GY-2,vx:R(-1,3),vy:R(-2.6,-.6),l:R(18,36),r:R(.6,1.6),c:i%2?'200,186,170':'150,136,126'})}
 function dust(){for(let i=0;i<9;i++)parts.push({x:PX+R(-18,18),y:GY-1,vx:R(-2,-.4),vy:R(-1,-.2),l:R(12,24),r:R(.6,1.5),c:'170,156,144'})}
-/* trem passando atrás do muro a cada 30 s, alternando o sentido */
-const VT=4.2;let trem=null,tremT=1500,tremD=1,lastScroll=0;const TL=4*153;
+/* trem passando atrás do muro a cada 30 s, no mesmo sentido do skatista e mais rápido que ele (ultrapassa) */
+const VT=2.6;let trem=null,tremT=1500,tremD=1,lastScroll=0;const TL=4*153;
 /* som do trem: ronco grave + chiado do trilho, batidas ta-tá das rodas nas juntas e buzina na chegada */
 let TS=null,NB=null;
 function ruido(){if(NB)return NB;const n=AC.sampleRate*2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=l*3.2+w*.08}return NB=b}
@@ -152,8 +152,8 @@ function clack(p){if(mute||!AC||!TS)return;try{const t=AC.currentTime;[0,.075].f
   const g=AC.createGain();g.gain.setValueAtTime(.0001,t+dt);g.gain.exponentialRampToValueAtTime(.32*p,t+dt+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dt+.06);s.connect(f).connect(g).connect(TS.pan||AC.destination);s.start(t+dt,Math.random());s.stop(t+dt+.08)})}catch(e){}}
 const TRUQ=[];for(let c=0;c<4;c++){TRUQ.push(c*153+22,c*153+128)}
 function moveTrem(k){const ds=scroll-lastScroll;lastScroll=scroll;tremT+=k;
-  if(!trem&&tremT>=1800){tremT=0;tremD=-tremD;const vs=tremD*VT-(ds/Math.max(k,.01))*.85;trem={d:tremD,x:vs>0?-TL-10:W+10};tremSomIni()}
-  if(trem){const x0=trem.x;trem.x+=trem.d*VT*k-ds*.85;
+  if(!trem&&tremT>=1800){tremT=0;trem={d:1,x:-TL-10};tremSomIni()}
+  if(trem){const x0=trem.x;trem.x+=VT*k;
     const vis=Math.max(0,Math.min(trem.x+TL,W)-Math.max(trem.x,0))/W,near=Math.min(1,vis*1.6+(Math.max(0,1-Math.min(Math.abs(trem.x+TL-0),Math.abs(trem.x-W))/160))*.25);
     if(TS){try{TS.gm.gain.setTargetAtTime(mute?0:.2*near,AC.currentTime,.08);if(TS.pan)TS.pan.pan.setTargetAtTime(Math.max(-.8,Math.min(.8,((trem.x+TL/2)-W/2)/W)),AC.currentTime,.1)}catch(e){}}
     for(const q of TRUQ){const a=x0+(trem.d<0?TL-q:q),b=trem.x+(trem.d<0?TL-q:q);if((a-W/2)*(b-W/2)<=0&&a!==b)clack(.6+.4*vis)}
