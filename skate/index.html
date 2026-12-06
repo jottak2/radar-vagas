@@ -122,9 +122,9 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 @media(max-width:600px){.rec,.trilha{grid-template-columns:minmax(0,1fr)}#cd{justify-self:center}}
 </style>
 <section class="trilha">
-  <div><h2>Trilha do rolê</h2><p>Escolha uma música do seu celular ou computador (ela toca só aqui, nada é enviado) ou ouça a trilha original do jogo, que começa sozinha quando você dá o primeiro rolê. O CD pulsa no ritmo do som.</p>
+  <div><h2>Trilha do rolê</h2><p>A trilha original do jogo começa sozinha quando você dá o primeiro rolê. O CD pulsa no ritmo do som.</p>
     <p class="faixa" id="faixa">Nenhuma música tocando</p>
-    <div class="bmus"><label class="ghost arq">Escolher música<input type="file" id="arq" accept="audio/*"></label><button class="ghost" id="bGer" type="button">Trilha do jogo</button><button class="ghost" id="bPar" type="button">Parar</button></div></div>
+    <div class="bmus"><button class="ghost" id="bGer" type="button">Trilha do jogo</button><button class="ghost" id="bPar" type="button">Parar</button></div></div>
   <canvas id="cd" width="260" height="260" aria-label="CD em meio-tom pulsando com a música"></canvas>
 </section>
 <section class="rec">
@@ -134,6 +134,6 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 <footer><span>Feito em pixel, em São Paulo.</span><span>Pule cones, tambores, sacos, caixotes e cavaletes. Abaixe dos pombos.</span></footer>
 </div>
 
-<script src="game.js?v=26"></script>
+<script src="game.js?v=27"></script>
 </body>
 </html>
