@@ -6,11 +6,11 @@ const R=(a,b)=>a+Math.random()*(b-a);
 
 /* ---------- arte em alta resolução (arquivos em 2x/3x, desenhados em coordenadas lógicas) ---------- */
 const IMG={},SC={skatista:3,obstaculos:3,pombos:3,casas:2,muro:2,ceu:2,nuvens:2,longe:2,meio:2};
-for(const n in SC){const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true};im.src='img/'+n+'.webp?v=1';IMG[n]=im}
+for(const n in SC){const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true};im.src='img/'+n+'.webp?v=2';IMG[n]=im}
 const ready=()=>Object.keys(SC).every(n=>IMG[n].ok);
-const SKN={ride0:0,ride1:1,push0:2,push1:3,push2:4,push3:5,duck:6,air:7,flip0:8,flip1:9,flip2:10,fall:11,shape:12};
+const SKN={ride0:0,ride1:1,push0:2,push1:3,push2:4,push3:5,push4:6,push5:7,push6:8,push7:9,duck:10,air:11,flip0:12,flip1:12,flip2:12,fall:13,shape:14};
 const spr=(n,dx,dy)=>x.drawImage(IMG.skatista,SKN[n]*420,0,420,330,dx,dy,140,110);
-const OBF={cone:[0,18,24,32],tambor:[1,17,26,37],sacos:[2,7,42,25],cavalete:[3,8,44,22],caixote:[4,16,28,24],pombo:[0,5,22,11]};
+const OBF={cone:[0,18,24,32],tambor:[1,17,26,37],sacos:[2,7,42,25],cavalete:[3,8,44,22],caixote:[4,16,28,24],pombo:[0,9,22,11]};
 let K=2;
 /* camada em laço: posição arredondada no pixel da tela para não abrir costura entre as cópias */
 function layer(n,f,y,ext=0){const img=IMG[n],tw=Math.round(TW*K),h=Math.round(img.height/SC[n]*K),o=Math.round(((((scroll*f+ext)%TW)+TW)%TW)*K),yy=Math.round(y*K);
@@ -84,10 +84,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&st==='play
 
 /* ---------- jogo ---------- */
 function spawn(){const m=dist/MPX;const t=(m>250&&Math.random()<.24)?'pombo':['cone','tambor','sacos','cavalete','caixote'][Math.random()*5|0];const f=OBF[t];
-  const o={t,x:W+10,w:f[2],h:f[3],y:t==='pombo'?GY-73:GY-f[3]};ob.push(o);
+  const o={t,x:W+10,w:f[2],h:f[3],y:t==='pombo'?GY-77:GY-f[3],ph:Math.random()*112};ob.push(o);
   if(t!=='pombo'&&m>450&&Math.random()<.25){const c=OBF.cone;ob.push({t:'cone',x:W+18+o.w,w:c[2],h:c[3],y:GY-c[3]})}
   next=R(200,330)+spd*36}
-function box(){if(ground&&duck)return{x:PX-18,y:GY-53,w:36,h:53};if(!ground)return{x:PX-16,y:GY+py-67,w:32,h:67};return{x:PX-15,y:GY-76,w:30,h:76}}
+function box(){if(ground&&duck)return{x:PX-18,y:GY-58,w:36,h:58};if(!ground)return{x:PX-16,y:GY+py-67,w:32,h:67};return{x:PX-15,y:GY-76,w:30,h:76}}
 function die(){st='dead';shake=5;snd('hit');dead={x:PX,y:GY+py,vx:1.8,vy:-3.4,a:0,bx:PX,by:GY-8+py,bvx:4,bvy:-2.4,ba:0};
   for(let i=0;i<16;i++)parts.push({x:PX+R(-6,12),y:GY-2,vx:R(-1,3),vy:R(-2.6,-.6),l:R(18,36),r:R(.6,1.6),c:i%2?'200,186,170':'150,136,126'})}
 function dust(){for(let i=0;i<9;i++)parts.push({x:PX+R(-18,18),y:GY-1,vx:R(-2,-.4),vy:R(-1,-.2),l:R(12,24),r:R(.6,1.5),c:'170,156,144'})}
@@ -104,13 +104,15 @@ function update(k){fr+=k;
     const bf=GY-5;d.bvy+=.28*k;d.bx+=d.bvx*k;d.by+=d.bvy*k;if(d.by<bf)d.ba+=.32*k;if(d.by>bf){d.by=bf;d.bvy*=-.35;d.bvx*=.9;d.ba*=.6}
     if(st==='dead'&&deadT>55)screen(entraNoTop(Math.floor(dist/MPX))?'nome':'over')}
   for(const p of parts){p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=.07*k;p.l-=k}parts=parts.filter(p=>p.l>0)}
-function drawOb(o){if(o.t==='pombo'){const q=[0,1,2,1][Math.floor(fr/5)%4];x.drawImage(IMG.pombos,q*96,0,96,72,o.x-5,o.y-7,32,24);return}
+/* pombo: 3 batidas de asa (8 quadros, ~2,5 por segundo) e depois um planeio, com o corpo subindo na batida */
+function drawOb(o){if(o.t==='pombo'){const t=(fr+o.ph)%112,fl=t<72,u=(t%24)/24,q=fl?Math.floor(u*8):8,bob=fl?-Math.sin(u*Math.PI*2)*.9:(t-72)*.03-.6;
+    x.drawImage(IMG.pombos,q*120,0,120,96,o.x-9,o.y-12+bob,40,32);return}
   const f=OBF[o.t];shadow(o.x+o.w/2+2,o.w+14,.55);x.drawImage(IMG.obstaculos,f[0]*180,0,180,120,o.x-f[1],GY-40,60,40)}
 function skater(){
   if(dead){const d=dead;shadow(d.x,44,.35);x.save();x.translate(d.bx,d.by);x.rotate(d.ba);spr('shape',-70,-100);x.restore();
     x.save();x.translate(d.x,d.y-40);x.rotate(d.a);spr('fall',-70,-65);x.restore();return}
   const y0=GY+py,hgt=-py;shadow(PX,Math.max(22,60-hgt*.35),Math.max(.14,.55-hgt*.005));
-  let n;if(!ground)n=(flipA>.2&&flipA<.5)?'flip1':'air';else if(duck)n='duck';else{const cyc=fr%170;n=((st==='playing'||st==='menu')&&cyc<96)?'push'+Math.floor((cyc%48)/12):(Math.floor(fr/14)%2?'ride1':'ride0')}
+  let n;if(!ground)n=(flipA>.2&&flipA<.5)?'flip1':'air';else if(duck)n='duck';else{const cyc=fr%170;n=((st==='playing'||st==='menu')&&cyc<96)?'push'+Math.floor((cyc%48)/6):(Math.floor(fr/14)%2?'ride1':'ride0')}
   spr(n,PX-70,y0-105)}
 function draw(){x.setTransform(1,0,0,1,0,0);x.fillStyle='#1a1418';x.fillRect(0,0,cv.width,cv.height);
   if(!ready()){x.setTransform(K,0,0,K,0,0);x.fillStyle='#9b8d84';x.font='16px Anton, Impact, sans-serif';x.textAlign='center';x.fillText('CARREGANDO…',W/2,H/2);return}
