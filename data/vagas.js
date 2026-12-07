@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-07T09:36:33-03:00",
+  "atualizadoEm": "2026-12-07T10:59:05-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -64,18 +64,6 @@ window.VAGAS_DATA = {
       "agencia": "Grande"
     },
     {
-      "vaga": "Designer & Art Director (Remote)",
-      "empresa": "Capgemini (FBS)",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4487415241/",
-      "obs": "Para operação americana (Farmers). Inglês provavelmente exigido. Candidatura simplificada.",
-      "tipo": "Diretor de Arte",
-      "publicada": "2026-11-16",
-      "agencia": ""
-    },
-    {
       "vaga": "Designer Integrado Júnior",
       "empresa": "OLIVER Latin America",
       "local": "São Paulo – Presencial",
@@ -97,18 +85,6 @@ window.VAGAS_DATA = {
       "obs": "Marcas Buba, Buba Care e Mart.",
       "tipo": "Designer Gráfico",
       "publicada": "2026-11-19",
-      "agencia": ""
-    },
-    {
-      "vaga": "Analista de Design Jr – Jd Paulista",
-      "empresa": "GPA",
-      "local": "São Paulo – Presencial",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4491770530/",
-      "obs": "Varejo. Nível júnior.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-18",
       "agencia": ""
     },
     {
@@ -136,18 +112,6 @@ window.VAGAS_DATA = {
       "agencia": ""
     },
     {
-      "vaga": "Graphic Designer – Ecommerce",
-      "empresa": "Raicom",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4481103125/",
-      "obs": "US$ 2.500/mês. Empresa americana, horário da costa leste dos EUA. Inglês provavelmente exigido. Candidatura simplificada.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-19",
-      "agencia": ""
-    },
-    {
       "vaga": "Designer Pleno – Queensberry Incentivos (BeFly)",
       "empresa": "Queensberry Viagens de Incentivo",
       "local": "São Paulo – Híbrido",
@@ -157,42 +121,6 @@ window.VAGAS_DATA = {
       "obs": "Você já se candidatou a esta vaga.",
       "tipo": "Designer Gráfico",
       "publicada": null,
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico",
-      "empresa": "Brokers Brasil",
-      "local": "São Paulo – Home office",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4491544993/",
-      "obs": "PJ, R$ 2.000 a 3.500/mês. Mercado imobiliário.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-17",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Sênior (100% remoto)",
-      "empresa": "CBA B+G",
-      "local": "São Paulo – Remoto",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4490167566/",
-      "obs": "Pede forte experiência em FMCG e embalagem.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-17",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Digital – Bibliotequinha",
-      "empresa": "Minha Biblioteca Católica",
-      "local": "Brasil – Remoto",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4492540001/",
-      "obs": "Selo de livros infantis.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-19",
       "agencia": ""
     },
     {
@@ -268,30 +196,6 @@ window.VAGAS_DATA = {
       "agencia": ""
     },
     {
-      "vaga": "Senior Designer",
-      "empresa": "Accenture Brasil",
-      "local": "São Paulo – Presencial",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4491198668/",
-      "obs": "Nível sênior. Vaga em inglês, provável exigência de idioma.",
-      "tipo": "Designer Sênior",
-      "publicada": "2026-11-17",
-      "agencia": "Grande"
-    },
-    {
-      "vaga": "Especialista em Design Gráfico e Visual",
-      "empresa": "Accenture Brasil",
-      "local": "São Paulo – Híbrido",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4481107326/",
-      "obs": "Exige inglês avançado.",
-      "tipo": "Designer Sênior",
-      "publicada": "2026-11-16",
-      "agencia": "Grande"
-    },
-    {
       "vaga": "Designer Gráfico",
       "empresa": "Mash",
       "local": "São Paulo – Híbrido",
@@ -301,54 +205,6 @@ window.VAGAS_DATA = {
       "obs": "Tempo integral. KVs, campanhas, social, e-commerce, OOH, PDV e CRM das marcas Mash e She; diferencial em fitness/wellness. Candidatura pelo site da empresa.",
       "tipo": "Designer Gráfico",
       "publicada": "2026-11-23",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer (360°)",
-      "empresa": "BTG Pactual",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Alta",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4493910895/",
-      "obs": "Designer 360°: CRM, e-mail marketing, redes sociais e campanhas. Exige inglês intermediário/avançado. Desejável IA no processo criativo.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23",
-      "agencia": ""
-    },
-    {
-      "vaga": "Brand Designer Jr",
-      "empresa": "InfoPrice",
-      "local": "São Paulo – Híbrido",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4492652948/",
-      "obs": "Branding + web: pede WordPress/Elementor, CSS e noções de HTML. Empresa B2B/SaaS. Nível júnior.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23",
-      "agencia": ""
-    },
-    {
-      "vaga": "FBS – Print & Design Specialist",
-      "empresa": "Capgemini",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4483408060/",
-      "obs": "Peças impressas e digitais para time de marketing (operação americana). Vaga em inglês, idioma exigido. Candidatura simplificada. Republicada nas últimas 24h.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23",
-      "agencia": ""
-    },
-    {
-      "vaga": "Analista de Design Gráfico Jr",
-      "empresa": "Dori",
-      "local": "São Paulo – Híbrido",
-      "aderencia": "Alta",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4494405650/",
-      "obs": "Nível júnior, híbrido em SP. Candidatura simplificada.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-24",
       "agencia": ""
     },
     {
@@ -362,30 +218,6 @@ window.VAGAS_DATA = {
       "tipo": "Designer Pleno",
       "publicada": "2026-11-24",
       "agencia": ""
-    },
-    {
-      "vaga": "Junior Graphic Designer",
-      "empresa": "Bring IT",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4477913847/",
-      "obs": "Remoto, nível júnior. Vaga em inglês, idioma provavelmente exigido.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-25",
-      "agencia": ""
-    },
-    {
-      "vaga": "Senior Graphic Designer [Presentations/Templates]",
-      "empresa": "Dentsu World Services Brazil",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4493071162/",
-      "obs": "Foco em apresentações e templates. Exige inglês.",
-      "tipo": "Designer Sênior",
-      "publicada": "2026-11-24",
-      "agencia": "Grande"
     },
     {
       "vaga": "Diretor de Arte",
@@ -433,18 +265,6 @@ window.VAGAS_DATA = {
       "obs": "Indeed. Escola: redes sociais, campanhas, eventos e conteúdo audiovisual.",
       "tipo": "Designer Pleno",
       "publicada": null,
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico Júnior",
-      "empresa": "Associação Enkyo",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.catho.com.br/vagas/designer-grafico-junior/39390901/",
-      "obs": "Catho. A partir de R$ 2.000.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23",
       "agencia": ""
     },
     {
@@ -568,30 +388,6 @@ window.VAGAS_DATA = {
       "agencia": ""
     },
     {
-      "vaga": "Analista II – Designer Gráfico I E-commerce",
-      "empresa": "Grupo Boticário",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Alta",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4498186225/",
-      "obs": "LinkedIn. Peças de e-commerce para marca de beleza.",
-      "tipo": "Designer Pleno",
-      "publicada": "2026-12-02",
-      "agencia": ""
-    },
-    {
-      "vaga": "Analista de Criação Junior",
-      "empresa": "L'Occitane en Provence",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Alta",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4487192098/",
-      "obs": "LinkedIn. Marca de beleza; combina com seu portfólio de cosméticos.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02",
-      "agencia": ""
-    },
-    {
       "vaga": "Designer Gráfico Sênior – Mart",
       "empresa": "Grupo Moas",
       "local": "São Paulo – Presencial",
@@ -640,30 +436,6 @@ window.VAGAS_DATA = {
       "agencia": ""
     },
     {
-      "vaga": "Graphic Designer",
-      "empresa": "Rosewood São Paulo",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4498237597/",
-      "obs": "LinkedIn. Hotel de luxo. Pede inglês e motion.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico Jr.",
-      "empresa": "Brida Distribuidora",
-      "local": "São Paulo – Presencial",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4498195898/",
-      "obs": "LinkedIn e Catho. CLT, R$ 2.704 a 3.515. Nível júnior.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-12-03",
-      "agencia": ""
-    },
-    {
       "vaga": "Designer",
       "empresa": "Seven Trade",
       "local": "São Paulo – Híbrido",
@@ -676,30 +448,6 @@ window.VAGAS_DATA = {
       "agencia": "Média"
     },
     {
-      "vaga": "Designer Júnior – SP",
-      "empresa": "Mattos Filho",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4487375219/",
-      "obs": "LinkedIn. Escritório de advocacia. Nível júnior.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02",
-      "agencia": ""
-    },
-    {
-      "vaga": "Pessoa Analista de Marketing/Designer I – Genesis Genomics",
-      "empresa": "Grupo Fleury",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4498210993/",
-      "obs": "LinkedIn. Marketing e design para marca de saúde.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02",
-      "agencia": ""
-    },
-    {
       "vaga": "[Novos Negócios] Designer Pleno",
       "empresa": "Contabilizei",
       "local": "São Paulo – Híbrido",
@@ -708,30 +456,6 @@ window.VAGAS_DATA = {
       "link": "https://www.linkedin.com/jobs/view/4488055921/",
       "obs": "LinkedIn. Nível pleno.",
       "tipo": "Designer Pleno",
-      "publicada": "2026-12-02",
-      "agencia": ""
-    },
-    {
-      "vaga": "Advertising Marketing Designer",
-      "empresa": "Winona",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4497680738/",
-      "obs": "LinkedIn. Empresa americana de saúde; inglês provavelmente exigido.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02",
-      "agencia": ""
-    },
-    {
-      "vaga": "Creative Marketing Designer",
-      "empresa": "Jobgether (empresa parceira)",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4495995281/",
-      "obs": "LinkedIn. Vaga em inglês, idioma provavelmente exigido.",
-      "tipo": "Designer Gráfico",
       "publicada": "2026-12-02",
       "agencia": ""
     },
@@ -758,78 +482,6 @@ window.VAGAS_DATA = {
       "tipo": "Diretor de Arte",
       "publicada": "2026-11-25",
       "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico",
-      "empresa": "XBZ Brindes",
-      "local": "São Paulo – Presencial",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4495843253/",
-      "obs": "LinkedIn e Catho. CLT. Brindes.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-27",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico Júnior",
-      "empresa": "Jobbol",
-      "local": "São Paulo – Presencial",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4495875926/",
-      "obs": "LinkedIn. R$ 3.200. Consultoria de recrutamento.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico",
-      "empresa": "Riccó Móveis",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.catho.com.br/vagas/designer-grafico/39434590/",
-      "obs": "Catho.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-26",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico | Óticas Prevent",
-      "empresa": "Ótica Prevent",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://www.catho.com.br/vagas/designer-grafico-oticas-prevent/39438126/",
-      "obs": "Catho.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-26",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer",
-      "empresa": "Metalúrgica Barra do Piraí",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Baixa",
-      "status": "A candidatar",
-      "link": "https://trampos.co/oportunidades/775303",
-      "obs": "Trampos. Prestação de serviço (PJ). Indústria.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-12-03",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer JR (Remoto)",
-      "empresa": "VML",
-      "local": "Brasil – Remoto",
-      "aderencia": "Alta",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4493839929/",
-      "obs": "LinkedIn. Agência grande (grupo WPP), nível júnior, 100% remoto. Também anunciada pela WPP.",
-      "tipo": "Designer Gráfico",
-      "publicada": null,
-      "agencia": "Grande"
     },
     {
       "vaga": "Diretor(a) de Arte Júnior",
@@ -890,18 +542,6 @@ window.VAGAS_DATA = {
       "tipo": "Diretor de Arte Júnior",
       "publicada": "2026-12-07",
       "agencia": "Pequena"
-    },
-    {
-      "vaga": "Designer Gráfico Júnior",
-      "empresa": "PromoFarma",
-      "local": "São Paulo (Lauzane Paulista) – Híbrido",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.vagas.com.br/vagas/v2827752/designer-grafico",
-      "obs": "Vagas.com, publicada há 2 dias. R$ 3.711, híbrido (3 dias presenciais). Peças para redes, e-mail marketing, site e app. Empresa, não agência.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-12-05",
-      "agencia": ""
     },
     {
       "vaga": "Designer Junior (foco em direção de arte)",
@@ -973,18 +613,6 @@ window.VAGAS_DATA = {
       "obs": "Catho (link da busca), publicada ontem. R$ 2.300. Recrutador ativo.",
       "tipo": "Assistente de Arte",
       "publicada": "2026-12-06",
-      "agencia": ""
-    },
-    {
-      "vaga": "Assistente Técnico de Audiovisual (Foto, Vídeo e Iluminação)",
-      "empresa": "BYD Energy do Brasil",
-      "local": "São Paulo – Presencial",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.glassdoor.com.br/Vaga/atibaia-assistente-de-fotografia-vagas-SRCH_IL.0,7_IC2479036_KO8,32.htm",
-      "obs": "Glassdoor (link da busca). Apoio em shootings no estúdio interno de foto e vídeo: o mais perto de assistente em estúdio de fotografia que apareceu.",
-      "tipo": "Assistente de Arte",
-      "publicada": "2026-11-26",
       "agencia": ""
     },
     {
