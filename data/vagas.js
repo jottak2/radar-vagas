@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-04T09:10:11-03:00",
+  "atualizadoEm": "2026-12-07T09:24:47-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -830,6 +830,114 @@ window.VAGAS_DATA = {
       "tipo": "Designer Gráfico",
       "publicada": null,
       "agencia": "Grande"
+    },
+    {
+      "vaga": "Diretor(a) de Arte Júnior",
+      "empresa": "OLIVER Latin America",
+      "local": "São Paulo – a confirmar",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://job-boards.greenhouse.io/oliverbrazil/jobs/7757119",
+      "obs": "Greenhouse, marcada como nova. Agência in-house: execução visual, adaptação de peças para vários formatos, layouts e arte-final, junto com redação e motion.",
+      "tipo": "Diretor de Arte Júnior",
+      "publicada": "2026-12-07",
+      "agencia": "Grande"
+    },
+    {
+      "vaga": "Diretor(a) de Arte Júnior (Criativo de Mídias Sociais)",
+      "empresa": "Ad-One",
+      "local": "São Paulo – a confirmar",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://br.indeed.com/cmp/Ad--one/jobs",
+      "obs": "Indeed. R$ 3.000 a R$ 4.000 por mês. Foco em criação para redes sociais.",
+      "tipo": "Diretor de Arte Júnior",
+      "publicada": "2026-12-07",
+      "agencia": "Pequena"
+    },
+    {
+      "vaga": "Diretor de Arte Júnior",
+      "empresa": "UMAUMA",
+      "local": "São Paulo – a confirmar",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://br.indeed.com/cmp/Umauma/jobs",
+      "obs": "Indeed. Grupo de agências de entretenimento e experiência. Pede no mínimo 2 anos em design ou direção de arte; desenvolvimento de KVs para projetos de clientes.",
+      "tipo": "Diretor de Arte Júnior",
+      "publicada": "2026-12-07",
+      "agencia": "Média"
+    },
+    {
+      "vaga": "Diretor(a) de Arte Júnior",
+      "empresa": "Ana Couto Branding",
+      "local": "São Paulo – a confirmar",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://www.glassdoor.com.br/Vaga/brasil-diretor-de-arte-j%C3%BAnior-vagas-SRCH_IL.0,6_IN36_KO7,29.htm",
+      "obs": "Glassdoor (link da busca). Agência de branding. De 1 a 3 anos com direção de arte para redes sociais; candidatura rápida.",
+      "tipo": "Diretor de Arte Júnior",
+      "publicada": "2026-12-07",
+      "agencia": "Média"
+    },
+    {
+      "vaga": "Diretor de Arte Jr.",
+      "empresa": "Caderno Nacional",
+      "local": "São Paulo – a confirmar",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://br.jooble.org/jdp/-4783933568145503586",
+      "obs": "Jooble. Cria o conceito das campanhas com o redator e cuida das soluções visuais de peças gráficas, audiovisuais e promocionais.",
+      "tipo": "Diretor de Arte Júnior",
+      "publicada": "2026-12-07",
+      "agencia": "Pequena"
+    },
+    {
+      "vaga": "Designer Gráfico Júnior",
+      "empresa": "PromoFarma",
+      "local": "São Paulo (Lauzane Paulista) – Híbrido",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.vagas.com.br/vagas/v2827752/designer-grafico",
+      "obs": "Vagas.com, publicada há 2 dias. R$ 3.711, híbrido (3 dias presenciais). Peças para redes, e-mail marketing, site e app. Empresa, não agência.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-05",
+      "agencia": ""
+    },
+    {
+      "vaga": "Designer Junior (foco em direção de arte)",
+      "empresa": "Hypera Pharma",
+      "local": "São Paulo – a confirmar",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://br.indeed.com/q-trainee-em-design-grafico-l-s%C3%A3o-paulo,-sp-vagas.html",
+      "obs": "Indeed (link da busca). Empresa farmacêutica, time interno de marketing.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-07",
+      "agencia": ""
+    },
+    {
+      "vaga": "Designer",
+      "empresa": "Grupo MBP",
+      "local": "São Paulo – a confirmar",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://trampos.co/oportunidades?tr=designer+grafico",
+      "obs": "Trampos (link da busca), publicada há cerca de 3 dias. Nível e modalidade não informados na listagem.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-04",
+      "agencia": ""
+    },
+    {
+      "vaga": "Diretor de Arte Júnior (freela)",
+      "empresa": "Agência não divulgada",
+      "local": "São Paulo – Home office",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-sao-paulo-sp/designer-grafico/7096361",
+      "obs": "Trabalha Brasil. Freelancer/MEI, R$ 2.500 por mês. Agência pequena de comunicação corporativa, trade marketing e embalagens; mais material offline.",
+      "tipo": "Diretor de Arte Júnior",
+      "publicada": "2026-12-07",
+      "agencia": "Pequena"
     }
   ]
 };
