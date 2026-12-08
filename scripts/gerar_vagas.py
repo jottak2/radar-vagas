@@ -63,6 +63,25 @@ def data_iso(cell):
     return None
 
 
+import re as _re
+def fora_do_perfil(titulo, aderencia, obs, tipo):
+    """Perfil da Nanda (07/12): Diretor de Arte Júnior, Designer pleno e sênior, Assistente de Arte.
+    Fica de fora: aderência baixa, designer júnior (júnior só vale para Diretor de Arte e Assistente),
+    vagas que exigem inglês ou espanhol e funções técnicas que não são de criação."""
+    t = (titulo or "").lower(); o = (obs or "").lower(); tp = (tipo or "").lower()
+    if (aderencia or "").lower() == "baixa":
+        return True
+    eh_da = "diretor" in t or "diretora" in t or "art director" in t or "direção de arte" in t or "diretor de arte" in tp
+    eh_ass = "assistente de arte" in t or "assistente de arte" in tp or "art assistant" in t
+    if not eh_da and not eh_ass and _re.search(r"j[uú]nior|\bjr\b|\bjr\.|designer i\b|analista ii", t) and "pleno" not in t:
+        return True
+    if _re.search(r"ingl[eê]s|espanhol|bil[ií]ngue", t + " " + o):
+        return True
+    if "técnico de audiovisual" in t or "assistente de produção digital" in t:
+        return True
+    return False
+
+
 def main():
     origem = sys.argv[1]
     destino = sys.argv[2] if len(sys.argv) > 2 else "data/vagas.js"
@@ -85,6 +104,8 @@ def main():
         # Motion Designer não entra (pedido da Nanda em 04/12)
         if texto(r[4]) == "Encerrada" or "infojobs.com.br" in (link(r[5]) or "") or "motion designer" in titulo.lower():
             continue
+        if texto(r[4]) not in ("Candidatado", "Entrevista", "Salva") and fora_do_perfil(titulo, texto(r[3]), texto(r[6]), texto(r[7])):
+            continue  # continua na planilha, só não aparece no site
         vagas.append({
             "vaga": titulo,
             "empresa": texto(r[1]),

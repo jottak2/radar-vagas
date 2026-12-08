@@ -58,9 +58,9 @@ h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
 
 <style>
 .game{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#120c0c;box-shadow:0 30px 60px -30px rgba(227,33,28,.35)}
-#c{display:block;width:100%;aspect-ratio:16/9;touch-action:none}
-.hud{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;font:15px var(--cond);text-transform:uppercase;letter-spacing:.04em;color:#cbbdb2;pointer-events:none;text-shadow:0 1px 0 #000}
-.hud b{color:#fff;font-weight:400;margin-left:8px}
+#c{display:block;width:100%;aspect-ratio:16/9;touch-action:none;image-rendering:pixelated;image-rendering:crisp-edges}
+.hud{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;font:700 13px/1 ui-monospace,'Cascadia Mono','Consolas','Courier New',monospace;text-transform:uppercase;letter-spacing:.12em;color:#9d97a6;pointer-events:none;text-shadow:1px 1px 0 #000}
+.hud b{color:#f4f0ea;font-weight:700;margin-left:12px}
 .ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;background:rgba(14,10,9,.58)}
 .ov[hidden]{display:none}
 .ov .k{margin:0 0 6px;color:var(--red2);font:15px var(--cond);text-transform:uppercase;letter-spacing:.04em}
@@ -110,15 +110,33 @@ h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
 .rec li em{font-style:normal;color:var(--mut);font-family:var(--font);font-size:13px;letter-spacing:0}
 .rec li.vazio{display:block;color:var(--mut);font-family:var(--font);font-size:15px;letter-spacing:0}
 footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
-@media(max-width:600px){.rec{grid-template-columns:minmax(0,1fr)}}
+.trilha{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:center;border-top:1px solid var(--line);padding-top:24px}
+.trilha h2{font:400 34px/1 var(--spray);text-transform:uppercase;margin:0 0 8px}
+.trilha p{margin:0 0 10px;color:var(--mut);font-size:14px}
+#cd{width:200px;height:200px}
+.trilha .faixa{color:var(--ink);font:15px var(--cond);text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px}
+.bmus{display:flex;gap:8px;flex-wrap:wrap}
+.yt{width:200px;height:200px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000}
+.yt iframe{display:block;width:200px;height:200px;border:0}
+.ghost.arq{display:inline-flex;align-items:center;cursor:pointer;position:relative}
+.ghost.arq input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ghost.arq:focus-within{outline:2px solid var(--red);outline-offset:2px}
+@media(max-width:600px){.rec,.trilha{grid-template-columns:minmax(0,1fr)}#cd,.yt{justify-self:center}}
 </style>
+<section class="trilha">
+  <div><h2>Trilha do rolê</h2><p>Céu Azul, do Charlie Brown Jr., começa no primeiro rolê e volta pro início quando acaba.</p>
+    <p class="faixa" id="faixa">Aperte "Andar" pra começar</p>
+    <div class="bmus"><button class="ghost" id="bMus" type="button">Música: ligada</button></div></div>
+  <canvas id="cd" width="260" height="260" aria-label="CD em meio-tom pulsando com a música"></canvas>
+  <div class="yt"><div id="yt"></div></div>
+</section>
 <section class="rec">
   <div><h2>Seus melhores rolês</h2><p>Os 5 maiores percursos, com as 4 letras de quem fez, ficam salvos neste navegador.</p></div>
   <ol id="lst"></ol>
 </section>
-<footer><span>Feito em 3D no Blender, em São Paulo.</span><span>Pule cones, tambores, sacos, caixotes e cavaletes. Abaixe dos pombos.</span></footer>
+<footer><span>Feito em pixel, em São Paulo.</span><span>Pule cones, tambores, sacos, caixotes e cavaletes. Abaixe dos pombos.</span></footer>
 </div>
 
-<script src="game.js?v=13"></script>
+<script src="game.js?v=31"></script>
 </body>
 </html>

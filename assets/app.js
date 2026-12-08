@@ -28,6 +28,7 @@
     return d ? (hojeRef - d) / 86400000 <= 1 : false;
   };
   var isDA = function (v) { return /diretor|diretora|art director/i.test(v.vaga + " " + v.tipo); };
+  var isAss = function (v) { return /assistente de arte|assistente t[eé]cnico de audiovisual|art assistant/i.test(v.vaga + " " + v.tipo); };
   var isRemoto = function (v) { return /remoto|home office/i.test(v.local); };
   var isSP = function (v) { return /^são paulo/i.test(v.local); };
 
@@ -115,7 +116,8 @@
     novas: isNova,
     alta: function (v) { return v.aderencia === "Alta"; },
     da: isDA,
-    designer: function (v) { return !isDA(v); },
+    designer: function (v) { return !isDA(v) && !isAss(v); },
+    assistente: isAss,
     sp: isSP,
     remoto: isRemoto,
     agencias: isAgencia,
