@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-15T09:20:30-03:00",
+  "atualizadoEm": "2026-12-15T09:22:35-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -853,6 +853,18 @@ window.VAGAS_DATA = {
       "obs": "Glassdoor (data aproximada). A partir de R$ 4.000. Exige experiência com feiras e eventos; mercado de luxo é diferencial. Photoshop, Illustrator, After Effects e Premiere. Nível e contrato não informados.",
       "tipo": "Designer Gráfico",
       "publicada": "2026-12-09",
+      "agencia": "Empresa (in-house)"
+    },
+    {
+      "vaga": "Designer Criativo(a) Sênior (Direção de Arte)",
+      "empresa": "30e",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://www.glassdoor.com.br/job-listing/designer-criativo-a-s%C3%AAnior-dire%C3%A7%C3%A3o-de-arte-30e-JV_IC2479061_KO0,42_KE43,46.htm?jl=1010347856911",
+      "obs": "Glassdoor (data aproximada). PJ. Conceito e identidade visual de campanhas de turnês e shows, direção de fotos e vídeos, campanhas on e offline. Pede experiência com campanhas 360° em agência; música é diferencial. Salário não informado.",
+      "tipo": "Designer Sênior",
+      "publicada": "2026-12-08",
       "agencia": "Empresa (in-house)"
     }
   ]
