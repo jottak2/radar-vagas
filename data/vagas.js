@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-15T09:22:35-03:00",
+  "atualizadoEm": "2026-12-16T08:55:30-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -865,6 +865,18 @@ window.VAGAS_DATA = {
       "obs": "Glassdoor (data aproximada). PJ. Conceito e identidade visual de campanhas de turnês e shows, direção de fotos e vídeos, campanhas on e offline. Pede experiência com campanhas 360° em agência; música é diferencial. Salário não informado.",
       "tipo": "Designer Sênior",
       "publicada": "2026-12-08",
+      "agencia": "Empresa (in-house)"
+    },
+    {
+      "vaga": "Visual Designer Sr | Branding",
+      "empresa": "Finallevel",
+      "local": "São Paulo (Pinheiros) – Híbrido",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://nectarjobs.com/jobs/visual-designer-sr-branding-sao-paulo-sp-r-15-000-at-finallevel-sao-paulo-82446558",
+      "obs": "Nectar Jobs (data aproximada). PJ, R$ 7.000 a R$ 15.000. Presencial 1 vez por semana. Empresa de conteúdo. Foco em marca, redes sociais e vídeo curto; pede uso diário de IA, Figma avançado e mais de 5 anos de experiência.",
+      "tipo": "Designer Sênior",
+      "publicada": "2026-12-12",
       "agencia": "Empresa (in-house)"
     }
   ]
