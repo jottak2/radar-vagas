@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-16T08:55:30-03:00",
+  "atualizadoEm": "2026-12-17T08:51:07-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -878,6 +878,30 @@ window.VAGAS_DATA = {
       "tipo": "Designer Sênior",
       "publicada": "2026-12-12",
       "agencia": "Empresa (in-house)"
+    },
+    {
+      "vaga": "Assistente de Arte",
+      "empresa": "FCB Health Brasil (IPG Health)",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://br.jooble.org/jdp/5254676196884592683",
+      "obs": "Jooble, anunciada pelo Caderno Nacional (data aproximada). Agência de publicidade de saúde, perto da sua experiência com Biolab. Layouts de campanha com o diretor de arte, ilustração e edição de imagem. Pede 6 meses de experiência, Photoshop, Illustrator e InDesign. Salário e contrato não informados.",
+      "tipo": "Assistente de Arte",
+      "publicada": "2026-12-16",
+      "agencia": "Grande"
+    },
+    {
+      "vaga": "Design Gráfico (nível analista)",
+      "empresa": "Empresa confidencial",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://br.jooble.org/jdp/-6463756407654971783",
+      "obs": "Jooble (data aproximada). CLT, período integral, R$ 5.000. Área de marketing, 1 a 3 anos de experiência. O anúncio não descreve as atividades.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-15",
+      "agencia": ""
     }
   ]
 };
