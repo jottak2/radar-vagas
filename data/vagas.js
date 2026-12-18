@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-17T08:51:07-03:00",
+  "atualizadoEm": "2026-12-18T09:00:49-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -901,6 +901,42 @@ window.VAGAS_DATA = {
       "obs": "Jooble (data aproximada). CLT, período integral, R$ 5.000. Área de marketing, 1 a 3 anos de experiência. O anúncio não descreve as atividades.",
       "tipo": "Designer Gráfico",
       "publicada": "2026-12-15",
+      "agencia": ""
+    },
+    {
+      "vaga": "Designer Pleno (PL)",
+      "empresa": "Cencosud Brasil",
+      "local": "São Paulo – Presencial",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://nectarjobs.com/jobs/designer-pl-cencosud-brasil-sao-paulo-sp-sao-paulo-sp-r-7-000-at-cencosud-85241532",
+      "obs": "Nectar Jobs e Gupy (data aproximada). R$ 4.000 a R$ 7.000, faixa indicada pelo agregador. Varejo. Conceitos criativos e peças de campanha; Photoshop e Illustrator. Pede castelhano básico (não fluente) e superior completo. Contrato não informado.",
+      "tipo": "Designer Pleno",
+      "publicada": "2026-12-14",
+      "agencia": "Empresa (in-house)"
+    },
+    {
+      "vaga": "Designer de Social Media",
+      "empresa": "J12 Creative (via Jobbol)",
+      "local": "Brasil – Remoto",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.glassdoor.com.br/job-listing/designer-de-social-media-ag%C3%AAncia-j12-creative-jobbol-JV_KO0,45_KE46,52.htm?jl=1010354082230",
+      "obs": "Glassdoor (data aproximada). Agência; anúncio cita Salvador, mas diz 100% remoto. Layouts para redes sociais e criativos de tráfego pago. Pede superior completo. Nível, salário e contrato não informados.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-15",
+      "agencia": ""
+    },
+    {
+      "vaga": "Diretor de Arte Júnior",
+      "empresa": "Agência STARMKT (via Jobbol)",
+      "local": "São Paulo (Aricanduva) – Presencial",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.glassdoor.com.br/job-listing/diretor-de-arte-j%C3%BAnior-aricanduva-ag%C3%AAncia-starmkt-jobbol-JV_IC2479061_KO0,49_KE50,56.htm?jl=1010348513222",
+      "obs": "Glassdoor (data aproximada). PJ. Agência de marketing digital. Adaptação de KVs para redes sociais, mídia programática e DOOH, com peso em animação e edição de vídeo. Salário só na entrevista.",
+      "tipo": "Diretor de Arte Júnior",
+      "publicada": "2026-12-09",
       "agencia": ""
     }
   ]
