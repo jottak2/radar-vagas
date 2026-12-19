@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-18T09:00:49-03:00",
+  "atualizadoEm": "2026-12-19T08:52:00-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -937,6 +937,66 @@ window.VAGAS_DATA = {
       "obs": "Glassdoor (data aproximada). PJ. Agência de marketing digital. Adaptação de KVs para redes sociais, mídia programática e DOOH, com peso em animação e edição de vídeo. Salário só na entrevista.",
       "tipo": "Diretor de Arte Júnior",
       "publicada": "2026-12-09",
+      "agencia": ""
+    },
+    {
+      "vaga": "Designer Sênior",
+      "empresa": "umauma",
+      "local": "São Paulo (Jardim Paulista) – Híbrido",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://nectarjobs.com/jobs/designer-senior-sao-paulo-sp-r-15-000-at-umauma-sao-paulo-86675158",
+      "obs": "Nectar Jobs. PJ (não aceita MEI), R$ 7.000 a R$ 15.000. Presencial de segunda a quinta, home office na sexta. Duas posições, time dedicado a uma conta B2B. Direção de arte, decks, materiais de venda, landing pages no Figma e motion simples. Pede experiência em comunicação B2B. Inclui adaptar peças para outros idiomas, sem exigir fluência no anúncio.",
+      "tipo": "Designer Sênior",
+      "publicada": "2026-12-19",
+      "agencia": "Média"
+    },
+    {
+      "vaga": "Diretor(a) de Arte (nível não informado)",
+      "empresa": "V3A",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.jobijoba.com.br/oferta/97/2c6e56fa05f0df2ca7c8db075fa242a3",
+      "obs": "Jobijoba. O texto descreve um(a) designer e não informa senioridade: confirme o nível antes de se candidatar. KVs, campanhas digitais, social e ads. Pede vivência em live marketing, InDesign, Illustrator e Photoshop. Salário e contrato não informados.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-18",
+      "agencia": ""
+    },
+    {
+      "vaga": "Designer",
+      "empresa": "Empresa não divulgada (via Aqui tem Freela e Vaga)",
+      "local": "São Paulo (Av. Paulista) – modalidade não informada",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://nectarjobs.com/jobs/vaga-aberta-para-designer-at-aqui-tem-freela-e-vaga-av-paulista-86259486",
+      "obs": "Nectar Jobs (data aproximada). CLT, R$ 5.000 mais VR, VA e VT. Peças para PDV e finalização para impressão. Illustrator, Photoshop e InDesign; pede superior completo. Candidatura por WhatsApp: confirme qual é a empresa. Nível não informado.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-17",
+      "agencia": ""
+    },
+    {
+      "vaga": "Designer Institucional Sênior",
+      "empresa": "HUG",
+      "local": "Brasil – Remoto",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://eu.dev.br/vagas/wvlo126lnmce62aj-hug-designer-institucional-senior/",
+      "obs": "eu.dev.br. Temporária: contrato de prestação de serviço por 12 meses, início previsto em janeiro de 2027, R$ 10.198 por mês. Materiais visuais e vídeos curtos para a força de vendas de franquias de beleza, com IA generativa. É mais treinamento do que campanha.",
+      "tipo": "Designer Sênior",
+      "publicada": "2026-12-17",
+      "agencia": ""
+    },
+    {
+      "vaga": "Designer Pleno – Guia de Ambientação",
+      "empresa": "HUG",
+      "local": "Brasil – Remoto",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://eu.dev.br/vagas/dr3xso9lh2vs2aa5-hug-designer-pleno-guia-de-ambientacao/",
+      "obs": "eu.dev.br (data aproximada). Temporária: PJ por 7 meses, R$ 7.056 por mês. Guias de visual merchandising, tratamento de imagem e diagramação; Photoshop, InDesign, Illustrator, Figma e noções de Blender. Mais execução do que criação de campanha.",
+      "tipo": "Designer Pleno",
+      "publicada": "2026-12-14",
       "agencia": ""
     }
   ]
