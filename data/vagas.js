@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-19T08:52:00-03:00",
+  "atualizadoEm": "2026-12-20T08:55:47-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -998,6 +998,54 @@ window.VAGAS_DATA = {
       "tipo": "Designer Pleno",
       "publicada": "2026-12-14",
       "agencia": ""
+    },
+    {
+      "vaga": "Designer",
+      "empresa": "P3K Comunicação",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://vagasparasp.com.br/external/candidata-ai/vaga/924eb11b-4db4-4b02-adc8-20f83c56efe0/designer",
+      "obs": "Vagas para SP e Trampos (data aproximada). Agência de comunicação interna e endomarketing. Peças para campanhas, redes sociais e apresentações, com IA no processo criativo. Pede também animação de peças e domínio de After Effects. Nível, salário e contrato não informados.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-18",
+      "agencia": "Média"
+    },
+    {
+      "vaga": "Designer Gráfico Pleno",
+      "empresa": "Empresa confidencial (confecção)",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://br.jooble.org/jdp/6048733887054288052",
+      "obs": "Jooble (data aproximada). R$ 2.000 a R$ 5.500 por mês. Empresa de confecção. Conceitos visuais e peças para campanhas, redes sociais, e-commerce e loja; Photoshop e Illustrator. Pede superior completo. Contrato não informado.",
+      "tipo": "Designer Pleno",
+      "publicada": "2026-12-18",
+      "agencia": "Empresa (in-house)"
+    },
+    {
+      "vaga": "Diretor(a) de Arte (nível não informado)",
+      "empresa": "mwiter",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.jobijoba.com.br/oferta/97/38529db5dea278c8e4509bf734959212",
+      "obs": "Jobijoba. O anúncio não informa senioridade nem anos de experiência: confirme o nível antes de se candidatar. Redes sociais, campanhas e materiais digitais, com motion simples e edição de vídeos curtos. Experiência com marcas de produto (alimentos, bebidas, varejo) é desejável. Salário e contrato não informados.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-19",
+      "agencia": ""
+    },
+    {
+      "vaga": "Designer Gráfico",
+      "empresa": "Central SP Eventos (Nacional Inn Hotéis)",
+      "local": "São Paulo – modalidade não informada",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://br.jooble.org/jdp/-7975843914919708025",
+      "obs": "Jooble (data aproximada). Contrato temporário ou efetivo, segundo o anúncio. Rede de hotéis. Peças de campanha digitais e impressas, landing pages no Figma, vídeo e motion, com IA no processo criativo. Nível e salário não informados.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-18",
+      "agencia": "Empresa (in-house)"
     }
   ]
 };
