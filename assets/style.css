@@ -321,6 +321,7 @@ a.vcard:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .check input:focus-visible + .caixa { outline: 2px solid var(--pink-glow); outline-offset: 3px; }
 .card.is-candidatei { border-color: rgba(47, 179, 107, .45); }
 .card.is-candidatei h3, .card.is-candidatei .obs { opacity: .6; }
+.card.saindo { opacity: 0; transform: scale(.97); transition: opacity .3s, transform .3s; }
 @media (prefers-reduced-motion: reduce) { .check .caixa, .check .caixa::after { transition: none; } }
 .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 60px 0; border: 1px dashed var(--line-2); border-radius: 16px; }
 

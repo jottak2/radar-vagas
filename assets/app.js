@@ -96,7 +96,7 @@
   requestAnimationFrame(function () { setTimeout(progresso, 300); });
 
   // ---- destaques (cards do carrossel dentro do cartão) ----
-  var top = vagas.filter(function (v) { return v.aderencia === "Alta"; }).slice(0, 8); // já vem com as agências na frente
+  var top = vagas.filter(function (v) { return v.aderencia === "Alta" && !candidatei(v); }).slice(0, 8); // já vem com as agências na frente
   $("carrossel-trilho").innerHTML = top.map(function (v, i) {
     var url = safeUrl(v.link);
     var tag = url ? '<a class="vcard" href="' + esc(url) + '" target="_blank" rel="noopener">' : '<article class="vcard">';
@@ -156,7 +156,8 @@
 
   function render() {
     var t = termo.trim().toLowerCase();
-    var lista = vagas.filter(FILTROS[filtro]).filter(function (v) {
+    // vagas marcadas como "Me candidatei" somem da lista (só aparecem no filtro "Me candidatei")
+    var lista = vagas.filter(FILTROS[filtro]).filter(function (v) { return filtro === "candidatei" || !candidatei(v); }).filter(function (v) {
       return !t || (v.vaga + " " + v.empresa + " " + v.local + " " + v.obs).toLowerCase().indexOf(t) > -1;
     });
     $("count").textContent = lista.length + (lista.length === 1 ? " vaga" : " vagas");
@@ -196,7 +197,8 @@
       }
     }
     progresso();
-    if (filtro === "pendentes" || filtro === "candidatei") setTimeout(render, 350);
+    if (art && cb.checked !== (filtro === "candidatei")) art.classList.add("saindo");
+    setTimeout(render, 350);
   });
   render();
 
