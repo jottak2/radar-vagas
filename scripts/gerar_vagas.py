@@ -102,7 +102,8 @@ def main():
             continue
         # vagas encerradas ficam só na planilha (histórico); InfoJobs não entra no site
         # Motion Designer não entra (pedido da Nanda em 04/12)
-        if texto(r[4]) == "Encerrada" or "infojobs.com.br" in (link(r[5]) or "") or "motion designer" in titulo.lower():
+        # vagas em que já se candidatou ficam só na planilha (pedido em 20/12)
+        if texto(r[4]) in ("Encerrada", "Candidatado") or "infojobs.com.br" in (link(r[5]) or "") or "motion designer" in titulo.lower():
             continue
         if texto(r[4]) not in ("Candidatado", "Entrevista", "Salva") and fora_do_perfil(titulo, texto(r[3]), texto(r[6]), texto(r[7])):
             continue  # continua na planilha, só não aparece no site

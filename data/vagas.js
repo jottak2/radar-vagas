@@ -112,18 +112,6 @@ window.VAGAS_DATA = {
       "agencia": ""
     },
     {
-      "vaga": "Designer Pleno – Queensberry Incentivos (BeFly)",
-      "empresa": "Queensberry Viagens de Incentivo",
-      "local": "São Paulo – Híbrido",
-      "aderencia": "Média",
-      "status": "Candidatado",
-      "link": "https://www.linkedin.com/jobs/view/4481597358/",
-      "obs": "Você já se candidatou a esta vaga.",
-      "tipo": "Designer Gráfico",
-      "publicada": null,
-      "agencia": ""
-    },
-    {
       "vaga": "Designer Digital Pleno",
       "empresa": "Fácil Consulta",
       "local": "Brasil – Remoto",
@@ -280,30 +268,6 @@ window.VAGAS_DATA = {
       "agencia": ""
     },
     {
-      "vaga": "Designer Gráfico e Audiovisual Júnior",
-      "empresa": "Iccarus",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Média",
-      "status": "Candidatado",
-      "link": "https://www.catho.com.br/vagas/designer-grafico-e-audiovisual-junior/39387847/",
-      "obs": "Catho. Você já enviou o CV pela Catho.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-23",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico",
-      "empresa": "Nação Verde",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Média",
-      "status": "Candidatado",
-      "link": "https://www.catho.com.br/vagas/designer-grafico/39324417/",
-      "obs": "Catho. R$ 3.500. Você já enviou o CV pela Catho.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-18",
-      "agencia": ""
-    },
-    {
       "vaga": "Designer Gráfico Sênior",
       "empresa": "Empresa confidencial",
       "local": "São Paulo – modalidade não informada",
@@ -325,18 +289,6 @@ window.VAGAS_DATA = {
       "obs": "Catho.",
       "tipo": "Designer Sênior",
       "publicada": "2026-11-18",
-      "agencia": ""
-    },
-    {
-      "vaga": "Diretor de Arte",
-      "empresa": "Cresci e Perdi",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Média",
-      "status": "Candidatado",
-      "link": "https://www.catho.com.br/vagas/diretor-de-arte/39313255/",
-      "obs": "Catho. Você já enviou o CV pela Catho.",
-      "tipo": "Diretor de Arte",
-      "publicada": "2026-11-17",
       "agencia": ""
     },
     {
