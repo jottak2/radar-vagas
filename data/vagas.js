@@ -100,30 +100,6 @@ window.VAGAS_DATA = {
       "agencia": "Pequena"
     },
     {
-      "vaga": "Designer Sênior",
-      "empresa": "Arco Educação",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "Salva",
-      "link": "https://www.linkedin.com/jobs/view/4489943401/",
-      "obs": "Nível sênior, compatível com seu cargo na Ar Propaganda. Setor de educação.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-11-16",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Digital Pleno",
-      "empresa": "Fácil Consulta",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.linkedin.com/jobs/view/4493643663/",
-      "obs": "Nível pleno, remoto. Publicada há poucas horas.",
-      "tipo": "Designer Pleno",
-      "publicada": "2026-11-23",
-      "agencia": ""
-    },
-    {
       "vaga": "Analista de Criação Sênior",
       "empresa": "Omni&Co",
       "local": "São Paulo – Híbrido",
@@ -208,18 +184,6 @@ window.VAGAS_DATA = {
       "agencia": ""
     },
     {
-      "vaga": "Diretor de Arte",
-      "empresa": "Agência Babel-Azza",
-      "local": "Brasil – Remoto",
-      "aderencia": "Alta",
-      "status": "A candidatar",
-      "link": "https://br.indeed.com/viewjob?jk=ea6b036d34f595a4",
-      "obs": "Indeed e Trampos. Remoto. Desdobramento de KVs e layouts de campanha (social, PDV, OOH, impresso) a partir de conceitos dos seniores: perfil de DA júnior, apesar do título. Candidatura no site da empresa.",
-      "tipo": "Diretor de Arte Júnior",
-      "publicada": null,
-      "agencia": "Pequena"
-    },
-    {
       "vaga": "Designer Gráfico Pleno",
       "empresa": "FK | Fast Key (marca premium de mobiliário)",
       "local": "São Paulo – Híbrido",
@@ -290,18 +254,6 @@ window.VAGAS_DATA = {
       "tipo": "Designer Sênior",
       "publicada": "2026-11-18",
       "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico",
-      "empresa": "Nest Comunicação",
-      "local": "Brasil – Home office",
-      "aderencia": "Alta",
-      "status": "A candidatar",
-      "link": "https://trampos.co/oportunidades/775261",
-      "obs": "Trampos e Indeed. Prestação de serviço (PJ). Conceito criativo de campanhas publicitárias e Key Visual.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-12-02",
-      "agencia": "Pequena"
     },
     {
       "vaga": "Designer Gráfico",
@@ -410,18 +362,6 @@ window.VAGAS_DATA = {
       "tipo": "Designer Pleno",
       "publicada": "2026-12-02",
       "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico | Social Media & Creative Design",
-      "empresa": "Kora Agency",
-      "local": "Brasil – Home office",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://trampos.co/oportunidades/775278",
-      "obs": "Trampos. Prestação de serviço (PJ). Agência de branding.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-12-03",
-      "agencia": "Pequena"
     },
     {
       "vaga": "Diretor de Arte",
@@ -676,18 +616,6 @@ window.VAGAS_DATA = {
       "agencia": ""
     },
     {
-      "vaga": "Designer Pleno | Remoto",
-      "empresa": "Sales Leaders Group",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.glassdoor.com.br/Vaga/s%C3%A3o-paulo-designer-gr%C3%A1fico-vagas-SRCH_IL.0,9_IC2479061_KO10,26.htm",
-      "obs": "Glassdoor (link da busca). Criativos para tráfego pago, foco em leads e conversão. Combina com sua experiência em mídia paga.",
-      "tipo": "Designer Pleno",
-      "publicada": "2026-12-07",
-      "agencia": ""
-    },
-    {
       "vaga": "Designer Sênior",
       "empresa": "Kiss New York",
       "local": "São Paulo – a confirmar",
@@ -710,42 +638,6 @@ window.VAGAS_DATA = {
       "tipo": "Designer Sênior",
       "publicada": "2026-12-07",
       "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico Sênior",
-      "empresa": "Atlas Technologies (Brazil)",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.glassdoor.com.br/Vaga/home-office-design-gr%C3%A1fico-vagas-SRCH_FW0,11_KO12,26.htm",
-      "obs": "Glassdoor (link da busca). Remoto. Design gráfico e direção de arte, 2 anos ou mais; candidatura rápida.",
-      "tipo": "Designer Sênior",
-      "publicada": "2026-12-07",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Gráfico Sênior – PJ",
-      "empresa": "Agência BR2",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://br.indeed.com/q-designer-gr%C3%A1fico-senior-vagas.html",
-      "obs": "Indeed (link da busca). PJ, remoto. Agência.",
-      "tipo": "Designer Sênior",
-      "publicada": "2026-12-07",
-      "agencia": "Pequena"
-    },
-    {
-      "vaga": "Designer Pleno ou Sênior (PJ | 100% Remoto)",
-      "empresa": "IPSE Publicidade e Propaganda",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://br.indeed.com/q-designer-gr%C3%A1fico-s%C3%AAnior-vagas.html",
-      "obs": "Indeed (link da busca). Agência de Santa Catarina, PJ, 100% remoto.",
-      "tipo": "Designer Sênior",
-      "publicada": "2026-12-07",
-      "agencia": "Pequena"
     },
     {
       "vaga": "Assistente de Criação Pleno",
@@ -868,18 +760,6 @@ window.VAGAS_DATA = {
       "agencia": "Empresa (in-house)"
     },
     {
-      "vaga": "Designer de Social Media",
-      "empresa": "J12 Creative (via Jobbol)",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.glassdoor.com.br/job-listing/designer-de-social-media-ag%C3%AAncia-j12-creative-jobbol-JV_KO0,45_KE46,52.htm?jl=1010354082230",
-      "obs": "Glassdoor (data aproximada). Agência; anúncio cita Salvador, mas diz 100% remoto. Layouts para redes sociais e criativos de tráfego pago. Pede superior completo. Nível, salário e contrato não informados.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-12-15",
-      "agencia": ""
-    },
-    {
       "vaga": "Diretor de Arte Júnior",
       "empresa": "Agência STARMKT (via Jobbol)",
       "local": "São Paulo (Aricanduva) – Presencial",
@@ -925,30 +805,6 @@ window.VAGAS_DATA = {
       "obs": "Nectar Jobs (data aproximada). CLT, R$ 5.000 mais VR, VA e VT. Peças para PDV e finalização para impressão. Illustrator, Photoshop e InDesign; pede superior completo. Candidatura por WhatsApp: confirme qual é a empresa. Nível não informado.",
       "tipo": "Designer Gráfico",
       "publicada": "2026-12-17",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Institucional Sênior",
-      "empresa": "HUG",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://eu.dev.br/vagas/wvlo126lnmce62aj-hug-designer-institucional-senior/",
-      "obs": "eu.dev.br. Temporária: contrato de prestação de serviço por 12 meses, início previsto em janeiro de 2027, R$ 10.198 por mês. Materiais visuais e vídeos curtos para a força de vendas de franquias de beleza, com IA generativa. É mais treinamento do que campanha.",
-      "tipo": "Designer Sênior",
-      "publicada": "2026-12-17",
-      "agencia": ""
-    },
-    {
-      "vaga": "Designer Pleno – Guia de Ambientação",
-      "empresa": "HUG",
-      "local": "Brasil – Remoto",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://eu.dev.br/vagas/dr3xso9lh2vs2aa5-hug-designer-pleno-guia-de-ambientacao/",
-      "obs": "eu.dev.br (data aproximada). Temporária: PJ por 7 meses, R$ 7.056 por mês. Guias de visual merchandising, tratamento de imagem e diagramação; Photoshop, InDesign, Illustrator, Figma e noções de Blender. Mais execução do que criação de campanha.",
-      "tipo": "Designer Pleno",
-      "publicada": "2026-12-14",
       "agencia": ""
     },
     {
