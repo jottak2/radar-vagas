@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-20T08:55:47-03:00",
+  "atualizadoEm": "2026-12-21T08:55:00-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -661,18 +661,6 @@ window.VAGAS_DATA = {
       "obs": "Glassdoor (data aproximada); reapareceu no Jobijoba em 14/12. Grupo de moda. Peças digitais e impressas; Photoshop, Illustrator e InDesign. Salário e contrato não informados.",
       "tipo": "Designer Pleno",
       "publicada": "2026-12-10",
-      "agencia": "Empresa (in-house)"
-    },
-    {
-      "vaga": "Designer Gráfico",
-      "empresa": "Santa Marcelina Cultura",
-      "local": "São Paulo – modalidade não informada",
-      "aderencia": "Média",
-      "status": "A candidatar",
-      "link": "https://www.glassdoor.com.br/job-listing/designer-gr%C3%A1fico-santa-marcelina-cultura-JV_IC2479061_KO0,16_KE17,40.htm?jl=1010351096989",
-      "obs": "Glassdoor. Inscrições até 15/12/2026, pelo edital 2009/2026 no site da instituição. R$ 7.547. Editorial, institucional, redes sociais e conceitos de campanha. Nível não informado.",
-      "tipo": "Designer Gráfico",
-      "publicada": "2026-12-11",
       "agencia": "Empresa (in-house)"
     },
     {
