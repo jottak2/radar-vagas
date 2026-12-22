@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-21T08:55:00-03:00",
+  "atualizadoEm": "2026-12-22T08:57:46-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -841,6 +841,18 @@ window.VAGAS_DATA = {
       "obs": "Jooble (data aproximada). Contrato temporário ou efetivo, segundo o anúncio. Rede de hotéis. Peças de campanha digitais e impressas, landing pages no Figma, vídeo e motion, com IA no processo criativo. Nível e salário não informados.",
       "tipo": "Designer Gráfico",
       "publicada": "2026-12-18",
+      "agencia": "Empresa (in-house)"
+    },
+    {
+      "vaga": "Designer Pleno",
+      "empresa": "Grupo Raízes",
+      "local": "São Paulo – Híbrido",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://br.indeed.com/viewjob?jk=5e3b48de18c3e603",
+      "obs": "Indeed (data de publicação não informada no anúncio). CLT efetivo, salário não informado. Peças de marketing impressas e digitais, identidade da marca, desdobramento de campanhas e apoio a eventos; pede também vídeos curtos e motion (After Effects e Premiere). Benefícios: plano de saúde e odontológico, PLR, VR, refeição no local e estacionamento.",
+      "tipo": "Designer Pleno",
+      "publicada": null,
       "agencia": "Empresa (in-house)"
     }
   ]
