@@ -685,7 +685,7 @@ func _morre(o: Dictionary) -> void:
 	var piv: Node3D = sk.get_node("PivoPrancha")
 	var bx := BoxShape3D.new(); bx.size = Vector3(0.82, 0.1, 0.22)
 	morto["prancha"] = _corpo_rigido(piv, bx, 2.5, Vector3(vel * 0.9, 2.2, 0.3), Vector3(0.2, 0.4, 1.2))
-	morto["vx"] = vel * 0.55; morto["vy"] = 3.4; morto["a"] = 0.0; morto["t"] = 0.0
+	morto["vx"] = vel * 0.45; morto["vy"] = 1.2; morto["a"] = 0.0; morto["t"] = 0.0
 	morto["y"] = sk.position.y; morto["x"] = 0.0
 	_clipe("queda", 0.08)
 	if o["tipo"] != "pombo":
@@ -705,8 +705,10 @@ func _anima_morto(dt: float) -> void:
 		morto["y"] = 0.0; morto["vy"] = 0.0; morto["vx"] *= 0.86
 	else:
 		morto["a"] += dt * 5.5
-	sk.position = Vector3(morto["x"], morto["y"], Z_PISTA)
-	sk.rotation.z = -minf(morto["a"], 1.45)
+	# a animação de queda (mocap) já deita o corpo; aqui só desce a altura do shape (o skate saiu de baixo)
+	var desce: float = 0.08 * clampf(morto["t"] / 1.4, 0.0, 1.0)
+	sk.position = Vector3(morto["x"], morto["y"] - desce, Z_PISTA)
+	sk.rotation.z = 0.0
 
 # ---------------------------------------------------------------- laço
 func _physics_process(dt: float) -> void:
@@ -773,7 +775,7 @@ func _pula() -> void:
 	if estado != Estado.JOGANDO: return
 	segura = true
 	if no_chao and not abaixado:
-		no_chao = false; vy = 5.2; t_segura = 0.0; t_ar = 0.0
+		no_chao = false; vy = 6.0; t_segura = 0.0; t_ar = 0.0
 		_toca("ollie")
 
 func _unhandled_input(ev: InputEvent) -> void:
