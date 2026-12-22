@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skate na rua</title>
+<title>Skate na rua 3D</title>
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/icone-64.png">
 <link rel="preload" as="font" href="../assets/sedgwick-ave-display.woff2" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com">
@@ -15,7 +15,7 @@
 <style>
 /* VOICE: rua, fim de tarde, gíria de pista; curto e direto.
    IDEA: um rolê de fim de tarde, com a calçada de São Paulo dentro da caixa.
-   PICTURE: o jogo em alta resolução, renderizado em 3D (céu de fim de tarde, paredão de prédios, favela com caixa d'água, fiação, muro pixado) é a peça principal.
+   PICTURE: o jogo em 3D de verdade (Godot): rua, muro pixado, trem, favela e céu de fim de tarde é a peça principal.
    COLOUR and TYPE: noite quente fixa nos dois temas; vermelho do shape e da mochila como acento. Mesma tipografia do Radar de vagas: Sedgwick (spray) nos títulos e botões, Anton nos rótulos e no placar, Clash Grotesk no texto.
    LAYOUT: título modesto, jogo largo logo abaixo, controles grandes embaixo, recordes no fim. */
 @font-face{font-family:"Sedgwick Ave Display";src:url(../assets/sedgwick-ave-display.woff2) format("woff2");font-display:swap}
@@ -46,60 +46,26 @@ h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
 </style>
 <header class="top">
   <a href="../">← Radar de vagas</a><span>Jottak2 · um rolê em São Paulo</span>
-  <div class="acts">
-    <button class="ghost" id="bSom" type="button">Som: ligado</button>
-    <button class="ghost" id="bPausa" type="button">Pausar</button>
-  </div>
+  <div class="acts"><a class="ghost lk" href="classico.html">Versão clássica (leve)</a></div>
 </header>
 <div class="head">
-  <p>Shape no pé, mochila nas costas.</p>
+  <p>Shape no pé, mochila nas costas. Agora em 3D.</p>
   <h1>Skate na rua<sup>®</sup></h1>
 </div>
-
 <style>
-.game{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#120c0c;box-shadow:0 30px 60px -30px rgba(227,33,28,.35)}
-#c{display:block;width:100%;aspect-ratio:16/9;touch-action:none}
-.hud{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;font:700 13px/1 ui-monospace,'Cascadia Mono','Consolas','Courier New',monospace;text-transform:uppercase;letter-spacing:.12em;color:#9d97a6;pointer-events:none;text-shadow:1px 1px 0 #000}
-.hud b{color:#f4f0ea;font-weight:700;margin-left:12px}
-.ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;background:rgba(14,10,9,.58)}
-.ov[hidden]{display:none}
-.ov .k{margin:0 0 6px;color:var(--red2);font:15px var(--cond);text-transform:uppercase;letter-spacing:.04em}
-.ov h2{font:400 clamp(30px,6vw,52px)/1 var(--spray);text-transform:uppercase;margin:0 0 10px}
-.ov p{margin:0 auto 14px;max-width:46ch;color:#ddd0c6;font-size:15px}
-.bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn{height:46px;padding:0 24px;border:0;border-radius:4px;background:var(--red);color:#fff;font:19px var(--spray);text-transform:uppercase;letter-spacing:.02em}
-.btn:hover{background:var(--red2)}
-.btn.sec{background:transparent;border:1px solid #6b5a52}
-.ov ol{list-style:none;margin:0 auto 14px;padding:0;min-width:220px;max-width:300px;font:16px var(--cond);letter-spacing:.03em}
-.ov li{display:flex;justify-content:space-between;gap:16px;padding:4px 0;border-bottom:1px solid #3a2e2a}
-.ov li b,.rec li b{font-weight:400;color:var(--red2);margin-right:6px}
-.nome{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
-.nome input{width:8.4ch;height:52px;padding:0 0 0 .45em;border:2px solid var(--red);border-radius:4px;background:#120c0c;color:#fff;font:30px var(--cond);letter-spacing:.35em;text-transform:uppercase;text-align:left}
-.nome input:focus{outline:2px solid var(--red2);outline-offset:2px}
-@media(max-width:600px){.nome input{height:44px;font-size:24px}}
-@media(max-width:600px){.ov p{font-size:13px;margin-bottom:8px}.ov .k{display:none}.ov h2{font-size:28px;margin-bottom:4px}.btn{height:44px;padding:0 16px;font-size:16px}.hud{font-size:12px;top:6px}.top>span{display:none}}
-</style>
-<div class="game">
-  <canvas id="c" width="480" height="270" aria-label="Jogo Skate na rua"></canvas>
-  <div class="hud"><span>Distância<b id="hD">00000</b></span><span>Recorde<b id="hR">00000</b></span></div>
-  <div class="ov" id="ov"></div>
-</div>
-
-<style>
-.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
-.pad{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:left;user-select:none;-webkit-user-select:none;touch-action:none}
-.pad b{font:400 20px var(--spray);text-transform:uppercase;letter-spacing:.02em}
-.pad span{font-size:13px;color:var(--mut)}
-.pad.on{border-color:var(--red);background:#2a1110}
+.lk{display:inline-flex;align-items:center;font:16px var(--spray)!important}
+.game{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#120c0c;box-shadow:0 30px 60px -30px rgba(227,33,28,.35);aspect-ratio:16/9}
+.game iframe{display:block;width:100%;height:100%;border:0}
+.capa{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#120c0c url(img/capa3d.webp) center/cover;cursor:pointer}
+.capa div{background:rgba(14,10,9,.62);padding:18px 26px;border-radius:8px}
+.capa b{display:block;font:400 clamp(26px,5vw,44px)/1 var(--spray);text-transform:uppercase;margin-bottom:8px}
+.capa span{color:#ddd0c6;font-size:14px}
 .tip{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin:10px 0 0}
-@media(max-width:600px){.pad span{display:none}.pad{justify-content:center}}
 </style>
-<div class="ctl">
-  <button class="pad" id="pJ" type="button"><b>↑ Ollie</b><span>W · ↑ · Espaço — segure pra subir mais</span></button>
-  <button class="pad" id="pD" type="button"><b>↓ Agachar</b><span>S · ↓ — segure</span></button>
+<div class="game" id="game">
+  <button class="capa" id="capa" type="button"><div><b>Toque pra carregar</b><span>Jogo 3D · cerca de 15 MB · funciona melhor no computador</span></div></button>
 </div>
-<p class="tip"><span>P pausa · M liga e desliga o som · no celular, use os botões.</span><span>Agachar no ar faz descer mais rápido.</span></p>
-
+<p class="tip"><span>Espaço pula (segure pra subir mais) · S ou ↓ agacha · P pausa · M som.</span><span>No celular: toque à direita pra pular e segure à esquerda pra agachar.</span></p>
 <style>
 .rec{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;border-top:1px solid var(--line);padding-top:24px}
 .rec h2{font:400 34px/1 var(--spray);text-transform:uppercase;margin:0 0 8px}
@@ -125,19 +91,24 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 </style>
 <section class="trilha">
   <div><h2>Trilha do rolê</h2><p>Céu Azul, do Charlie Brown Jr., começa no primeiro rolê e volta pro início quando acaba.</p>
-    <p class="faixa" id="faixa">Aperte "Andar" pra começar</p>
+    <p class="faixa" id="faixa">Entre no jogo pra começar</p>
     <div class="bmus"><button class="ghost" id="bMus" type="button">Música: ligada</button></div></div>
   <canvas id="cd" width="260" height="260" aria-label="CD em meio-tom pulsando com a música"></canvas>
   <div class="yt"><div id="yt"></div></div>
 </section>
-<section class="rec">
-  <div><h2>Seus melhores rolês</h2><p>Os 5 maiores percursos, com as 4 letras de quem fez, ficam salvos neste navegador.</p></div>
-  <ol id="lst"></ol>
+<section class="trilha">
+  <div><h2>Trilha do rolê</h2><p>Céu Azul, do Charlie Brown Jr., começa no primeiro rolê e volta pro início quando acaba.</p>
+    <p class="faixa" id="faixa">Entre no jogo pra começar</p>
+    <div class="bmus"><button class="ghost" id="bMus" type="button">Música: ligada</button></div></div>
+  <canvas id="cd" width="260" height="260" aria-label="CD em meio-tom pulsando com a música"></canvas>
+  <div class="yt"><div id="yt"></div></div>
 </section>
-<footer><span>Feito em São Paulo, com luz de fim de tarde.</span><span>Pule cones, tambores, sacos, caixotes e cavaletes. Abaixe dos pombos.</span></footer>
+<footer><span>Feito em São Paulo, com Godot, Blender e luz de fim de tarde.</span><span>Pule cones, tambores, sacos, caixotes e cavaletes. Abaixe dos pombos.</span></footer>
 </div>
-
-<script src="lib/fnl.min.js?v=1"></script>
-<script src="game.js?v=32"></script>
+<script>
+document.getElementById('capa').addEventListener('click',()=>{const f=document.createElement('iframe');f.id='jogo';f.src='jogo/index.html';f.title='Jogo Skate na rua 3D';f.allow='autoplay; fullscreen';
+  const g=document.getElementById('game');g.innerHTML='';g.appendChild(f);setTimeout(()=>f.focus(),50);window.dispatchEvent(new Event('jogo'))});
+</script>
+<script src="musica.js?v=1"></script>
 </body>
 </html>
