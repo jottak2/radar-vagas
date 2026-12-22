@@ -850,6 +850,11 @@ func _alterna_mudo() -> void:
 	_som_do_jogo()
 
 # som do jogo só durante o rolê (menu, pausa e telas de fim ficam em silêncio)
+func _avisa_pagina() -> void:
+	# conta pra página (caixinha da trilha) se o rolê está rodando ou parado
+	if not OS.has_feature("web"): return
+	var nome: String = Estado.keys()[estado]
+	JavaScriptBridge.eval("try{parent.postMessage({snr:'estado',v:'%s'},'*')}catch(e){}" % nome, true)
 func _som_do_jogo() -> void:
 	var rolando := estado == Estado.JOGANDO or estado == Estado.MORTO
 	AudioServer.set_bus_mute(0, mudo or not rolando)
@@ -968,6 +973,7 @@ func _tela(e: Estado) -> void:
 	estado = e
 	get_tree().paused = false
 	_som_do_jogo()
+	_avisa_pagina()
 	if e == Estado.JOGANDO:
 		painel.visible = false; return
 	painel.visible = true; _limpa()
@@ -977,7 +983,7 @@ func _tela(e: Estado) -> void:
 			_rotulo("SÃO PAULO, FIM DE TARDE", 15, Color(0.95, 0.45, 0.35))
 			_rotulo("Partiu sessão?", 44, Color.WHITE, true)
 			_rotulo("Pule cones, tambores, sacos de lixo, caixotes e cavaletes. Abaixe quando os pombos vierem. Quanto mais longe, mais rápido.", 17)
-			_rotulo("Espaço pula (segure para ir mais alto) · S ou seta para baixo abaixa · P pausa · M som", 14, Color(0.7, 0.66, 0.72))
+			_rotulo("W ou Espaço pula (segure para ir mais alto) · S ou seta para baixo abaixa · P pausa · M som", 14, Color(0.7, 0.66, 0.72))
 			_linha_botoes([_botao("ANDAR", _comeca), _botao("RECORDES", func(): _tela(Estado.RECORDES), true)])
 		Estado.PAUSA:
 			_rotulo("Pausado", 44, Color.WHITE, true)

@@ -127,6 +127,14 @@ const bMus = $('bMus');
 const musTxt = () => { bMus.classList.toggle('on', musOn); bMus.title = musOn ? 'Música ligada (clique para desligar)' : 'Música desligada (clique para ligar)' };
 musTxt();
 bMus.addEventListener('click', () => { musOn = !musOn; ini = true; try { localStorage.setItem('snr-mus', musOn ? '1' : '0') } catch (e) {} musTxt(); if (musOn) tocar(); else { if (ctl && pronto) ctl.pause(); setFx('Música desligada') } });
+/* o jogo avisa quando o rolê roda ou para: a música acompanha */
+let pausouPeloJogo = false;
+addEventListener('message', ev => {
+  const d = ev.data; if (!d || d.snr !== 'estado' || !ctl || !pronto) return;
+  if (d.v === 'JOGANDO' || d.v === 'MORTO') {
+    if (musOn && !tocando && (pausouPeloJogo || !ini)) { ini = true; pausouPeloJogo = false; pos > 0 ? ctl.resume() : ctl.play(); confere() }
+  } else if (tocando) { pausouPeloJogo = true; ctl.pause(); setFx('Pausada junto com o jogo') }
+});
 /* o jogo roda num iframe: quando a pessoa clica nele, a música começa */
 function entrou() { if (!ini && musOn) { ini = true; tocar() } }
 document.addEventListener('pointerdown', e => { if (e.target.closest('.game')) entrou() });

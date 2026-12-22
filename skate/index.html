@@ -65,7 +65,7 @@ h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
 <div class="game" id="game">
   <button class="capa" id="capa" type="button"><div><b>Toque pra carregar</b><span>Jogo 3D · cerca de 80 MB · funciona melhor no computador</span></div></button>
 </div>
-<p class="tip"><span>Espaço pula (segure pra subir mais) · S ou ↓ agacha · P pausa · M som.</span><span>No celular: toque à direita pra pular e segure à esquerda pra agachar.</span></p>
+<p class="tip"><span>W ou Espaço pula (segure pra subir mais) · S ou ↓ agacha · P pausa · M som.</span><span>No celular: toque à direita pra pular e segure à esquerda pra agachar.</span></p>
 <style>
 .rec{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;border-top:1px solid var(--line);padding-top:24px}
 .rec h2{font:400 34px/1 var(--spray);text-transform:uppercase;margin:0 0 8px}
@@ -158,6 +158,6 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 document.getElementById('capa').addEventListener('click',()=>{const f=document.createElement('iframe');f.id='jogo';f.src='jogo/index.html';f.title='Jogo Skate na rua 3D';f.allow='autoplay; fullscreen';
   const g=document.getElementById('game');g.innerHTML='';g.appendChild(f);setTimeout(()=>f.focus(),50);window.dispatchEvent(new Event('jogo'))});
 </script>
-<script src="musica.js?v=8"></script>
+<script src="musica.js?v=9"></script>
 </body>
 </html>
