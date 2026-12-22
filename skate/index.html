@@ -94,36 +94,38 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 .player{margin-top:36px;border-top:1px solid var(--line);padding-top:24px}
 .player h2{font:400 34px/1 var(--spray);text-transform:uppercase;margin:0 0 14px}
 .px{--p:4px;clip-path:polygon(0 calc(var(--p)*3),var(--p) calc(var(--p)*3),var(--p) var(--p),calc(var(--p)*3) var(--p),calc(var(--p)*3) 0,calc(100% - var(--p)*3) 0,calc(100% - var(--p)*3) var(--p),calc(100% - var(--p)) var(--p),calc(100% - var(--p)) calc(var(--p)*3),100% calc(var(--p)*3),100% calc(100% - var(--p)*3),calc(100% - var(--p)) calc(100% - var(--p)*3),calc(100% - var(--p)) calc(100% - var(--p)),calc(100% - var(--p)*3) calc(100% - var(--p)),calc(100% - var(--p)*3) 100%,calc(var(--p)*3) 100%,calc(var(--p)*3) calc(100% - var(--p)),var(--p) calc(100% - var(--p)),var(--p) calc(100% - var(--p)*3),0 calc(100% - var(--p)*3))}
-.pxcard{max-width:600px;background:#5e0a06;padding:8px;filter:drop-shadow(0 10px 28px rgba(227,33,28,.35))}
-.pxin{background:#161112;padding:12px;display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px}
-.pxtopo{grid-column:1/-1;background:#0b0809;padding:10px 12px;position:relative;overflow:hidden}
-.pxtopo b{display:block;font:400 15px/1.2 "Press Start 2P",monospace;color:#ff8a7e;letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:clip;text-shadow:0 0 6px rgba(255,90,74,.55)}
-.pxtopo::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 45%,#0b0809 60%) 0 0/3px 3px;pointer-events:none}
-.pxvinil{background:#0b0809;display:grid;place-items:center;padding:6px}
-.pxvinil canvas{width:156px;height:156px;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
-.pxpainel{background:#c3170f;padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-width:0;color:#fff}
-.pxfaixa{display:flex;gap:12px;align-items:center;min-width:0}
-.pxfaixa canvas{width:52px;height:52px;image-rendering:pixelated;flex:none;background:#7a0c08}
-.pxfaixa h3{margin:0;font:400 16px/1.3 "Press Start 2P",monospace;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pxfaixa span{display:block;font:400 22px/1 "VT323",monospace;color:#ffd6cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pxbarra{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;background:#5e0a06;padding:4px}
-.pxbarra i{height:12px;background:#8f120b}
-.pxbarra i.on{background:#fff}
-.pxbase{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.pxtempo{font:400 52px/.8 "VT323",monospace;letter-spacing:.02em}
-.pxtempo small{display:block;font-size:20px;color:#ffd6cf;margin-top:4px}
-.pxbt{margin-left:auto;display:flex;gap:8px}
-.pxbt button{width:40px;height:40px;background:#5e0a06;color:#fff;border:0;cursor:pointer;font:400 14px "Press Start 2P",monospace;display:grid;place-items:center;padding:0}
-.pxbt button:hover{background:#2a0503}
-.pxbt button.on{background:#fff;color:#c3170f}
-.pxbt canvas{width:20px;height:20px;image-rendering:pixelated}
-.pxestado{font:400 20px/1 "VT323",monospace;color:#ffd6cf;margin:-2px 0 0}
-.sp{margin-top:12px;overflow:hidden;min-height:80px;background:#0b0809}
+.pxcard{max-width:460px;background:#3a3a3a;padding:6px;filter:drop-shadow(0 8px 22px rgba(217,177,59,.22))}
+.pxin{background:#1c1c1c;padding:9px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:9px}
+.pxtopo{grid-column:1/-1;background:#111;padding:7px 10px;position:relative;overflow:hidden}
+.pxtopo b{display:block;font:400 11px/1.2 "Press Start 2P",monospace;color:#e8c55a;letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:clip;text-shadow:0 0 6px rgba(232,197,90,.5)}
+.pxtopo::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 45%,#111 60%) 0 0/3px 3px;pointer-events:none}
+.pxvinil{background:#111;display:grid;place-items:center;padding:4px}
+.pxvinil canvas{width:108px;height:108px;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.pxpainel{background:#d9b13b;padding:9px 11px;display:flex;flex-direction:column;gap:7px;min-width:0;color:#1c1a17}
+.pxfaixa{display:flex;gap:9px;align-items:center;min-width:0}
+.pxfaixa canvas{width:38px;height:38px;image-rendering:pixelated;flex:none;background:#8f8f8f}
+.pxfaixa h3{margin:0;font:400 12px/1.3 "Press Start 2P",monospace;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pxfaixa span{display:block;font:400 18px/1 "VT323",monospace;color:#4a4232;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pxbarra{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;background:#3a3a3a;padding:3px}
+.pxbarra i{height:8px;background:#6b6b6b}
+.pxbarra i.on{background:#f6e7b0}
+.pxbase{display:flex;align-items:flex-end;gap:9px;flex-wrap:wrap}
+.pxtempo{font:400 38px/.8 "VT323",monospace;letter-spacing:.02em}
+.pxtempo small{display:block;font-size:16px;color:#4a4232;margin-top:3px}
+.pxbt{margin-left:auto;display:flex;gap:6px}
+.pxbt button{width:32px;height:32px;background:#3a3a3a;color:#fff;border:0;cursor:pointer;font:400 12px "Press Start 2P",monospace;display:grid;place-items:center;padding:0}
+.pxbt button:hover{background:#1c1c1c}
+.pxbt button.on{background:#f6e7b0;color:#1c1a17}
+.pxbt canvas{width:16px;height:16px;image-rendering:pixelated}
+.pxestado{font:400 17px/1 "VT323",monospace;color:#4a4232;margin:-2px 0 0}
+.sp{margin-top:8px;overflow:hidden;min-height:80px;background:#111;outline:0 solid #e8c55a;transition:outline-width .2s}
+.sp.chama{animation:chama 1s steps(2) infinite}
+@keyframes chama{50%{outline-width:4px}}
 .sp iframe{display:block;width:100%;border:0}
-.plist{display:flex;justify-content:flex-end;margin-top:12px;max-width:600px}
+.plist{display:flex;justify-content:flex-end;margin-top:10px;max-width:460px}
 .plist a{display:inline-flex;align-items:center;gap:8px;background:#2b2b2b;color:#fff;padding:10px 16px;font:400 11px "Press Start 2P",monospace;text-decoration:none;letter-spacing:.04em}
 .plist a:hover{background:#3a3a3a}
-@media(max-width:560px){.pxin{grid-template-columns:minmax(0,1fr)}.pxvinil canvas{width:192px;height:192px}.pxtopo b{font-size:11px}.pxtempo{font-size:44px}}
+@media(max-width:420px){.pxin{grid-template-columns:96px minmax(0,1fr)}.pxvinil canvas{width:88px;height:88px}}
 </style>
 <section class="player">
   <h2>Trilha do rolê</h2>
@@ -156,6 +158,6 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 document.getElementById('capa').addEventListener('click',()=>{const f=document.createElement('iframe');f.id='jogo';f.src='jogo/index.html';f.title='Jogo Skate na rua 3D';f.allow='autoplay; fullscreen';
   const g=document.getElementById('game');g.innerHTML='';g.appendChild(f);setTimeout(()=>f.focus(),50);window.dispatchEvent(new Event('jogo'))});
 </script>
-<script src="musica.js?v=7"></script>
+<script src="musica.js?v=8"></script>
 </body>
 </html>

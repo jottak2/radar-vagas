@@ -36,7 +36,7 @@ bitmap($('pxCapa'), [
   '................', '................', '................', '................',
   '................', '..############..', '.##############.', '.#############..',
   '..############..', '...#........#...', '..###......###..', '..###......###..',
-  '................', '................', '................', '................'], '#ffd6cf');
+  '................', '................', '................', '................'], '#2b2b2b');
 
 /* ---------- letreiro de pontos rolando ---------- */
 const let_ = $('pxLetreiro'); const TXT = let_.textContent + '   ';
@@ -64,7 +64,7 @@ function quadro(agora) {
       r = gg = b = sulco ? 30 : 14;
       const ang = Math.atan2(dy, dx) - giro, brilho = Math.max(0, Math.cos(ang * 2)) ** 6;
       if (d > 9) { const k = brilho * 70; r += k; gg += k * .7; b += k * .7 }
-      if (d < 9) { r = 195; gg = 23; b = 15; if (d < 7 && Math.cos(ang) > .85) { r = 255; gg = 120; b = 100 } }   // selo vermelho
+      if (d < 9) { r = 217; gg = 177; b = 59; if (d < 7 && Math.cos(ang) > .85) { r = 255; gg = 236; b = 170 } }   // selo amarelo
       if (d < 1.6) { r = 10; gg = 8; b = 9 }
     }
     // bolhas de cromo
@@ -91,7 +91,7 @@ window.onSpotifyIframeApiReady = API => {
     c.addListener('ready', () => { pronto = true; if (quer) c.play() });
     c.addListener('playback_update', e => {
       const d = e.data; tocando = !d.isPaused; dur = d.duration || dur; pos = d.position || 0; pos_t = performance.now(); ico();
-      if (!d.isPaused) setFx('Tocando agora no Spotify');
+      if (!d.isPaused) { setFx('Tocando agora no Spotify'); document.querySelector('.sp').classList.remove('chama') }
       if (tocando !== window.__tocAnt) { window.__tocAnt = tocando; volta() }
       if (d.duration && pos >= d.duration - 400 && musOn) { c.seek(0); c.resume() }   /* acabou: volta pro começo */
     });
@@ -119,8 +119,9 @@ setInterval(() => {
   if (performance.now() < cliqueSpotify) return;
   try { j.focus(); j.contentWindow && j.contentWindow.focus() } catch (e) {}
 }, 200);
-function tocar() { if (!musOn) return; quer = true; if (ctl && pronto) ctl.play() }
-$('bPP').addEventListener('click', () => { ini = true; if (!ctl) return; if (!pronto) { quer = true; return } tocando ? ctl.pause() : (pos > 0 ? ctl.resume() : ctl.play()) });
+function confere() { setTimeout(() => { if (!tocando && musOn) { setFx('Toque uma vez no play do Spotify aqui embaixo'); document.querySelector('.sp').classList.add('chama') } }, 2200) }
+function tocar() { if (!musOn) return; quer = true; if (ctl && pronto) { ctl.play(); confere() } }
+$('bPP').addEventListener('click', () => { ini = true; if (!ctl || !pronto) { quer = true; return } if (tocando) ctl.pause(); else { pos > 0 ? ctl.resume() : ctl.play(); confere() } });
 $('bRec').addEventListener('click', () => { if (ctl && pronto) { ctl.seek(0); ctl.resume() } });
 const bMus = $('bMus');
 const musTxt = () => { bMus.classList.toggle('on', musOn); bMus.title = musOn ? 'Música ligada (clique para desligar)' : 'Música desligada (clique para ligar)' };
