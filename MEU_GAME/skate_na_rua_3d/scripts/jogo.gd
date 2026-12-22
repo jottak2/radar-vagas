@@ -847,7 +847,12 @@ func _alterna_pausa() -> void:
 
 func _alterna_mudo() -> void:
 	mudo = not mudo
-	AudioServer.set_bus_mute(0, mudo)
+	_som_do_jogo()
+
+# som do jogo só durante o rolê (menu, pausa e telas de fim ficam em silêncio)
+func _som_do_jogo() -> void:
+	var rolando := estado == Estado.JOGANDO or estado == Estado.MORTO
+	AudioServer.set_bus_mute(0, mudo or not rolando)
 
 var tombo_teste := false
 var pausa_foco := -1   # quando a página tirou o foco do jogo (ex.: clique na caixinha de música)
@@ -962,6 +967,7 @@ func _tela(e: Estado) -> void:
 	else: est_ant = estado
 	estado = e
 	get_tree().paused = false
+	_som_do_jogo()
 	if e == Estado.JOGANDO:
 		painel.visible = false; return
 	painel.visible = true; _limpa()

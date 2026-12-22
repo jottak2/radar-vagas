@@ -92,14 +92,33 @@ window.onSpotifyIframeApiReady = API => {
     c.addListener('playback_update', e => {
       const d = e.data; tocando = !d.isPaused; dur = d.duration || dur; pos = d.position || 0; pos_t = performance.now(); ico();
       if (!d.isPaused) setFx('Tocando agora no Spotify');
+      if (tocando !== window.__tocAnt) { window.__tocAnt = tocando; volta() }
       if (d.duration && pos >= d.duration - 400 && musOn) { c.seek(0); c.resume() }   /* acabou: volta pro começo */
     });
   });
 };
 const sc = document.createElement('script'); sc.src = 'https://open.spotify.com/embed/iframe-api/v1'; sc.async = true; document.head.appendChild(sc);
 /* depois de clicar na caixinha, o teclado volta pro jogo (senão os controles param) */
-function volta() { const j = document.getElementById('jogo'); if (j) setTimeout(() => { try { j.focus(); j.contentWindow && j.contentWindow.focus() } catch (e) {} }, 0) }
-document.querySelector('.pxcard').addEventListener('click', e => { if (e.target.closest('button')) volta() });
+function volta() {
+  const j = document.getElementById('jogo'); if (!j) return;
+  /* o Spotify às vezes puxa o foco logo depois do comando: devolve ao jogo algumas vezes */
+  [0, 120, 350, 800].forEach(t => setTimeout(() => { try { j.focus(); j.contentWindow && j.contentWindow.focus() } catch (e) {} }, t));
+}
+const caixa = document.querySelector('.pxcard');
+/* clicar nos botões não tira o foco do jogo (o teclado continua no jogo) */
+caixa.addEventListener('mousedown', e => { if (e.target.closest('button') && document.getElementById('jogo')) e.preventDefault() });
+caixa.addEventListener('click', e => { if (e.target.closest('button')) volta() });
+/* vigia: se o player do Spotify pegar o foco sozinho (ao começar a tocar), o teclado volta pro jogo.
+   Só não volta quando a pessoa clicou de propósito no player do Spotify. */
+let cliqueSpotify = 0;
+document.querySelector('.sp').addEventListener('pointerenter', () => { cliqueSpotify = performance.now() + 4000 });
+document.querySelector('.sp').addEventListener('pointerleave', () => { cliqueSpotify = performance.now() + 600 });
+setInterval(() => {
+  const a = document.activeElement, j = document.getElementById('jogo');
+  if (!j || !a || a.tagName !== 'IFRAME' || a === j) return;
+  if (performance.now() < cliqueSpotify) return;
+  try { j.focus(); j.contentWindow && j.contentWindow.focus() } catch (e) {}
+}, 200);
 function tocar() { if (!musOn) return; quer = true; if (ctl && pronto) ctl.play() }
 $('bPP').addEventListener('click', () => { ini = true; if (!ctl) return; if (!pronto) { quer = true; return } tocando ? ctl.pause() : (pos > 0 ? ctl.resume() : ctl.play()) });
 $('bRec').addEventListener('click', () => { if (ctl && pronto) { ctl.seek(0); ctl.resume() } });
