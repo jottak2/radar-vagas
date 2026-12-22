@@ -97,9 +97,9 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 .ptop .mini{width:44px;height:44px;border-radius:8px;background:#c3170f url(img/capa3d.webp) center/cover}
 .ptop b{display:block;font:700 16px var(--font);color:#fff}.ptop span{font-size:13px;color:#b9aea6}
 .ptop .ic{margin-left:auto;display:flex;gap:16px;color:#cfc6bf;font-size:18px}
-.pin{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center;background:#c3170f;border-radius:14px;padding:12px}
-.yt{width:200px;height:200px;border-radius:8px;overflow:hidden;background:#000}
-.yt iframe{display:block;width:200px;height:200px;border:0}
+.pin{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:center;background:#c3170f;border-radius:14px;padding:12px}
+.sp{border-radius:12px;overflow:hidden;min-height:80px;background:#8e0f09}
+.sp iframe{display:block;width:100%;border:0}
 .pinfo{display:flex;flex-direction:column;gap:10px;min-width:0}
 .pinfo .t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .pinfo h3{margin:0;font:800 20px/1.1 var(--font);color:#fff;text-transform:uppercase;letter-spacing:.01em}
@@ -117,14 +117,13 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 .plist{display:flex;justify-content:flex-end;margin-top:12px}
 .plist a{display:inline-flex;align-items:center;gap:8px;background:#2b2b2b;color:#fff;border-radius:999px;padding:9px 16px;font:700 13px var(--font);text-decoration:none;letter-spacing:.03em}
 .plist a:hover{background:#3a3a3a}
-@media(max-width:600px){.pin{grid-template-columns:minmax(0,1fr)}.yt{justify-self:center}}
+
 </style>
 <section class="player">
   <h2>Trilha do rolê</h2>
   <div class="pcard">
     <div class="ptop"><div class="mini" aria-hidden="true"></div><div><b>Céu Azul</b><span>Charlie Brown Jr.</span></div></div>
     <div class="pin">
-      <div class="yt"><div id="yt"></div></div>
       <div class="pinfo">
         <div class="t"><div><h3>Céu Azul</h3><div class="art">Charlie Brown Jr.</div></div></div>
         <div class="faixa" id="faixa">Entre no jogo pra começar</div>
@@ -135,8 +134,9 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
           <button class="pp" id="bPP" type="button" aria-label="Tocar ou pausar"><svg id="ppIco" viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z"/></svg></button>
         </div>
       </div>
+      <div class="sp"><div id="sp"></div></div>
     </div>
-    <div class="plist"><a href="https://www.youtube.com/results?search_query=charlie+brown+jr" target="_blank" rel="noopener">≡ PLAYLIST ↗</a></div>
+    <div class="plist"><a href="https://open.spotify.com/artist/1on7ZQ2pvgeQF4vmIA09x5" target="_blank" rel="noopener">≡ PLAYLIST ↗</a></div>
   </div>
 </section>
 
@@ -146,6 +146,6 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 document.getElementById('capa').addEventListener('click',()=>{const f=document.createElement('iframe');f.id='jogo';f.src='jogo/index.html';f.title='Jogo Skate na rua 3D';f.allow='autoplay; fullscreen';
   const g=document.getElementById('game');g.innerHTML='';g.appendChild(f);setTimeout(()=>f.focus(),50);window.dispatchEvent(new Event('jogo'))});
 </script>
-<script src="musica.js?v=2"></script>
+<script src="musica.js?v=3"></script>
 </body>
 </html>
