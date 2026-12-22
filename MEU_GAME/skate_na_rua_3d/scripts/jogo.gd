@@ -3,7 +3,8 @@
 # Física dos tombos com Jolt; câmera na mão e vento com FastNoiseLite.
 extends Node3D
 
-const ESC_SK := 0.205          # escala do modelo do skatista (Blender → metros, ~1,75 m)
+const ESC_SK := 1.0            # o skatista novo já vem em metros (~1,75 m)
+const PIV_Y := 0.06            # altura do eixo do kickflip (meio da prancha)
 const G := 15.0                 # gravidade do pulo (m/s²)
 const M_POR_UNID := 1.0         # 1 unidade = 1 metro
 const ANDAR := 6.0              # velocidade inicial (m/s)
@@ -14,7 +15,7 @@ const Z_TRILHO := -9.0
 const LARG_MURO := 48.0         # textura do muro: 16 vãos de 3 m
 
 # clipes dentro da animação única exportada do Blender (24 qps)
-const CLIPES := {"ride": [0.0, 1.0], "push": [30.0/24.0, 62.0/24.0], "duck": [69.0/24.0], "air": [74.0/24.0], "flip": [79.0/24.0], "fall": [84.0/24.0]}
+var clipe_atual := ""
 
 enum Estado {MENU, JOGANDO, PAUSA, MORTO, NOME, FIM, RECORDES}
 var estado := Estado.MENU
@@ -363,22 +364,50 @@ func _rola_faixas() -> void:
 func _skatista() -> void:
 	sk = Node3D.new(); add_child(sk)
 	var cena: Node3D = (load("res://assets/modelos/skatista.glb") as PackedScene).instantiate()
-	cena.scale = Vector3.ONE * ESC_SK
-	cena.position.y = -0.11 * ESC_SK
 	sk.add_child(cena)
 	_esconde_cubo(cena)
 	sk_anim = cena.find_child("AnimationPlayer", true, false)
 	if sk_anim:
-		var nome := sk_anim.get_animation_list()[0]
-		sk_anim.play(nome); sk_anim.speed_scale = 0.0
+		for n in ["andar", "remar", "agachar"]:
+			if sk_anim.has_animation(n): sk_anim.get_animation(n).loop_mode = Animation.LOOP_LINEAR
+		for n in ["ollie", "queda"]:
+			if sk_anim.has_animation(n): sk_anim.get_animation(n).loop_mode = Animation.LOOP_NONE
+		_clipe("andar", 0.0)
+	_nova_prancha()
+	_sombras(cena)
+	_tecido_fosco(cena)
+
+func _tecido_fosco(n: Node) -> void:
+	# a roupa veio com brilho de plástico (spec/gloss convertido): deixa o tecido fosco
+	for c in n.get_children():
+		if c is MeshInstance3D:
+			var mi := c as MeshInstance3D
+			for i in mi.mesh.get_surface_count():
+				var m := mi.get_active_material(i)
+				if m is StandardMaterial3D:
+					var f := (m as StandardMaterial3D).duplicate() as StandardMaterial3D
+					f.roughness_texture = null
+					f.roughness = 0.82
+					f.metallic = 0.0
+					f.metallic_texture = null
+					f.metallic_specular = 0.25
+					mi.set_surface_override_material(i, f)
+		_tecido_fosco(c)
+
+func _nova_prancha() -> void:
+	var pivo := Node3D.new(); pivo.name = "PivoPrancha"; sk.add_child(pivo)
+	pivo.position = Vector3(0, PIV_Y, 0)
 	prancha = (load("res://assets/modelos/prancha.glb") as PackedScene).instantiate()
 	_esconde_cubo(prancha)
-	var pivo := Node3D.new(); pivo.name = "PivoPrancha"; sk.add_child(pivo)
-	pivo.position = Vector3(0, 0.42 * ESC_SK - 0.11 * ESC_SK, 0)
-	pivo.scale = Vector3.ONE * ESC_SK
+	prancha.position.y = -PIV_Y
 	pivo.add_child(prancha)
-	for n in [cena, prancha]:
-		_sombras(n)
+	_sombras(prancha)
+
+func _clipe(nome: String, mistura := 0.18, vel_clipe := 1.0, inicio := 0.0) -> void:
+	if not sk_anim or clipe_atual == nome: return
+	clipe_atual = nome
+	sk_anim.play(nome, mistura, vel_clipe)
+	if inicio > 0.0: sk_anim.seek(inicio, true)
 
 func _esconde_cubo(n: Node) -> void:
 	var c := n.find_child("Cube", true, false)
@@ -389,8 +418,6 @@ func _sombras(n: Node) -> void:
 		if c is GeometryInstance3D: (c as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		_sombras(c)
 
-func _pose(seg: float) -> void:
-	if sk_anim: sk_anim.seek(seg, true)
 
 func _anima_skatista(dt: float) -> void:
 	var piv: Node3D = sk.get_node("PivoPrancha")
@@ -399,23 +426,21 @@ func _anima_skatista(dt: float) -> void:
 	sk.position = Vector3(0, py, Z_PISTA)
 	piv.rotation = Vector3.ZERO
 	if not no_chao:
-		var c: float = CLIPES["air"][0]
 		# kickflip: a prancha dá uma volta no eixo do comprimento na primeira metade do pulo
 		var fl := clampf(t_ar / 0.42, 0.0, 1.0)
 		piv.rotation.x = fl * TAU if fl < 1.0 else 0.0
-		piv.position.y = (0.42 - 0.11) * ESC_SK + sin(fl * PI) * 0.12
-		_pose(c)
+		piv.position.y = PIV_Y + sin(fl * PI) * 0.12
+		_clipe("ollie", 0.08, 1.1, 0.7)     # mocap "Standing Jump": começa no impulso, o corpo já sobe pelo jogo
 	elif abaixado:
-		piv.position.y = (0.42 - 0.11) * ESC_SK
-		_pose(CLIPES["duck"][0])
+		piv.position.y = PIV_Y
+		_clipe("agachar", 0.12, 1.0)
 	else:
-		piv.position.y = (0.42 - 0.11) * ESC_SK
+		piv.position.y = PIV_Y
 		var ciclo := fmod(t, 6.0)
-		if (estado == Estado.JOGANDO or estado == Estado.MENU) and ciclo < 2.66:
-			var a: float = CLIPES["push"][0]; var b: float = CLIPES["push"][1]
-			_pose(a + fmod(ciclo, 1.33) / 1.33 * (b - a))
+		if (estado == Estado.JOGANDO or estado == Estado.MENU) and ciclo < 2.25:
+			_clipe("remar", 0.2)
 		else:
-			_pose(fmod(t * 0.5, 1.0) * CLIPES["ride"][1])
+			_clipe("andar", 0.3)
 
 # ---------------------------------------------------------------- trem
 func _trem() -> void:
@@ -662,7 +687,7 @@ func _morre(o: Dictionary) -> void:
 	morto["prancha"] = _corpo_rigido(piv, bx, 2.5, Vector3(vel * 0.9, 2.2, 0.3), Vector3(0.2, 0.4, 1.2))
 	morto["vx"] = vel * 0.55; morto["vy"] = 3.4; morto["a"] = 0.0; morto["t"] = 0.0
 	morto["y"] = sk.position.y; morto["x"] = 0.0
-	_pose(CLIPES["fall"][0])
+	_clipe("queda", 0.08)
 	if o["tipo"] != "pombo":
 		var no: Node3D = o["no"]
 		var forma := BoxShape3D.new(); forma.size = Vector3(o["larg"], o["alt"], 0.5)
@@ -790,12 +815,9 @@ func _comeca() -> void:
 				var piv: Node3D = (morto[k] as Node3D).get_child(1) if (morto[k] as Node3D).get_child_count() > 1 else null
 				if piv: piv.reparent(sk, false); piv.transform = Transform3D.IDENTITY
 			(morto[k] as Node).queue_free()
-	if not sk.has_node("PivoPrancha"):
-		var pivo := Node3D.new(); pivo.name = "PivoPrancha"; sk.add_child(pivo)
-		pivo.scale = Vector3.ONE * ESC_SK
-		var p := (load("res://assets/modelos/prancha.glb") as PackedScene).instantiate(); _esconde_cubo(p); pivo.add_child(p); _sombras(p)
-	var pv: Node3D = sk.get_node("PivoPrancha")
-	pv.position = Vector3(0, (0.42 - 0.11) * ESC_SK, 0); pv.rotation = Vector3.ZERO; pv.scale = Vector3.ONE * ESC_SK
+	if sk.has_node("PivoPrancha"): sk.get_node("PivoPrancha").free()
+	_nova_prancha()
+	clipe_atual = ""
 	morto = {}
 	sk.rotation = Vector3.ZERO
 	vel = ANDAR; dist = 0.0; py = 0.0; vy = 0.0; no_chao = true; abaixado = false; segura = false
