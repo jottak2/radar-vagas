@@ -1,28 +1,36 @@
-/* Skate na rua — jogo em alta resolução: cenário e skatista renderizados no Blender, desenhados em coordenadas lógicas 480×270. */
+/* Skate na rua — versão realista: arte em alta resolução (Blender + texturas procedurais), luz de fim de tarde,
+   partículas e câmera na mão com ruído FastNoiseLite (MIT, Jordan Peck). Coordenadas lógicas 480×270. */
 {
 const cv=document.getElementById('c'),x=cv.getContext('2d');
 const W=480,H=270,GY=246,PX=92,TW=960;
 const R=(a,b)=>a+Math.random()*(b-a);
 
 /* ---------- arte em alta resolução (arquivos em 2x/3x, desenhados em coordenadas lógicas) ---------- */
-const IMG={},SC={trem:1,skatista:1,obstaculos:1,pombos:1,casas:1,muro:1,ceu:1,nuvens:1,longe:1,meio:1};
-for(const n in SC){const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true};im.src='img/'+n+'.png?v=9';IMG[n]=im}
+const IMG={},SC={trem:2,skatista:3,obstaculos:3,pombos:3,casas:2,muro:2,ceu:2,nuvens:2,longe:2,meio:2};
+for(const n in SC){const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true};im.src='img/'+n+'.webp?v=11';IMG[n]=im}
 const ready=()=>Object.keys(SC).every(n=>IMG[n].ok);
 const SKN={ride0:0,ride1:1,push0:2,push1:3,push2:4,push3:5,push4:6,push5:7,push6:8,push7:9,duck:10,air:11,flip0:12,flip1:12,flip2:12,fall:13,shape:14};
-const spr=(n,dx,dy)=>x.drawImage(IMG.skatista,SKN[n]*140,0,140,110,Math.round(dx),Math.round(dy),140,110);
+const spr=(n,dx,dy)=>x.drawImage(IMG.skatista,SKN[n]*420,0,420,330,dx,dy,140,110);
 const OBF={cone:[0,18,24,32],tambor:[1,17,26,37],sacos:[2,7,42,25],cavalete:[3,8,44,22],caixote:[4,16,28,24],pombo:[0,9,22,11]};
 let K=2;
 /* camada em laço: posição arredondada no pixel da tela para não abrir costura entre as cópias */
 function layer(n,f,y,ext=0){const img=IMG[n],tw=Math.round(TW*K),h=Math.round(img.height/SC[n]*K),o=Math.round(((((scroll*f+ext)%TW)+TW)%TW)*K),yy=Math.round(y*K);
   x.drawImage(img,-o,yy,tw,h);if(tw-o<cv.width)x.drawImage(img,tw-o,yy,tw,h)}
-/* pixel art nítida: o jogo desenha em 480×270 e o navegador amplia sem borrar */
-function fit(){if(cv.width!==W){cv.width=W;cv.height=H}K=1;x.imageSmoothingEnabled=false}
+/* alta resolução: a tela interna acompanha o tamanho real do canvas (2x ou 3x das coordenadas lógicas) */
+function fit(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;const k=Math.max(2,Math.min(3,Math.round((r.width||960)*d/W)));
+  if(k!==K||cv.width!==W*k){K=k;cv.width=W*K;cv.height=H*K}x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high'}
 fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else addEventListener('resize',fit);
-function shadow(cx,w,a){const g=x.createRadialGradient(cx,GY+1,0,cx,GY+1,w/2);g.addColorStop(0,'rgba(12,8,10,'+a+')');g.addColorStop(1,'rgba(12,8,10,0)');x.fillStyle=g;x.save();x.translate(cx,GY+1);x.scale(1,.16);x.translate(-cx,-(GY+1));x.beginPath();x.arc(cx,GY+1,w/2,0,7);x.fill();x.restore()}
+function shadow(cx,w,a){x.save();x.globalAlpha=.55;sh0(cx-w*.35,w*1.5,a*.6);x.restore();sh0(cx,w,a)}
+function sh0(cx,w,a){const g=x.createRadialGradient(cx,GY+1,0,cx,GY+1,w/2);g.addColorStop(0,'rgba(12,8,10,'+a+')');g.addColorStop(1,'rgba(12,8,10,0)');x.fillStyle=g;x.save();x.translate(cx,GY+1);x.scale(1,.16);x.translate(-cx,-(GY+1));x.beginPath();x.arc(cx,GY+1,w/2,0,7);x.fill();x.restore()}
 
 /* ---------- estado ---------- */
 let st='menu',prev='menu',spd,dist,ob,next,py,vy,ground,holdJ=false,holdT,duck=false,flipA,fr=0,deadT,shake,parts,lastM,dead,scroll=0,best=0;
-function reset(){spd=3.3;dist=0;ob=[];next=240;py=0;vy=0;ground=true;holdT=0;flipA=0;deadT=0;shake=0;parts=[];lastM=0;dead=null}
+let puffs=[],leaves=[],motes=[];
+function reset(){spd=3.3;dist=0;ob=[];next=240;py=0;vy=0;ground=true;holdT=0;flipA=0;deadT=0;shake=0;parts=[];puffs=[];lastM=0;dead=null}
+/* ruído coerente (FastNoiseLite): vento, câmera na mão e poeira mudam de forma suave e natural */
+const NZ=window.FastNoiseLite?new FastNoiseLite(1337):null;if(NZ){NZ.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2);NZ.SetFrequency(1)}
+const nz=(a,b)=>NZ?NZ.GetNoise(a,b):Math.sin(a*2.1+b*1.3)*.5;
+for(let i=0;i<34;i++)motes.push({x:R(0,W),y:R(20,200),s:R(.4,1.1),p:R(0,99)});
 reset();
 const MPX=12;
 
@@ -175,8 +183,10 @@ function spawn(){const m=dist/MPX;const t=(m>250&&Math.random()<.24)?'pombo':['c
   next=R(200,330)+spd*36}
 function box(){if(ground&&duck)return{x:PX-18,y:GY-58,w:36,h:58};if(!ground)return{x:PX-16,y:GY+py-67,w:32,h:67};return{x:PX-15,y:GY-76,w:30,h:76}}
 function die(){st='dead';shake=5;snd('hit');dead={x:PX,y:GY+py,vx:1.8,vy:-3.4,a:0,bx:PX,by:GY-8+py,bvx:4,bvy:-2.4,ba:0};
-  for(let i=0;i<16;i++)parts.push({x:PX+R(-6,12),y:GY-2,vx:R(-1,3),vy:R(-2.6,-.6),l:R(18,36),r:R(.6,1.6),c:i%2?'200,186,170':'150,136,126'})}
-function dust(){for(let i=0;i<9;i++)parts.push({x:PX+R(-18,18),y:GY-1,vx:R(-2,-.4),vy:R(-1,-.2),l:R(12,24),r:R(.6,1.5),c:'170,156,144'})}
+  for(let i=0;i<16;i++)parts.push({x:PX+R(-6,12),y:GY-2,vx:R(-1,3),vy:R(-2.6,-.6),l:R(18,36),r:R(.5,1.2),c:i%2?'200,186,170':'120,110,104'});puff(PX+6,14,1.4)}
+/* poeira macia: nuvenzinhas que crescem, sobem um pouco e somem, levadas pelo vento */
+function puff(cx,n,k){for(let i=0;i<n;i++){const l=R(28,48)*k;puffs.push({x:cx+R(-14,14),y:GY-R(1,4),vx:R(-1.4,.2)-spd*.12,vy:R(-.5,-.1),r:R(2.5,5)*k,g:R(.1,.2),l,l0:l})}}
+function dust(){puff(PX,8,1)}
 /* trem passando atrás do muro a cada 30 s, no mesmo sentido do skatista e mais rápido que ele (ultrapassa) */
 const VT=2.6;let trem=null,tremT=1500,tremD=1,lastScroll=0;const TL=4*153;
 /* som do trem: ronco grave + chiado do trilho, batidas ta-tá das rodas nas juntas e buzina na chegada */
@@ -213,32 +223,74 @@ function update(k){fr+=k;moveTrem(k);
     d.vy+=.22*k;d.x+=d.vx*k;d.y+=d.vy*k;if(d.y<GY)d.a+=.17*k;if(d.y>=GY){d.y=GY;d.vy=0;d.vx*=.85}
     const bf=GY-5;d.bvy+=.28*k;d.bx+=d.bvx*k;d.by+=d.bvy*k;if(d.by<bf)d.ba+=.32*k;if(d.by>bf){d.by=bf;d.bvy*=-.35;d.bvx*=.9;d.ba*=.6}
     if(st==='dead'&&deadT>55)screen(entraNoTop(Math.floor(dist/MPX))?'nome':'over')}
-  for(const p of parts){p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=.07*k;p.l-=k}parts=parts.filter(p=>p.l>0)}
+  for(const p of parts){p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=.07*k;p.l-=k}parts=parts.filter(p=>p.l>0);
+  const wind=nz(fr*.004,50),vel=st==='playing'||dead?spd:1.6;
+  for(const p of puffs){p.x+=(p.vx+wind*.25)*k;p.y+=p.vy*k;p.vy*=.97;p.r+=p.g*k;p.l-=k}puffs=puffs.filter(p=>p.l>0);
+  /* remada: o pé de trás toca o chão e levanta um pouco de poeira */
+  if(st==='playing'&&ground&&!duck){const cyc=fr%170;if(cyc<96&&Math.floor(cyc%48)===27&&Math.floor((cyc-k)%48)!==27){puffs.push({x:PX-16,y:GY-1,vx:-spd*.18,vy:-.15,r:2.5,g:.12,l:26,l0:26})}}
+  /* folhas soltas das árvores, rodopiando com o vento */
+  if(Math.random()<.018*k)leaves.push({x:R(W*.3,W+20),y:R(30,110),vx:0,vy:0,a:R(0,6),va:R(-.15,.15),s:R(.8,1.4),c:['#6f8a2e','#8a9a34','#b08a32','#7a6a2a'][Math.random()*4|0],ph:R(0,99)});
+  for(const f of leaves){f.vx=-vel*.45+wind*.9-.15+nz(fr*.02,f.ph)*.4;f.vy=.32+nz(f.ph,fr*.02)*.35;f.x+=f.vx*k;f.y+=f.vy*k;f.a+=f.va*k;
+    if(f.y>GY-1+R(0,8)){f.y=GY-1;f.vy=0;f.va=0;f.vx=-vel}}leaves=leaves.filter(f=>f.x>-10&&f.y<H);
+  for(const m of motes){m.x+=(-vel*.08+wind*.2+nz(m.p,fr*.01)*.15)*k;m.y+=nz(fr*.01,m.p)*.12*k;if(m.x<-4)m.x+=W+8;if(m.x>W+4)m.x-=W+8}}
 /* pombo: 3 batidas de asa (8 quadros, ~2,5 por segundo) e depois um planeio, com o corpo subindo na batida */
 function drawOb(o){if(o.t==='pombo'){const t=(fr+o.ph)%112,fl=t<72,u=(t%24)/24,q=fl?Math.floor(u*8):8,bob=fl?-Math.sin(u*Math.PI*2)*.9:(t-72)*.03-.6;
-    x.drawImage(IMG.pombos,q*40,0,40,32,Math.round(o.x-9),Math.round(o.y-12+bob),40,32);return}
-  const f=OBF[o.t];shadow(o.x+o.w/2+2,o.w+14,.55);x.drawImage(IMG.obstaculos,f[0]*60,0,60,40,Math.round(o.x-f[1]),GY-40,60,40)}
+    x.drawImage(IMG.pombos,q*120,0,120,96,o.x-9,o.y-12+bob,40,32);return}
+  const f=OBF[o.t];shadow(o.x+o.w/2+2,o.w+14,.55);x.drawImage(IMG.obstaculos,f[0]*180,0,180,120,o.x-f[1],GY-40,60,40)}
 function skater(){
   if(dead){const d=dead;shadow(d.x,44,.35);x.save();x.translate(d.bx,d.by);x.rotate(d.ba);spr('shape',-70,-100);x.restore();
     x.save();x.translate(d.x,d.y-40);x.rotate(d.a);spr('fall',-70,-65);x.restore();return}
   const y0=GY+py,hgt=-py;shadow(PX,Math.max(22,60-hgt*.35),Math.max(.14,.55-hgt*.005));
   let n;if(!ground)n=(flipA>.2&&flipA<.5)?'flip1':'air';else if(duck)n='duck';else{const cyc=fr%170;n=((st==='playing'||st==='menu')&&cyc<96)?'push'+Math.floor((cyc%48)/6):(Math.floor(fr/14)%2?'ride1':'ride0')}
   spr(n,PX-70,y0-105)}
-function draw(){x.setTransform(1,0,0,1,0,0);x.fillStyle='#1a1418';x.fillRect(0,0,cv.width,cv.height);
+/* granulação de filme: 3 texturas de ruído sorteadas a cada quadro */
+const GR=[];for(let g=0;g<3;g++){const c=document.createElement('canvas');c.width=c.height=160;const q=c.getContext('2d'),d=q.createImageData(160,160);
+  for(let i=0;i<d.data.length;i+=4){const v=128+(Math.random()-.5)*110;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}q.putImageData(d,0,0);GR.push(c)}
+const SUN={x:330,y:150};
+function drawTrem(){if(!trem)return;const T=IMG.trem;x.save();x.translate(trem.x+(trem.d<0?TL:0),0);if(trem.d<0)x.scale(-1,1);
+  x.save();x.translate(150,0);x.scale(-1,1);x.drawImage(T,300,0,300,68,0,113,150,34);x.restore();
+  x.drawImage(T,0,0,300,68,153,113,150,34);x.drawImage(T,0,0,300,68,306,113,150,34);x.drawImage(T,300,0,300,68,459,113,150,34);x.restore()}
+function draw(){x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle='#1a1418';x.fillRect(0,0,cv.width,cv.height);
   if(!ready()){x.setTransform(K,0,0,K,0,0);x.fillStyle='#9b8d84';x.font='16px Anton, Impact, sans-serif';x.textAlign='center';x.fillText('CARREGANDO…',W/2,H/2);return}
-  let sx=0,sy=0;if(shake>.2){sx=Math.round(R(-1,1)*shake*K);sy=Math.round(R(-1,1)*shake*K);shake*=.86}
-  x.setTransform(1,0,0,1,sx,sy);x.drawImage(IMG.ceu,0,0,cv.width,Math.round(170*K));
-  layer('nuvens',.03,0,fr*.05);layer('longe',.07,26);layer('meio',.17,66);layer('casas',.45,10);
-  if(trem){x.save();x.translate(Math.round(trem.x)+(trem.d<0?TL:0),0);if(trem.d<0)x.scale(-1,1);
-    x.save();x.translate(150,0);x.scale(-1,1);x.drawImage(IMG.trem,150,0,150,34,0,113,150,34);x.restore();
-    x.drawImage(IMG.trem,0,0,150,34,153,113,150,34);x.drawImage(IMG.trem,0,0,150,34,306,113,150,34);x.drawImage(IMG.trem,150,0,150,34,459,113,150,34);x.restore()}
-  layer('muro',1,130);
-  x.setTransform(K,0,0,K,sx,sy);
+  /* câmera na mão: balanço suave (ruído) que cresce com a velocidade, mais o tranco do tombo */
+  const vel=st==='playing'||dead?spd:1.6,amp=.35+vel*.11;
+  let cx=nz(fr*.007,11)*amp,cy=nz(33,fr*.007)*amp*.6;
+  if(shake>.2){cx+=R(-1,1)*shake;cy+=R(-1,1)*shake;shake*=.86}
+  x.setTransform(1,0,0,1,0,0);x.drawImage(IMG.ceu,0,0,cv.width,Math.round(170*K));
+  const L=(n,f,y,e,par)=>{x.setTransform(1,0,0,1,cx*par*K,cy*par*K);layer(n,f,y,e)};
+  L('nuvens',.03,0,fr*.05+nz(fr*.001,7)*30,.05);L('longe',.07,26,0,.1);
+  /* névoa quente entre os planos (perspectiva aérea) */
+  x.setTransform(K,0,0,K,0,0);let hz=x.createLinearGradient(0,90,0,170);hz.addColorStop(0,'rgba(255,170,130,0)');hz.addColorStop(1,'rgba(255,170,130,.10)');x.fillStyle=hz;x.fillRect(0,90,W,80);
+  L('meio',.17,66,0,.2);
+  x.setTransform(K,0,0,K,0,0);hz=x.createLinearGradient(0,100,0,170);hz.addColorStop(0,'rgba(240,150,120,0)');hz.addColorStop(1,'rgba(240,150,120,.07)');x.fillStyle=hz;x.fillRect(0,100,W,70);
+  L('casas',.45,10,0,.5);
+  x.setTransform(K,0,0,K,cx*.5*K,cy*.5*K);drawTrem();
+  /* raios de sol atravessando a favela, mexendo devagar */
+  x.setTransform(K,0,0,K,0,0);x.globalCompositeOperation='lighter';
+  for(let i=0;i<7;i++){const a=-2.5+i*.36+nz(i*9,fr*.002)*.06,len=340,w=.07+(i%3)*.03,al=.012+.01*(nz(fr*.003,i*5)+1);
+    const g=x.createLinearGradient(SUN.x,SUN.y,SUN.x+Math.cos(a)*len,SUN.y+Math.sin(a)*len);g.addColorStop(0,'rgba(255,190,130,'+al.toFixed(3)+')');g.addColorStop(1,'rgba(255,190,130,0)');x.fillStyle=g;
+    x.beginPath();x.moveTo(SUN.x,SUN.y);x.lineTo(SUN.x+Math.cos(a-w)*len,SUN.y+Math.sin(a-w)*len);x.lineTo(SUN.x+Math.cos(a+w)*len,SUN.y+Math.sin(a+w)*len);x.fill()}
+  x.globalCompositeOperation='source-over';
+  L('muro',1,130,0,1);
+  /* desfoque de movimento no asfalto quando a velocidade sobe */
+  if(vel>4.2){x.save();x.setTransform(1,0,0,1,0,0);x.beginPath();x.rect(0,Math.round(205*K),cv.width,cv.height);x.clip();
+    const a=Math.min(.32,(vel-4.2)*.09);x.globalAlpha=a;L('muro',1,130,-vel*.6,1);x.globalAlpha=a*.6;L('muro',1,130,-vel*1.3,1);x.restore()}
+  x.setTransform(K,0,0,K,cx*K,cy*K);
   for(const o of ob)drawOb(o);skater();
+  for(const p of puffs){const t=p.l/p.l0,al=Math.min(1,t*1.6)*(1-t*.25)*.32;const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,'rgba(196,176,156,'+al.toFixed(3)+')');g.addColorStop(1,'rgba(196,176,156,0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
   for(const p of parts){x.fillStyle='rgba('+p.c+','+Math.min(1,p.l/14).toFixed(2)+')';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
-  x.setTransform(K,0,0,K,0,0);
-  const v=x.createLinearGradient(0,0,0,H);v.addColorStop(0,'rgba(20,10,30,.16)');v.addColorStop(.55,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.26)');x.fillStyle=v;x.fillRect(0,0,W,H);
-  const s=x.createRadialGradient(W*.72,H*.62,0,W*.72,H*.62,W*.75);s.addColorStop(0,'rgba(255,170,110,.07)');s.addColorStop(1,'rgba(255,170,110,0)');x.fillStyle=s;x.fillRect(0,0,W,H)}
+  for(const f of leaves){x.save();x.translate(f.x,f.y);x.rotate(f.a);x.scale(f.s,f.s*Math.max(.25,Math.abs(Math.cos(f.a*1.7))));x.fillStyle=f.c;x.beginPath();x.ellipse(0,0,1.8,.9,0,0,7);x.fill();x.restore()}
+  /* luz: brilho do sol, partículas de poeira acesas no ar, gradação de cor, vinheta e granulação */
+  x.setTransform(K,0,0,K,0,0);x.globalCompositeOperation='lighter';
+  let g=x.createRadialGradient(SUN.x,SUN.y,0,SUN.x,SUN.y,260);g.addColorStop(0,'rgba(255,170,100,.22)');g.addColorStop(.35,'rgba(255,140,90,.07)');g.addColorStop(1,'rgba(255,140,90,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(const m of motes){const d=Math.hypot(m.x-SUN.x,m.y-SUN.y),al=Math.max(0,1-d/260)*(.35+.35*Math.sin(fr*.05+m.p));if(al<.02)continue;x.fillStyle='rgba(255,214,170,'+al.toFixed(3)+')';x.beginPath();x.arc(m.x,m.y,m.s*.6,0,7);x.fill()}
+  x.globalCompositeOperation='soft-light';g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(60,40,110,.35)');g.addColorStop(1,'rgba(255,150,80,.35)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='source-over';
+  const v=x.createLinearGradient(0,0,0,H);v.addColorStop(0,'rgba(20,10,30,.18)');v.addColorStop(.55,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.28)');x.fillStyle=v;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(W/2,H*.55,H*.35,W/2,H*.55,W*.62);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(8,4,12,.45)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='overlay';x.globalAlpha=.10;
+  const gc=GR[(fr|0)%3];x.fillStyle=x.createPattern(gc,'repeat');x.translate(-(Math.random()*160|0),-(Math.random()*160|0));x.fillRect(0,0,cv.width+160,cv.height+160);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
 let last=performance.now();
 function loop(t){const dt=Math.min(50,t-last);last=t;if(st!=='paused'&&st!=='rec')update(dt/16.667);draw();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
