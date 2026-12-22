@@ -5,3 +5,7 @@ MEU_GAME/skate_na_rua_3d/.godot/
 MEU_GAME/skate_na_rua_3d/web/
 skate_render/
 __pycache__/
+
+# arquivos de trabalho do personagem (Blender/FBX/GLB grandes) ficam só no PC
+MEU_GAME/skate_na_rua_3d/personagem/
+*.blend1
