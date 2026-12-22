@@ -235,6 +235,7 @@ func _cenario() -> void:
 		var qm := QuadMesh.new(); qm.size = Vector2(LARG_MURO, 1.82)
 		var placa := MeshInstance3D.new(); placa.mesh = qm; placa.material_override = muro_m
 		placa.position = Vector3(LARG_MURO / 2.0, 0.16 + 0.91, Z_MURO + 0.11); seg.add_child(placa)
+		_pixos(seg)
 		_caixa(Vector3(LARG_MURO, 1.82, 0.2), Vector3(LARG_MURO / 2.0, 0.16 + 0.91, Z_MURO), pil_m, seg)
 		_caixa(Vector3(LARG_MURO, 0.1, 0.32), Vector3(LARG_MURO / 2.0, 0.16 + 1.87, Z_MURO + 0.02), pil_m, seg)
 		for p in 16:
@@ -408,6 +409,42 @@ func _clipe(nome: String, mistura := 0.18, vel_clipe := 1.0, inicio := 0.0) -> v
 	clipe_atual = nome
 	sk_anim.play(nome, mistura, vel_clipe)
 	if inicio > 0.0: sk_anim.seek(inicio, true)
+
+# pixações de spray (artes do Junior) coladas no muro como decalques, entre os pilares
+const PIXOS := [
+	# [arte, vão (0 a 15), altura do centro (m), altura (m) ou -largura se for comprida, giro (graus)]
+	["redhook", 0, 1.32, -2.6, -2.0],
+	["artist", 2, 1.10, -2.55, 3.0],
+	["fantasma", 5, 1.07, 1.62, -4.0],
+	["lampada", 7, 1.08, 1.6, 2.5],
+	["music", 9, 1.08, 1.5, -3.0],
+	["coroa", 11, 1.12, 1.45, 5.0],
+	["wasd", 13, 1.06, 1.66, -2.5],
+	["artist", 15, 1.40, -2.1, -6.0],
+]
+var _mat_pixo := {}
+func _pixos(seg: Node3D) -> void:
+	for p in PIXOS:
+		var nome: String = p[0]
+		if not _mat_pixo.has(nome):
+			var m := StandardMaterial3D.new()
+			m.albedo_texture = load("res://assets/tex/pixos/%s.png" % nome)
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			m.roughness = 0.6
+			m.albedo_color = Color(0.92, 0.92, 0.92)
+			m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			_mat_pixo[nome] = m
+		var mat: StandardMaterial3D = _mat_pixo[nome]
+		var tx: Texture2D = mat.albedo_texture
+		var asp := float(tx.get_width()) / float(tx.get_height())
+		var tam: float = p[3]
+		var sz := Vector2(-tam, -tam / asp) if tam < 0.0 else Vector2(tam * asp, tam)
+		var q := QuadMesh.new(); q.size = sz
+		var mi := MeshInstance3D.new(); mi.mesh = q; mi.material_override = mat
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.position = Vector3(int(p[1]) * 3.0 + 1.65, p[2], Z_MURO + 0.114)
+		mi.rotation_degrees.z = p[4]
+		seg.add_child(mi)
 
 func _esconde_cubo(n: Node) -> void:
 	var c := n.find_child("Cube", true, false)
