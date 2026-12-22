@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-22T08:57:46-03:00",
+  "atualizadoEm": "2026-12-22T11:32:47-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -854,6 +854,54 @@ window.VAGAS_DATA = {
       "tipo": "Designer Pleno",
       "publicada": null,
       "agencia": "Empresa (in-house)"
+    },
+    {
+      "vaga": "Designer – Av. Paulista (GNX Group)",
+      "empresa": "GNX Group (via Jobbol)",
+      "local": "São Paulo (Av. Paulista) – Presencial",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.glassdoor.com.br/job-listing/designer-av-paulista-gnx-group-jobbol-JV_IC2479061_KO0,30_KE31,37.htm?jl=1010358432191",
+      "obs": "Glassdoor. CLT (efetivo), R$ 5.000 + VA, VR e VT. Seg–qui 8h–17h30, sex 8h–17h. Peças para PDV e fechamento de arquivos para impressão. Nível não informado. #VagaUrgente.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-19",
+      "agencia": ""
+    },
+    {
+      "vaga": "Assistente de Arte",
+      "empresa": "Agência D1up",
+      "local": "São Paulo – Presencial",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-sao-paulo-sp/assistente-de-arte/13746686",
+      "obs": "Trabalha Brasil. CLT, salário a combinar. Agência de campanhas para imobiliário de alto padrão: peças de campanha, adaptação de layouts, tratamento de imagem no Photoshop e criação de imagens com IA. Data de publicação não informada (anúncio recente); bairro não informado.",
+      "tipo": "Assistente de Arte",
+      "publicada": null,
+      "agencia": "Pequena"
+    },
+    {
+      "vaga": "Diretor de Arte Júnior",
+      "empresa": "FCB Health Brasil (IPG Health)",
+      "local": "São Paulo – Modalidade não informada",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://www.jobijoba.com.br/oferta/97/88350e5a4748decee0d1ae9f00343c63",
+      "obs": "Jobijoba (anúncio original não localizado). Contrato e salário não informados. Conceito de campanhas com redator, layouts e soluções visuais para peças gráficas, audiovisuais e promocionais; orienta assistente de arte. Pede 1+ ano e pacote Adobe; experiência em saúde é diferencial.",
+      "tipo": "Diretor de Arte Júnior",
+      "publicada": "2026-12-18",
+      "agencia": "Grande"
+    },
+    {
+      "vaga": "Designer Sênior",
+      "empresa": "Agência Haute (grupo UMAUMA)",
+      "local": "São Paulo – Modalidade não informada (reuniões presenciais com cliente)",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://trampos.co/oportunidades/775470",
+      "obs": "Trampos. Contrato e salário não informados. Foco B2B (tecnologia, telecom, energia): decks, folders, infográficos, landing pages no Figma, motion básico no After Effects e versões das peças em outros idiomas (fluência não exigida).",
+      "tipo": "Designer Sênior",
+      "publicada": "2026-12-21",
+      "agencia": "Média"
     }
   ]
 };
