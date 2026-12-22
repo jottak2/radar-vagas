@@ -906,17 +906,19 @@ func _entra_no_top(m: int) -> bool:
 	return m > 0 and (recordes.size() < 5 or m > int(recordes[-1]["m"]))
 
 # ---------------------------------------------------------------- interface
-var fonte_titulo: Font
+var fonte_titulo: Font   # spray do título "Skate na rua" (Sedgwick Ave Display)
+var fonte_info: Font     # informações (Anton), igual ao site
 func _ui() -> void:
 	ui = CanvasLayer.new(); add_child(ui)
-	var mono := SystemFont.new(); mono.font_names = PackedStringArray(["Consolas", "Cascadia Mono", "DejaVu Sans Mono", "monospace"])
-	fonte_titulo = SystemFont.new(); (fonte_titulo as SystemFont).font_names = PackedStringArray(["Anton", "Impact", "Arial Black", "sans-serif"])
+	fonte_titulo = load("res://assets/fontes/sedgwick.woff2")
+	fonte_info = load("res://assets/fontes/anton.woff2")
+	var mono: Font = fonte_info
 	var topo := HBoxContainer.new(); topo.set_anchors_preset(Control.PRESET_TOP_WIDE); topo.offset_left = 20; topo.offset_right = -20; topo.offset_top = 14
 	ui.add_child(topo)
 	hud_d = Label.new(); hud_d.text = "DISTÂNCIA  00000"
 	hud_r = Label.new(); hud_r.size_flags_horizontal = Control.SIZE_EXPAND_FILL; hud_r.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	for l in [hud_d, hud_r]:
-		l.add_theme_font_override("font", mono); l.add_theme_font_size_override("font_size", 20)
+		l.add_theme_font_override("font", mono); l.add_theme_font_size_override("font_size", 24)
 		l.add_theme_color_override("font_color", Color(0.93, 0.9, 0.95)); l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
 		l.add_theme_constant_override("shadow_offset_x", 2); l.add_theme_constant_override("shadow_offset_y", 2)
 		topo.add_child(l)
@@ -937,12 +939,13 @@ func _rotulo(txt: String, tam: int, cor := Color(0.95, 0.93, 0.9), titulo := fal
 	var l := Label.new(); l.text = txt; l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size.x = 460
 	l.add_theme_font_size_override("font_size", tam); l.add_theme_color_override("font_color", cor)
-	if titulo: l.add_theme_font_override("font", fonte_titulo)
+	l.add_theme_font_override("font", fonte_titulo if titulo else fonte_info)
+	if titulo: l.add_theme_font_size_override("font_size", int(tam * 1.15))
 	painel_vb.add_child(l); return l
 
 func _botao(txt: String, f: Callable, sec := false) -> Button:
 	var b := Button.new(); b.text = txt; b.custom_minimum_size = Vector2(220, 50)
-	b.add_theme_font_override("font", fonte_titulo); b.add_theme_font_size_override("font_size", 22)
+	b.add_theme_font_override("font", fonte_titulo); b.add_theme_font_size_override("font_size", 26)
 	var s := StyleBoxFlat.new(); s.bg_color = Color(0.88, 0.14, 0.1) if not sec else Color(0.18, 0.15, 0.18); s.set_corner_radius_all(10)
 	var h := s.duplicate() as StyleBoxFlat; h.bg_color = s.bg_color.lightened(0.12)
 	b.add_theme_stylebox_override("normal", s); b.add_theme_stylebox_override("hover", h); b.add_theme_stylebox_override("pressed", h); b.add_theme_stylebox_override("focus", h)

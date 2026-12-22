@@ -43,6 +43,7 @@ button:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
 .head p{margin:0 0 6px;color:var(--red2);font:16px var(--cond);text-transform:uppercase;letter-spacing:.03em}
 h1{font:400 clamp(40px,8vw,64px)/.95 var(--spray);text-transform:uppercase;margin:0;letter-spacing:-.01em;text-wrap:balance}
 h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
+.top span{font-family:var(--cond);text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-size:14px}
 </style>
 <header class="top">
   <a href="../">← Radar de vagas</a><span>Jottak2 · um rolê em São Paulo</span>
@@ -55,11 +56,11 @@ h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
 .lk{display:inline-flex;align-items:center;font:16px var(--spray)!important}
 .game{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#120c0c;box-shadow:0 30px 60px -30px rgba(227,33,28,.35);aspect-ratio:16/9}
 .game iframe{display:block;width:100%;height:100%;border:0}
-.capa{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#120c0c url(img/capa3d.webp) center/cover;cursor:pointer}
+.capa{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#120c0c url(img/capa3d.webp?v=21) center/cover;cursor:pointer}
 .capa div{background:rgba(14,10,9,.62);padding:18px 26px;border-radius:8px}
 .capa b{display:block;font:400 clamp(26px,5vw,44px)/1 var(--spray);text-transform:uppercase;margin-bottom:8px}
-.capa span{color:#ddd0c6;font-size:14px}
-.tip{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin:10px 0 0}
+.capa span{color:#ddd0c6;font-size:14px;font-family:var(--cond);text-transform:uppercase;letter-spacing:.04em}
+.tip{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin:10px 0 0;font-family:var(--cond);text-transform:uppercase;letter-spacing:.04em}
 </style>
 <div class="game" id="game">
   <button class="capa" id="capa" type="button"><div><b>Toque pra carregar</b><span>Jogo 3D · cerca de 80 MB · funciona melhor no computador</span></div></button>
@@ -68,13 +69,13 @@ h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
 <style>
 .rec{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;border-top:1px solid var(--line);padding-top:24px}
 .rec h2{font:400 34px/1 var(--spray);text-transform:uppercase;margin:0 0 8px}
-.rec p{margin:0;color:var(--mut);font-size:14px}
+.rec p{margin:0;color:var(--mut);font-size:15px;font-family:var(--cond);text-transform:uppercase;letter-spacing:.04em}
 .rec ol{margin:0;padding:0;list-style:none;font:18px var(--cond);letter-spacing:.03em}
 .rec li{display:grid;grid-template-columns:2.5em minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .rec li span:first-child{color:var(--red2)}
-.rec li em{font-style:normal;color:var(--mut);font-family:var(--font);font-size:13px;letter-spacing:0}
-.rec li.vazio{display:block;color:var(--mut);font-family:var(--font);font-size:15px;letter-spacing:0}
-footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.rec li em{font-style:normal;color:var(--mut);font-family:var(--cond);font-size:14px;letter-spacing:.04em}
+.rec li.vazio{display:block;color:var(--mut);font-family:var(--cond);font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut);font-family:var(--cond);text-transform:uppercase;letter-spacing:.04em}
 .trilha{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:center;border-top:1px solid var(--line);padding-top:24px}
 .trilha h2{font:400 34px/1 var(--spray);text-transform:uppercase;margin:0 0 8px}
 .trilha p{margin:0 0 10px;color:var(--mut);font-size:14px}
