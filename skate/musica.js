@@ -97,6 +97,9 @@ window.onSpotifyIframeApiReady = API => {
   });
 };
 const sc = document.createElement('script'); sc.src = 'https://open.spotify.com/embed/iframe-api/v1'; sc.async = true; document.head.appendChild(sc);
+/* depois de clicar na caixinha, o teclado volta pro jogo (senão os controles param) */
+function volta() { const j = document.getElementById('jogo'); if (j) setTimeout(() => { try { j.focus(); j.contentWindow && j.contentWindow.focus() } catch (e) {} }, 0) }
+document.querySelector('.pxcard').addEventListener('click', e => { if (e.target.closest('button')) volta() });
 function tocar() { if (!musOn) return; quer = true; if (ctl && pronto) ctl.play() }
 $('bPP').addEventListener('click', () => { ini = true; if (!ctl) return; if (!pronto) { quer = true; return } tocando ? ctl.pause() : (pos > 0 ? ctl.resume() : ctl.play()) });
 $('bRec').addEventListener('click', () => { if (ctl && pronto) { ctl.seek(0); ctl.resume() } });

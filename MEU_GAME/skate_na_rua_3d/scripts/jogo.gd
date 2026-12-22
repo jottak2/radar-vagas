@@ -86,6 +86,8 @@ func _ready() -> void:
 		var q = str(JavaScriptBridge.eval("location.search", true))
 		if q.contains("trem"): trem_t = 29.0      # para testar: o trem já vem chegando
 		if q.contains("pombo"): pombo_teste = true
+		if q.contains("tombo"): tombo_teste = true   # para testar: o primeiro obstáculo vem logo
+		if q.contains("telarecorde"): dist = 37.0; (func(): _tela(Estado.NOME)).call_deferred()   # para testar a tela de salvar
 
 # ---------------------------------------------------------------- luz e céu
 func _ambiente() -> void:
@@ -815,6 +817,11 @@ func _pula() -> void:
 		no_chao = false; vy = 6.0; t_segura = 0.0; t_ar = 0.0
 		_toca("ollie")
 
+func _input(ev: InputEvent) -> void:
+	# na tela de salvar o recorde, Esc recomeça sem salvar (antes da caixa de texto pegar a tecla)
+	if estado == Estado.NOME and ev is InputEventKey and ev.pressed and not ev.echo and (ev as InputEventKey).keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled(); _comeca()
+
 func _unhandled_input(ev: InputEvent) -> void:
 	if ev.is_action_pressed("pular") and not ev.is_echo(): _pula()
 	elif ev.is_action_released("pular"): segura = false
@@ -834,6 +841,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 			else: segura = false
 
 func _alterna_pausa() -> void:
+	pausa_foco = -1
 	if estado == Estado.JOGANDO: _tela(Estado.PAUSA)
 	elif estado == Estado.PAUSA: _tela(Estado.JOGANDO)
 
@@ -841,9 +849,16 @@ func _alterna_mudo() -> void:
 	mudo = not mudo
 	AudioServer.set_bus_mute(0, mudo)
 
+var tombo_teste := false
+var pausa_foco := -1   # quando a página tirou o foco do jogo (ex.: clique na caixinha de música)
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and estado == Estado.JOGANDO:
-		_tela(Estado.PAUSA)
+		_tela(Estado.PAUSA); pausa_foco = Time.get_ticks_msec()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		# voltou rápido (clique no tocar/pausar da música): segue o jogo sem precisar despausar
+		if estado == Estado.PAUSA and pausa_foco >= 0 and Time.get_ticks_msec() - pausa_foco < 2500:
+			_tela(Estado.JOGANDO)
+		pausa_foco = -1
 
 func _comeca() -> void:
 	for o in obst: (o["no"] as Node).queue_free()
@@ -860,7 +875,7 @@ func _comeca() -> void:
 	morto = {}
 	sk.rotation = Vector3.ZERO
 	vel = ANDAR; dist = 0.0; py = 0.0; vy = 0.0; no_chao = true; abaixado = false; segura = false
-	prox = 22.0; ult_bip = 0; t_ar = 0.0
+	prox = 4.0 if tombo_teste else 22.0; ult_bip = 0; t_ar = 0.0
 	if not mudo: som_rodas.play()
 	_tela(Estado.JOGANDO)
 
@@ -977,6 +992,11 @@ func _tela(e: Estado) -> void:
 			le.text_submitted.connect(func(_s): salvar.call())
 			var hb := HBoxContainer.new(); hb.alignment = BoxContainer.ALIGNMENT_CENTER; hb.add_theme_constant_override("separation", 12)
 			hb.add_child(le); hb.add_child(_botao("SALVAR", salvar)); painel_vb.add_child(hb)
+			# quem não quer salvar os pontos: recomeça direto
+			var hb2 := HBoxContainer.new(); hb2.alignment = BoxContainer.ALIGNMENT_CENTER
+			var rec := _botao("RECOMEÇAR SEM SALVAR", _comeca, true); rec.custom_minimum_size = Vector2(452, 50)
+			hb2.add_child(rec); painel_vb.add_child(hb2)
+			_rotulo("Esc também recomeça sem salvar.", 13, Color(0.7, 0.66, 0.72))
 			le.call_deferred("grab_focus")
 		Estado.FIM:
 			_rotulo("TOMOU UM TOMBO", 15, Color(0.95, 0.45, 0.35))
