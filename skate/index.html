@@ -63,7 +63,7 @@ h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
 .tip{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin:10px 0 0}
 </style>
 <div class="game" id="game">
-  <button class="capa" id="capa" type="button"><div><b>Toque pra carregar</b><span>Jogo 3D · cerca de 15 MB · funciona melhor no computador</span></div></button>
+  <button class="capa" id="capa" type="button"><div><b>Toque pra carregar</b><span>Jogo 3D · cerca de 35 MB · funciona melhor no computador</span></div></button>
 </div>
 <p class="tip"><span>Espaço pula (segure pra subir mais) · S ou ↓ agacha · P pausa · M som.</span><span>No celular: toque à direita pra pular e segure à esquerda pra agachar.</span></p>
 <style>
@@ -89,26 +89,63 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 .ghost.arq:focus-within{outline:2px solid var(--red);outline-offset:2px}
 @media(max-width:600px){.rec,.trilha{grid-template-columns:minmax(0,1fr)}#cd,.yt{justify-self:center}}
 </style>
-<section class="trilha">
-  <div><h2>Trilha do rolê</h2><p>Céu Azul, do Charlie Brown Jr., começa no primeiro rolê e volta pro início quando acaba.</p>
-    <p class="faixa" id="faixa">Entre no jogo pra começar</p>
-    <div class="bmus"><button class="ghost" id="bMus" type="button">Música: ligada</button></div></div>
-  <canvas id="cd" width="260" height="260" aria-label="CD em meio-tom pulsando com a música"></canvas>
-  <div class="yt"><div id="yt"></div></div>
+<style>
+.player{margin-top:36px;border-top:1px solid var(--line);padding-top:24px}
+.player h2{font:400 34px/1 var(--spray);text-transform:uppercase;margin:0 0 14px}
+.pcard{background:#000;border-radius:18px;padding:14px;max-width:560px}
+.ptop{display:flex;align-items:center;gap:12px;margin:0 4px 12px}
+.ptop .mini{width:44px;height:44px;border-radius:8px;background:#7b3c08 url(img/capa3d.webp) center/cover}
+.ptop b{display:block;font:700 16px var(--font);color:#fff}.ptop span{font-size:13px;color:#b9aea6}
+.ptop .ic{margin-left:auto;display:flex;gap:16px;color:#cfc6bf;font-size:18px}
+.pin{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center;background:#7b3c08;border-radius:14px;padding:12px}
+.yt{width:200px;height:200px;border-radius:8px;overflow:hidden;background:#000}
+.yt iframe{display:block;width:200px;height:200px;border:0}
+.pinfo{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pinfo .t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pinfo h3{margin:0;font:800 20px/1.1 var(--font);color:#fff;text-transform:uppercase;letter-spacing:.01em}
+.pinfo .art{color:#ffb469;font-size:14px;margin-top:2px}
+.pinfo .faixa{color:#f1d2b8;font-size:12px}
+.pbar{display:flex;align-items:center;gap:10px;color:#fff;font:600 13px var(--font)}
+.pbar .trk{flex:1;height:4px;border-radius:4px;background:#4d2405;position:relative;overflow:hidden}
+.pbar .trk i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff;border-radius:4px}
+.pctl{display:flex;align-items:center;gap:14px}
+.pctl button{background:none;border:0;color:#fff;padding:0;cursor:pointer}
+.pctl .mais{width:30px;height:30px;border:2px solid #fff;border-radius:50%;font:600 20px/24px var(--font);text-align:center}
+.pctl .pts{font:700 20px var(--font);letter-spacing:2px}
+.pctl .pp{margin-left:auto;width:52px;height:52px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center}
+.pctl .pp svg{width:20px;height:20px;fill:#fff}
+.plist{display:flex;justify-content:flex-end;margin-top:12px}
+.plist a{display:inline-flex;align-items:center;gap:8px;background:#2b2b2b;color:#fff;border-radius:999px;padding:9px 16px;font:700 13px var(--font);text-decoration:none;letter-spacing:.03em}
+.plist a:hover{background:#3a3a3a}
+@media(max-width:600px){.pin{grid-template-columns:minmax(0,1fr)}.yt{justify-self:center}}
+</style>
+<section class="player">
+  <h2>Trilha do rolê</h2>
+  <div class="pcard">
+    <div class="ptop"><div class="mini" aria-hidden="true"></div><div><b>Céu Azul</b><span>Charlie Brown Jr.</span></div></div>
+    <div class="pin">
+      <div class="yt"><div id="yt"></div></div>
+      <div class="pinfo">
+        <div class="t"><div><h3>Céu Azul</h3><div class="art">Charlie Brown Jr.</div></div></div>
+        <div class="faixa" id="faixa">Entre no jogo pra começar</div>
+        <div class="pbar"><div class="trk"><i id="pBar"></i></div><span id="pTempo">-00:00</span></div>
+        <div class="pctl">
+          <button class="mais" id="bMus" type="button" aria-label="Música ligada ou desligada" title="Liga e desliga a música">+</button>
+          <button class="pts" id="bRec" type="button" aria-label="Recomeçar a música" title="Recomeçar">···</button>
+          <button class="pp" id="bPP" type="button" aria-label="Tocar ou pausar"><svg id="ppIco" viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="plist"><a href="https://www.youtube.com/results?search_query=charlie+brown+jr" target="_blank" rel="noopener">≡ PLAYLIST ↗</a></div>
+  </div>
 </section>
-<section class="trilha">
-  <div><h2>Trilha do rolê</h2><p>Céu Azul, do Charlie Brown Jr., começa no primeiro rolê e volta pro início quando acaba.</p>
-    <p class="faixa" id="faixa">Entre no jogo pra começar</p>
-    <div class="bmus"><button class="ghost" id="bMus" type="button">Música: ligada</button></div></div>
-  <canvas id="cd" width="260" height="260" aria-label="CD em meio-tom pulsando com a música"></canvas>
-  <div class="yt"><div id="yt"></div></div>
-</section>
+
 <footer><span>Feito em São Paulo, com Godot, Blender e luz de fim de tarde.</span><span>Pule cones, tambores, sacos, caixotes e cavaletes. Abaixe dos pombos.</span></footer>
 </div>
 <script>
 document.getElementById('capa').addEventListener('click',()=>{const f=document.createElement('iframe');f.id='jogo';f.src='jogo/index.html';f.title='Jogo Skate na rua 3D';f.allow='autoplay; fullscreen';
   const g=document.getElementById('game');g.innerHTML='';g.appendChild(f);setTimeout(()=>f.focus(),50);window.dispatchEvent(new Event('jogo'))});
 </script>
-<script src="musica.js?v=1"></script>
+<script src="musica.js?v=2"></script>
 </body>
 </html>
