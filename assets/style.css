@@ -918,3 +918,5 @@ html, body { overflow-x: clip; }
 .c-seta-g:disabled { opacity: .18; cursor: default; filter: grayscale(1); }
 .c-pos { position: absolute; left: 0; right: 0; bottom: 3vh; margin: 0; text-align: center; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #8f827e; }
 @media (max-width: 700px) { .c-seta-g { width: 40px; height: 70px; } .c-ant { left: 4px; } .c-prox { right: 4px; } }
+
+.carta .tag.destaque { background: #f2c230; color: #1a1209; box-shadow: none; }

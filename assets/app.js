@@ -113,6 +113,7 @@
   var termo = "";
   var FILTROS = {
     todas: function () { return true; },
+    destaque: function (v) { return top.indexOf(v) > -1; },
     novas: isNova,
     alta: function (v) { return v.aderencia === "Alta"; },
     da: isDA,
@@ -136,6 +137,7 @@
       '<div class="carta-info">' +
       '<div class="card-top"><div class="tags">' +
         '<span class="tag ' + classe + '">' + esc(v.aderencia) + "</span>" +
+        (top.indexOf(v) > -1 ? '<span class="tag destaque">★ Destaque</span>' : "") +
         (isNova(v) ? '<span class="tag nova">Nova</span>' : "") +
         (isAgencia(v) ? '<span class="tag agencia">Agência ' + esc(v.agencia.toLowerCase()) + "</span>" : '<span class="tag emp">Empresa</span>') +
         (isSinapro(v) ? '<span class="tag sinapro" title="Agência associada ao Sinapro-SP, sediada em São Paulo">Sinapro-SP</span>' : "") +
