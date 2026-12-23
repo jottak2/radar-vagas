@@ -10,7 +10,7 @@
   <meta property="og:title" content="Radar de Vagas · Jottak2">
   <meta property="og:description" content="Vagas de Diretor de Arte Jr e Designer Gráfico, atualizadas todo dia.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://jottak2.github.io/radar-vagas/assets/zip-aberto.jpg">
+  <meta property="og:image" content="https://jottak2.github.io/radar-vagas/assets/samurai/retrato.webp">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icone-64.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icone-32.png">
   <link rel="apple-touch-icon" href="assets/icone-180.png">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=38">
+  <link rel="stylesheet" href="assets/style.css?v=39">
 </head>
 <body>
   <a class="pular" href="#vagas">Pular para as vagas</a>
@@ -82,28 +82,6 @@
      </div>
     </section>
 
-    <!-- ZÍPER: fecha, abre e o personagem entrega o painel -->
-    <section class="zip" id="zip" aria-label="Apresentação">
-      <div class="zip-sticky">
-        <div class="zip-aberto" id="zip-aberto" aria-hidden="true"><img src="assets/zip-aberto.jpg?v=33" alt=""></div>
-        <div class="zip-fechado" id="zip-fechado" aria-hidden="true">
-          <div class="zip-metade zip-cima" id="zip-cima"><img src="assets/zip-fechado.jpg?v=33" alt=""></div>
-          <div class="zip-metade zip-baixo" id="zip-baixo"><img src="assets/zip-fechado.jpg?v=33" alt=""></div>
-        </div>
-
-        <div class="fundo-azul" id="fundo-azul" aria-hidden="true"></div>
-        <div class="cartao" id="cartao">
-          <div class="cartao-conteudo" id="cartao-conteudo">
-            <header class="cartao-head">
-              <p class="kicker light">Alta aderência ao seu perfil</p>
-              <h2>As vagas que mais combinam com você.</h2>
-            </header>
-            <div class="carrossel" id="carrossel"><div class="carrossel-trilho" id="carrossel-trilho"></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- MARQUEE -->
     <section class="marquee" aria-hidden="true">
       <div class="marquee-row">
@@ -120,20 +98,20 @@
       </div>
     </section>
 
-    <!-- TODAS -->
-    <section class="section todas" id="vagas">
-      <header class="section-head row">
-        <div>
-          <p class="kicker">Todas as vagas</p>
-          <h2>Filtre, abra e candidate-se.</h2>
-        </div>
-        <label class="search">
-          <span class="sr-only">Buscar vaga ou empresa</span>
-          <input type="search" id="busca" placeholder="Buscar vaga ou empresa" autocomplete="off">
-        </label>
-      </header>
-
-      <div class="filters" role="group" aria-label="Filtros">
+    <!-- VAGAS: cardápio editorial (painel claro com a lista + foto do samurai ao lado) -->
+    <section class="ed ed-vagas" id="vagas">
+      <div class="ed-quadro">
+        <div class="ed-painel">
+          <header class="ed-cab">
+            <p class="ed-kicker">Radar de vagas · São Paulo e remoto</p>
+            <h2 class="ed-titulo">Vagas</h2>
+            <p class="ed-sub">Filtre, abra e candidate-se. A lista é atualizada todo dia de manhã.</p>
+            <label class="search ed-busca">
+              <span class="sr-only">Buscar vaga ou empresa</span>
+              <input type="search" id="busca" placeholder="Buscar vaga ou empresa" autocomplete="off">
+            </label>
+          </header>
+      <div class="filters ed-filtros" role="group" aria-label="Filtros">
         <button class="filter is-on" data-f="todas">Todas</button>
         <button class="filter" data-f="agencias">Agências</button>
         <button class="filter" data-f="empresas">Empresas</button>
@@ -148,13 +126,20 @@
         <button class="filter" data-f="pendentes">A candidatar</button>
         <button class="filter" data-f="candidatei">Já me candidatei</button>
       </div>
-
-      <p class="count" id="count" aria-live="polite"></p>
-      <div class="grid" id="grid"></div>
+          <p class="count" id="count" aria-live="polite"></p>
+          <div class="ed-lista" id="grid"></div>
+        </div>
+        <aside class="ed-foto" aria-hidden="true">
+          <div class="ed-foto-fixa">
+            <img src="assets/samurai/retrato.webp" width="600" height="720" alt="" loading="lazy">
+            <p class="ed-legenda"><span>Nº 01</span><span>Samurai banana · guardião do radar</span></p>
+          </div>
+        </aside>
+      </div>
     </section>
 
     <!-- COMO FUNCIONA -->
-    <section class="como" id="como">
+    <section class="como ed" id="como">
       <div class="como-inner">
         <p class="kicker light">Como o radar funciona</p>
         <h2>Todo dia a busca roda sozinha.</h2>
@@ -168,7 +153,7 @@
     </section>
 
     <!-- JOGO -->
-    <section class="jogo" id="jogo">
+    <section class="jogo ed" id="jogo">
       <a class="jogo-tela" href="skate/" aria-label="Jogar Skate na rua">
         <img src="skate/img/capa3d.webp?v=21" width="480" height="270" alt="Skatista de moletom preto e fones vermelhos andando de skate numa rua de São Paulo, ao pôr do sol" loading="lazy">
       </a>
@@ -181,7 +166,7 @@
     </section>
 
     <!-- CTA FINAL -->
-    <section class="final">
+    <section class="final ed">
       <h2>A planilha completa, com status e anotações.</h2>
       <p>Marque o que já se candidatou, as entrevistas e os retornos. A página lê o que estiver lá na próxima atualização.</p>
       <a class="btn btn-dark" id="cta-planilha-2" href="#" target="_blank" rel="noopener">Abrir planilha <span aria-hidden="true">↗</span></a>
@@ -196,7 +181,7 @@
 
   <noscript><p class="noscript">Ative o JavaScript para ver as vagas, ou <a href="https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo">abra a planilha</a>.</p></noscript>
   <script src="data/vagas.js?v=33"></script>
-  <script src="assets/app.js?v=36"></script>
+  <script src="assets/app.js?v=37"></script>
   <script src="assets/samurai.js?v=1" defer></script>
 </body>
 </html>

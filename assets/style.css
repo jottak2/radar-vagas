@@ -659,3 +659,131 @@ a.vcard:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   opacity: 0; transition: opacity .2s linear; }
 .samurai .hero-base { opacity: 0; transform: translateY(30px); pointer-events: none; }
 .samurai .hero-base.vis { pointer-events: auto; }
+
+/* =====================================================================
+   SEÇÕES NO ESTILO EDITORIAL (referência: cardápio escuro com moldura dourada
+   e painel claro). Fontes do site mantidas.
+   ===================================================================== */
+:root { --ouro: #b8923e; --ouro-l: rgba(184, 146, 62, .55); --creme: #f1ebe1; --tinta: #121010; }
+.ed { position: relative; }
+/* moldura fina dourada, recuada da borda, como no "Thug Kitchen" */
+.ed-quadro, main .como.ed .como-inner, main .jogo.ed, main .final.ed {
+  position: relative; box-shadow: inset 0 0 0 1px var(--ouro-l);
+}
+.ed-quadro::before, main .como.ed .como-inner::before, main .jogo.ed::before, main .final.ed::before {
+  content: ""; position: absolute; inset: 8px; border: 1px solid rgba(184, 146, 62, .22); pointer-events: none;
+}
+
+/* ---------- VAGAS: painel claro + foto ---------- */
+.ed-vagas { background: #0b0909; padding: clamp(70px, 9vw, 120px) clamp(14px, 4vw, 56px); }
+.ed-quadro { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); background: #0d0b0b; }
+.ed-painel { background: var(--creme); color: var(--tinta); padding: clamp(28px, 4vw, 64px) clamp(20px, 4vw, 60px) clamp(40px, 5vw, 70px); position: relative; z-index: 1; }
+.ed-kicker { margin: 0 0 6px; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: #6d625c; }
+.ed-vagas .ed-titulo { font-family: var(--spray); font-weight: 400; font-size: clamp(64px, 9vw, 132px); line-height: .82; color: var(--tinta); text-transform: none; margin: 0; max-width: none; letter-spacing: -.01em; }
+.ed-sub { margin: 14px 0 22px; max-width: 46ch; color: #4d4440; font-size: 14px; }
+.ed-busca input { width: 100%; max-width: 420px; background: transparent; color: var(--tinta); border: 0; border-bottom: 1px solid var(--tinta);
+  border-radius: 0; padding: 10px 0; font: inherit; font-size: 15px; outline: none; }
+.ed-busca input::placeholder { color: #8b807a; }
+.ed-busca input:focus { border-bottom-color: var(--magenta); }
+.ed-filtros { margin: 22px 0 0; gap: 6px 4px; }
+.ed-filtros .filter { background: transparent; color: #5b514c; border: 0; border-radius: 0; padding: 6px 10px; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px rgba(18, 16, 16, .16); clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px)); }
+.ed-filtros .filter:hover { color: var(--tinta); box-shadow: inset 0 0 0 1px rgba(18, 16, 16, .45); }
+.ed-filtros .filter.is-on { background: var(--tinta); color: var(--creme); box-shadow: none; }
+.ed-vagas .count { margin: 26px 0 6px; color: #7a6f69; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+
+.ed-lista .grupo-titulo { display: flex; align-items: baseline; gap: 14px; margin: 34px 0 4px; padding-bottom: 10px; border-bottom: 2px solid var(--tinta); }
+.ed-lista .grupo-titulo h3 { margin: 0; font-family: var(--spray); font-weight: 400; font-size: clamp(30px, 3.4vw, 44px); line-height: 1; color: var(--tinta); }
+.ed-lista .grupo-titulo h3 span { font-family: var(--cond); font-size: 16px; color: var(--magenta); vertical-align: super; }
+.ed-lista .grupo-titulo p { margin: 0 0 0 auto; font-size: 12px; color: #7a6f69; max-width: 34ch; text-align: right; }
+.ed-lista .empty { color: #6d625c; padding: 30px 0; }
+
+/* cada vaga é uma linha do cardápio: cargo ........ abrir */
+.linha { padding: 18px 0 16px; border-bottom: 1px solid rgba(18, 16, 16, .14); transition: background .2s, opacity .35s, transform .35s; }
+.linha:hover { background: rgba(18, 16, 16, .035); }
+.linha.saindo { opacity: 0; transform: translateX(20px); }
+.linha.is-candidatei { opacity: .55; }
+.l-topo { display: flex; align-items: baseline; gap: 12px; }
+.l-n { font-family: var(--cond); font-size: 14px; color: var(--ouro); min-width: 30px; }
+.l-topo h3 { margin: 0; font-size: clamp(16px, 1.4vw, 19px); font-weight: 600; line-height: 1.25; color: var(--tinta); letter-spacing: -.01em; }
+.l-pontos { flex: 1; min-width: 24px; border-bottom: 2px dotted rgba(18, 16, 16, .3); transform: translateY(-4px); }
+.l-abrir { flex: none; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta); text-decoration: none; font-weight: 600;
+  padding: 7px 12px; background: transparent; box-shadow: inset 0 0 0 1px var(--tinta); transition: background .2s, color .2s; }
+.l-abrir:hover { background: var(--magenta); color: #fff; box-shadow: none; }
+.l-abrir.off { opacity: .4; box-shadow: inset 0 0 0 1px rgba(18,16,16,.3); }
+.l-meta { margin: 6px 0 0 42px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #6d625c; }
+.linha .obs { margin: 8px 0 0 42px; font-size: 13px; color: #4d4440; max-width: 70ch; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.l-rodape { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 0 42px; }
+.linha .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.linha .tag { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 4px 8px; border-radius: 0; background: transparent; box-shadow: inset 0 0 0 1px rgba(18,16,16,.25); color: #4d4440; }
+.linha .tag.alta { background: var(--magenta); color: #fff; box-shadow: none; }
+.linha .tag.nova { background: var(--tinta); color: var(--creme); box-shadow: none; }
+.linha .tag.agencia, .linha .tag.sinapro { color: #8a6a24; box-shadow: inset 0 0 0 1px var(--ouro-l); }
+.linha .status { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #7a6f69; margin-left: auto; }
+.linha .status.feito { color: #1f8a4f; }
+.linha .check { color: #4d4440; font-size: 12px; padding: 4px 8px; border-radius: 0; }
+.linha .check:hover { box-shadow: inset 0 0 0 1px rgba(18,16,16,.2); }
+.linha .check .caixa { box-shadow: inset 0 0 0 1.5px rgba(18,16,16,.45); border-radius: 2px; }
+.linha .check input:checked ~ span:last-child { color: #1f8a4f; }
+
+/* foto ao lado, fixa enquanto a lista rola */
+.ed-foto { position: relative; background: #0d0b0b; }
+.ed-foto-fixa { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.ed-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; filter: contrast(1.05); }
+.ed-foto-fixa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,6,6,.85), transparent 35%); }
+.ed-legenda { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 22px; margin: 0; display: flex; justify-content: space-between; gap: 12px;
+  font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--creme); }
+.ed-legenda span:first-child { color: var(--ouro); }
+
+/* ---------- COMO FUNCIONA: lista numerada em fundo escuro ---------- */
+main .como.ed { background: #0b0909; padding: clamp(60px, 8vw, 110px) clamp(14px, 4vw, 56px); }
+main .como.ed::before { display: none; }
+main .como.ed .como-inner { max-width: 1320px; padding: clamp(36px, 5vw, 72px) clamp(22px, 5vw, 72px); }
+main .como.ed .kicker { color: var(--ouro); letter-spacing: .28em; font-size: 11px; text-transform: uppercase; }
+main .como.ed h2 { font-size: clamp(40px, 6vw, 84px); line-height: .9; max-width: 14ch; }
+main .como.ed .steps { grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 48px; border-top: 1px solid var(--ouro-l); }
+main .como.ed .step { border: 0; border-radius: 0; padding: 26px 24px 8px 0; border-right: 1px solid rgba(184,146,62,.22); }
+main .como.ed .step:last-child { border-right: 0; }
+main .como.ed .step + .step { padding-left: 24px; }
+main .como.ed .step-n { font-family: var(--cond); color: var(--ouro); font-size: 15px; letter-spacing: .1em; }
+main .como.ed .step h3 { font-family: var(--spray); font-weight: 400; font-size: 30px; margin: 14px 0 10px; color: var(--creme); }
+main .como.ed .step p { color: #a89c99; font-size: 13.5px; }
+
+/* ---------- JOGO ---------- */
+main .jogo.ed { max-width: 1320px; margin: 0 auto clamp(60px, 8vw, 110px); width: calc(100% - 2 * clamp(14px, 4vw, 56px)); padding: clamp(28px, 4vw, 60px); background: #0d0b0b; }
+main .jogo.ed .jogo-tela { border-radius: 0; border: 0; box-shadow: none; }
+main .jogo.ed .kicker { color: var(--ouro); letter-spacing: .28em; font-size: 11px; text-transform: uppercase; }
+
+/* ---------- CHAMADA FINAL: painel claro ---------- */
+main .final.ed { background: var(--creme); color: var(--tinta); max-width: 1320px; margin: 0 auto clamp(60px, 8vw, 110px); width: calc(100% - 2 * clamp(14px, 4vw, 56px)); }
+main .final.ed h2 { color: var(--tinta); }
+main .final.ed p { color: #4d4440; }
+main .final.ed .btn-dark { background: var(--tinta); clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); border-radius: 0; }
+
+/* faixa que passa: mais discreta, entre linhas douradas */
+.marquee { border-top: 1px solid var(--ouro-l); border-bottom: 1px solid var(--ouro-l); }
+
+@media (max-width: 980px) {
+  .ed-quadro { grid-template-columns: 1fr; }
+  .ed-foto { order: -1; }
+  .ed-foto-fixa { position: relative; height: 52vh; }
+  main .como.ed .steps { grid-template-columns: 1fr 1fr; }
+  main .como.ed .step { border-right: 0; border-bottom: 1px solid rgba(184,146,62,.22); padding: 22px 0 16px !important; }
+}
+@media (max-width: 640px) {
+  .l-topo { flex-wrap: wrap; }
+  .l-pontos { display: none; }
+  .l-abrir { order: 3; margin-left: 42px; }
+  .l-topo h3 { flex: 1 1 calc(100% - 42px); }
+  .ed-lista .grupo-titulo { flex-wrap: wrap; }
+  .ed-lista .grupo-titulo p { margin: 0; text-align: left; }
+  main .como.ed .steps { grid-template-columns: 1fr; }
+  .linha .status { margin-left: 0; }
+}
+/* a linha do cardápio não herda o visual de cartão escuro antigo */
+.ed-lista { display: block; max-width: none; margin: 0; }
+.ed-lista .card.linha { background: transparent; border: 0; border-bottom: 1px solid rgba(18, 16, 16, .14); border-radius: 0; box-shadow: none;
+  padding: 18px 6px 16px; color: var(--tinta); min-height: 0; display: block; }
+.ed-lista .card.linha:hover { background: rgba(18, 16, 16, .035); transform: none; box-shadow: none; border-color: rgba(18, 16, 16, .14); }
+.ed-lista .card.linha::before, .ed-lista .card.linha::after { display: none; }
+.ed-lista .grupo-titulo { grid-column: auto; }
