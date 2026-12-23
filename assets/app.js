@@ -56,7 +56,7 @@
     : "—";
   $("nav-data").textContent = "ATUALIZADO " + quando;
   $("foot-data").textContent = "Última atualização: " + quando;
-  ["cta-planilha", "cta-planilha-2"].forEach(function (id) { $(id).href = safeUrl(data.planilhaUrl) || "#"; });
+  ["cta-planilha", "cta-planilha-2"].forEach(function (id) { var el = $(id); if (el) el.href = safeUrl(data.planilhaUrl) || "#"; });
 
   var total = vagas.length;
   var altas = vagas.filter(function (v) { return v.aderencia === "Alta"; }).length;
