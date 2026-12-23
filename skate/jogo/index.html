@@ -89,8 +89,22 @@ body {
 	text-align: center;
 	z-index: 1;
 }
+
+/* ---------- carregamento: o skate vira uma pasta, de 0 a 100% ---------- */
+#status { background: #161414; }
+.ld { display: flex; flex-direction: column; align-items: center; gap: 18px; font-family: 'Arial Black', 'Arial', sans-serif; color: #e9e3d3; user-select: none; }
+.ld svg { width: min(46vw, 260px); height: auto; overflow: visible; }
+.ld-num { font-size: clamp(34px, 7vw, 64px); line-height: 1; letter-spacing: -.02em; color: #F2C230; font-variant-numeric: tabular-nums; }
+.ld-txt { font: 600 11px/1 Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase; color: #9b958a; }
+.ld-bar { width: min(46vw, 260px); height: 3px; background: #3a3a3a; overflow: hidden; }
+.ld-bar i { display: block; height: 100%; width: 100%; background: #F2C230; transform: scaleX(0); transform-origin: 0 50%; transition: transform .25s ease-out; }
+.ld-roda { transform-box: fill-box; transform-origin: center; animation: ld-gira .5s linear infinite; }
+.ld-chao line { stroke: #3a3a3a; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 14 18; animation: ld-chao .5s linear infinite; }
+@keyframes ld-gira { to { transform: rotate(360deg); } }
+@keyframes ld-chao { to { stroke-dashoffset: -32; } }
+@media (prefers-reduced-motion: reduce) { .ld-roda, .ld-chao line { animation: none; } }
 		</style>
-		<style>body{background:#120d12}</style>
+		<style>body{background:#161414}</style>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -104,6 +118,25 @@ body {
 		<div id="status">
 			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
 			<progress id="status-progress"></progress>
+			<div class="ld" id="ld" aria-live="polite">
+				<svg viewBox="0 0 200 130" aria-hidden="true">
+					<g class="ld-chao" id="ld-chao"><line x1="0" y1="112" x2="200" y2="112" /></g>
+					<g id="ld-corpo">
+						<polygon id="ld-aba" points="" fill="#c99a1e" />
+						<polygon id="ld-shape" points="" fill="#F2C230" />
+						<polygon id="ld-frente" points="" fill="#FFD54A" opacity="0" />
+						<g id="ld-rodas">
+							<rect x="48" y="72" width="14" height="6" fill="#9b958a" />
+							<rect x="138" y="72" width="14" height="6" fill="#9b958a" />
+							<g class="ld-roda"><circle cx="55" cy="86" r="9" fill="#e9e3d3" /><circle cx="55" cy="86" r="3" fill="#3a3a3a" /><rect x="54" y="77" width="2" height="5" fill="#3a3a3a" /></g>
+							<g class="ld-roda"><circle cx="145" cy="86" r="9" fill="#e9e3d3" /><circle cx="145" cy="86" r="3" fill="#3a3a3a" /><rect x="144" y="77" width="2" height="5" fill="#3a3a3a" /></g>
+						</g>
+					</g>
+				</svg>
+				<div class="ld-num" id="ld-num">0%</div>
+				<div class="ld-bar"><i id="ld-bar"></i></div>
+				<div class="ld-txt" id="ld-txt">Carregando o rolê</div>
+			</div>
 			<div id="status-notice"></div>
 		</div>
 
@@ -131,7 +164,8 @@ const engine = new Engine(GODOT_CONFIG);
 			return;
 		}
 		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusProgress.style.display = 'none';
+		el('ld').style.display = mode === 'progress' ? 'flex' : 'none';
 		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
 		statusMode = mode;
 	}
@@ -159,6 +193,37 @@ const engine = new Engine(GODOT_CONFIG);
 		setStatusMode('notice');
 		initializing = false;
 	}
+
+
+	/* animação de carregamento: o skate rola e, conforme carrega, vira uma pasta */
+	const SKATE = [[20,50],[40,64],[160,64],[180,50],[184,54],[164,72],[36,72],[16,54]];
+	const PASTA = [[30,26],[82,26],[94,40],[170,40],[170,70],[170,104],[30,104],[30,64]];
+	const ABA_S = [[40,64],[40,64],[60,64],[60,64]], ABA_P = [[30,26],[82,26],[94,40],[30,40]];
+	const FRENTE = [[24,56],[176,56],[170,104],[30,104]];
+	const el = (id) => document.getElementById(id);
+	const lerp = (a, b, t) => a.map((p, i) => [p[0] + (b[i][0] - p[0]) * t, p[1] + (b[i][1] - p[1]) * t]);
+	const pts = (arr) => arr.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+	const ease = (t) => t * t * (3 - 2 * t);
+	let alvo = 0, atual = 0, pulo = 0;
+	function desenha(ts) {
+		atual += (alvo - atual) * 0.08;
+		if (alvo - atual < 0.05) atual = alvo;
+		const p = atual / 100;
+		const m = ease(Math.min(1, Math.max(0, (p - 0.2) / 0.75)));      // a transformação acontece de 20% a 95%
+		const quica = (1 - m) * Math.abs(Math.sin(ts / 260)) * 4;          // o skate quica enquanto rola
+		el('ld-shape').setAttribute('points', pts(lerp(SKATE, PASTA, m)));
+		el('ld-aba').setAttribute('points', pts(lerp(ABA_S, ABA_P, m)));
+		el('ld-frente').setAttribute('points', pts(FRENTE));
+		el('ld-frente').setAttribute('opacity', Math.max(0, (m - 0.7) / 0.3).toFixed(2));
+		el('ld-rodas').style.opacity = Math.max(0, 1 - m * 1.6).toFixed(2);
+		el('ld-chao').style.opacity = Math.max(0, 1 - m * 1.4).toFixed(2);
+		el('ld-corpo').setAttribute('transform', 'translate(0,' + (-quica).toFixed(1) + ')');
+		el('ld-num').textContent = Math.round(atual) + '%';
+		el('ld-bar').style.transform = 'scaleX(' + p.toFixed(3) + ')';
+		if (initializing) requestAnimationFrame(desenha);
+	}
+	requestAnimationFrame(desenha);
+	function setCarregado(v, txt) { alvo = Math.max(alvo, Math.min(100, v)); if (txt) el('ld-txt').textContent = txt; }
 
 	const missing = Engine.getMissingFeatures({
 		threads: GODOT_THREADS_ENABLED,
@@ -200,15 +265,13 @@ const engine = new Engine(GODOT_CONFIG);
 		engine.startGame({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
+					// baixar vai até 95%; os últimos 5% são o jogo abrindo
+					setCarregado((current / total) * 95, current >= total ? 'Abrindo a pasta' : 'Carregando o rolê');
 				}
 			},
 		}).then(() => {
-			setStatusMode('hidden');
+			setCarregado(100, 'Partiu!');
+			setTimeout(() => setStatusMode('hidden'), 350);
 		}, displayFailureNotice);
 	}
 }());
