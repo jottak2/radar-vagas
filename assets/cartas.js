@@ -24,17 +24,12 @@
       var x = ad === 0 ? 0 : sn * (m.perto + (ad - 1) * m.passo);
       var rot = ad === 0 ? 0 : -sn * (22 + (ad - 1) * 5);
       var z = -ad * 110 - (ad ? 60 : 0), s = ad === 0 ? 1 : .9 - Math.min(ad - 1, 3) * .04;
-      c.style.transform = "translate3d(" + x.toFixed(1) + "px,0," + z + "px) rotateY(" + rot + "deg) scale(" + s.toFixed(3) + ")";
+      c.style.transform = ad === 0 ? "none" : "translate3d(" + x.toFixed(1) + "px,0," + z + "px) rotateY(" + rot + "deg) scale(" + s.toFixed(3) + ")";
       c.style.zIndex = 100 - ad;
     });
     var v = (window.__listaVagas || [])[atual];
-    $("c-titulo").textContent = v ? v.vaga : "—";
     $("c-pos").textContent = cartas.length ? String(atual + 1).padStart(2, "0") + " / " + String(cartas.length).padStart(2, "0") + (v ? " · " + v.empresa : "") : "";
-    $("c-mini").src = "assets/samurai/fig/" + (atual % 8 + 1) + ".webp";
     $("c-ant").disabled = atual <= 0; $("c-prox").disabled = atual >= cartas.length - 1;
-    var pontos = $("c-pontos"), n = cartas.length, ini = Math.max(0, Math.min(atual - 3, n - 7)), html = "";
-    for (var k = ini; k < Math.min(n, ini + 7); k++) html += '<i class="' + (k === atual ? "on" : "") + '"></i>';
-    pontos.innerHTML = html;
   }
   function vai(i) { atual = Math.max(0, Math.min(cartas.length - 1, i)); posiciona(); }
   window.cartasAtualiza = function () {
@@ -69,7 +64,6 @@
     if (!reduz) palco.addEventListener("pointermove", function (e) {
       if (e.pointerType !== "mouse") return;
       var r = palco.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
-      palco.style.setProperty("--ry", (px * 7).toFixed(2) + "deg"); palco.style.setProperty("--rx", (-py * 5).toFixed(2) + "deg");
       palco.style.setProperty("--fx", (-px * 18).toFixed(1) + "px"); palco.style.setProperty("--fy", (-py * 12).toFixed(1) + "px");
     });
     palco.addEventListener("pointerleave", function () { ["--ry", "--rx", "--fx", "--fy"].forEach(function (k) { palco.style.removeProperty(k); }); });

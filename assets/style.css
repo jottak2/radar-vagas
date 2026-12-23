@@ -896,3 +896,25 @@ html, body { overflow-x: clip; }
 .carta-fig img { object-fit: cover; object-position: 50% 60%; }
 .cartas-ctrl { margin-top: calc(-13vh + 12px); position: relative; z-index: 150; }
 @media (max-width: 700px) { .baralho .card.carta { --ch: min(780px, 70vh); } .cartas-ctrl { margin-top: calc(-15vh + 10px); } }
+
+/* cartela de informação sólida, como na primeira versão (sem vidro) */
+.baralho { transform: none; }
+.baralho .card.carta { background: #1a1615; border: 1px solid rgba(255,255,255,.12); backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: 0 50px 90px -40px rgba(0,0,0,.95); }
+.baralho .card.carta.centro { background: #1a1615; border-color: rgba(255,255,255,.18);
+  box-shadow: 0 60px 120px -40px rgba(0,0,0,.95), 0 0 70px -12px rgba(227,33,28,.4); }
+.carta.vem .carta-info { opacity: 1; }
+.baralho .card.carta.vem { filter: brightness(.5); }
+.carta .obs { color: var(--muted); }
+/* setas grandes nas laterais da tela, traço vermelho */
+.c-seta-g { position: absolute; top: 50%; z-index: 160; width: clamp(54px, 6vw, 92px); height: clamp(90px, 11vw, 150px); transform: translateY(-50%);
+  background: none; border: 0; padding: 0; cursor: pointer; color: var(--magenta); transition: transform .25s, opacity .25s, filter .25s; }
+.c-seta-g svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(255,45,30,.9)) drop-shadow(0 0 18px rgba(255,30,20,.5)); }
+.c-ant { left: clamp(10px, 3vw, 60px); }
+.c-prox { right: clamp(10px, 3vw, 60px); }
+.c-ant:hover:not(:disabled) { transform: translateY(-50%) translateX(-6px); }
+.c-prox:hover:not(:disabled) { transform: translateY(-50%) translateX(6px); }
+.c-seta-g:disabled { opacity: .18; cursor: default; filter: grayscale(1); }
+.c-pos { position: absolute; left: 0; right: 0; bottom: 3vh; margin: 0; text-align: center; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #8f827e; }
+@media (max-width: 700px) { .c-seta-g { width: 40px; height: 70px; } .c-ant { left: 4px; } .c-prox { right: 4px; } }
