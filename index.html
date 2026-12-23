@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=48">
+  <link rel="stylesheet" href="assets/style.css?v=49">
 </head>
 <body>
   <a class="pular" href="#vagas">Pular para as vagas</a>
@@ -55,10 +55,11 @@
 
   <main id="topo">
 
-    <!-- HERO: o samurai banana entra com a rolagem, faz o kata, cruza as espadas e fica respirando em loop -->
-    <section class="hero samurai" id="hero">
+    <!-- HERO: o samurai banana sentado no trono, em loop -->
+    <section class="hero samurai trono" id="hero">
      <div class="hero-sticky poster">
-      <canvas class="sam-tela" id="sam-tela" aria-hidden="true"></canvas>
+      <video class="sam-video" id="sam-video" muted loop playsinline preload="auto" aria-hidden="true"
+             poster="assets/samurai/trono/poster.webp"></video>
       <div class="sam-sombra" aria-hidden="true"></div>
       <h1 class="sr-only" id="wordmark">Vagas para criativos em São Paulo e remoto: Diretor de Arte Jr e Designer Gráfico</h1>
 
@@ -164,7 +165,7 @@
   <script src="data/vagas.js?v=33"></script>
   <script src="assets/cartas.js?v=3"></script>
   <script src="assets/app.js?v=42"></script>
-  <script src="assets/samurai.js?v=2" defer></script>
+  <script src="assets/trono.js?v=1" defer></script>
   <script src="assets/parallax.js?v=1" defer></script>
   <script src="assets/controle.js?v=3" defer></script>
 </body>

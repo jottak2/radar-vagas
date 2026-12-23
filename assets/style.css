@@ -650,6 +650,14 @@ a.vcard:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 @media (max-width: 760px) { .jogo { grid-template-columns: 1fr; } }
 
 /* ===== capa do samurai banana (vídeo controlado pela rolagem) ===== */
+/* capa nova: o samurai no trono em loop, numa tela só */
+.hero.samurai.trono { height: 100vh; height: 100svh; min-height: 560px; }
+.trono .hero-sticky { position: relative; height: 100%; }
+.sam-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; z-index: 0; background: #120405 url("samurai/trono/poster.webp") center 42% / cover no-repeat; }
+.samurai.trono .sam-sombra { opacity: 1; }
+.samurai.trono .hero-base { opacity: 1; transform: none; pointer-events: auto; animation: trono-sobe .9s .3s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes trono-sobe { from { opacity: 0; transform: translateY(30px); } }
+@media (prefers-reduced-motion: reduce) { .samurai.trono .hero-base { animation: none; } }
 .hero.samurai { height: 320vh; }
 .samurai .hero-sticky { background: #120405; }
 .sam-tela { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
