@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=37">
+  <link rel="stylesheet" href="assets/style.css?v=38">
 </head>
 <body>
   <a class="pular" href="#vagas">Pular para as vagas</a>
@@ -58,24 +58,12 @@
 
   <main id="topo">
 
-    <!-- HERO (pôster editorial: foto escura, "criativos" em spray, "VAGAS" vermelho gigante atrás do jogador) -->
-    <section class="hero" id="hero">
+    <!-- HERO: o samurai banana entra com a rolagem, faz o kata, cruza as espadas e fica respirando em loop -->
+    <section class="hero samurai" id="hero">
      <div class="hero-sticky poster">
-      <svg class="sr-only" aria-hidden="true" focusable="false"><filter id="spray" x="-20%" y="-60%" width="140%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg>
-
-      <div class="capa-fundo" id="capa-fundo" aria-hidden="true"><img src="assets/capa-fundo.webp" alt="" width="1376" height="768" fetchpriority="high"></div>
-      <p class="poster-vermelho" aria-hidden="true">Vagas</p>
-      <div class="hero-photo capa-jogador" id="hero-photo" aria-hidden="true"><img src="assets/capa-jogador.webp" alt="" width="1376" height="768" fetchpriority="high"></div>
-
-      <p class="poster-tag topo">Est. 2017 · Design</p>
-      <p class="poster-cred topo">Radar de vagas<br>feito por Jottak2</p>
-
-      <div class="poster-titulo">
-        <p class="poster-aspas">“Vagas” para</p>
-        <h1 class="poster-spray" id="wordmark"><span class="sr-only">Vagas para criativos em São Paulo e remoto: Diretor de Arte Jr e Designer Gráfico</span><span aria-hidden="true">criativos</span></h1>
-      </div>
-
-      <p class="poster-texto">Se você é criativo<br>e tá em São Paulo<br>ou quer remoto,<br>essa lista<br>é pra você</p>
+      <canvas class="sam-tela" id="sam-tela" aria-hidden="true"></canvas>
+      <div class="sam-sombra" aria-hidden="true"></div>
+      <h1 class="sr-only" id="wordmark">Vagas para criativos em São Paulo e remoto: Diretor de Arte Jr e Designer Gráfico</h1>
 
       <div class="hero-inner hero-base">
         <div class="base-esq">
@@ -209,6 +197,6 @@
   <noscript><p class="noscript">Ative o JavaScript para ver as vagas, ou <a href="https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo">abra a planilha</a>.</p></noscript>
   <script src="data/vagas.js?v=33"></script>
   <script src="assets/app.js?v=36"></script>
-  <script src="assets/capa.js?v=33" defer></script>
+  <script src="assets/samurai.js?v=1" defer></script>
 </body>
 </html>

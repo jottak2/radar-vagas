@@ -648,3 +648,14 @@ a.vcard:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .jogo h2 { font-family: var(--spray); font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 5vw, 60px); line-height: .95; margin: 6px 0 14px; }
 .jogo-txt p:not(.kicker) { color: var(--muted); max-width: 46ch; margin: 0 0 24px; }
 @media (max-width: 760px) { .jogo { grid-template-columns: 1fr; } }
+
+/* ===== capa do samurai banana (vídeo controlado pela rolagem) ===== */
+.hero.samurai { height: 320vh; }
+.samurai .hero-sticky { background: #120405; }
+.sam-tela { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.sam-sombra { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(8, 3, 3, .82) 0%, rgba(8, 3, 3, .35) 26%, transparent 46%),
+              radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(0, 0, 0, .45) 100%);
+  opacity: 0; transition: opacity .2s linear; }
+.samurai .hero-base { opacity: 0; transform: translateY(30px); pointer-events: none; }
+.samurai .hero-base.vis { pointer-events: auto; }
