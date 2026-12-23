@@ -331,3 +331,28 @@
     document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
   }
 })();
+
+/* ---------- menu: fundo ao rolar, link ativo pela seção e menu do celular ---------- */
+(function () {
+  var nav = document.getElementById("nav"), bt = document.getElementById("nav-menu");
+  if (!nav) return;
+  var links = [].slice.call(document.querySelectorAll("#nav-links a[href^='#']"));
+  function rolou() {
+    nav.classList.toggle("solta", scrollY > 40);
+    var ativo = null;
+    links.forEach(function (a) {
+      var s = document.querySelector(a.getAttribute("href"));
+      if (s && s.getBoundingClientRect().top < innerHeight * .45) ativo = a;
+    });
+    links.forEach(function (a) { var on = a === ativo; a.classList.toggle("ativo", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  }
+  addEventListener("scroll", rolou, { passive: true }); rolou();
+  function fecha() { nav.classList.remove("aberto"); bt.setAttribute("aria-expanded", "false"); bt.textContent = "Menu"; document.body.style.overflow = ""; }
+  bt.addEventListener("click", function () {
+    var abre = !nav.classList.contains("aberto");
+    if (!abre) return fecha();
+    nav.classList.add("aberto"); bt.setAttribute("aria-expanded", "true"); bt.textContent = "Fechar"; document.body.style.overflow = "hidden";
+  });
+  document.getElementById("nav-links").addEventListener("click", function (e) { if (e.target.closest("a")) fecha(); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("aberto")) fecha(); });
+})();
