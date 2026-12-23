@@ -9,7 +9,8 @@
   var N = 192, INI = 10, FIM_ROLAGEM = 150, P_KATA = 0.62;   // até 62% da capa: rolagem conduz o vídeo
   var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var retrato = innerWidth / innerHeight < 0.9;
-  var pasta = "assets/samurai/" + (retrato ? "p" : "g") + "/";
+  var telaGrande = innerWidth * Math.min(window.devicePixelRatio || 1, 2) > 2100;   // monitor grande: quadros em 2560
+  var pasta = "assets/samurai/" + (retrato ? "p" : (telaGrande ? "h" : "g")) + "/";
   var imgs = new Array(N), dpr = 1, W = 0, H = 0;
 
   function carrega(i) {
