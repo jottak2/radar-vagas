@@ -16,10 +16,10 @@
 /* VOICE: rua, fim de tarde, gíria de pista; curto e direto.
    IDEA: um rolê de fim de tarde, com a calçada de São Paulo dentro da caixa.
    PICTURE: o jogo em 3D de verdade (Godot): rua, muro pixado, trem, favela e céu de fim de tarde é a peça principal.
-   COLOUR and TYPE: noite quente fixa nos dois temas; amarelo como acento e cinza (antes era vermelho). Mesma tipografia do Radar de vagas: Sedgwick (spray) nos títulos e botões, Anton nos rótulos e no placar, Clash Grotesk no texto.
+   COLOUR and TYPE: noite quente fixa nos dois temas; vermelho do shape e da mochila como acento. Mesma tipografia do Radar de vagas: Sedgwick (spray) nos títulos e botões, Anton nos rótulos e no placar, Clash Grotesk no texto.
    LAYOUT: título modesto, jogo largo logo abaixo, controles grandes embaixo, recordes no fim. */
 @font-face{font-family:"Sedgwick Ave Display";src:url(../assets/sedgwick-ave-display.woff2) format("woff2");font-display:swap}
-:root{--spray:"Sedgwick Ave Display","Permanent Marker",cursive;--cond:"Anton","Bebas Neue",Impact,"Arial Narrow",sans-serif;--font:"Clash Grotesk",ui-sans-serif,system-ui,sans-serif;color-scheme:dark;--bg:#0e0a09;--ink:#f3ece4;--mut:#9b8d84;--line:#3a2e2a;--red:#F2C230;--red2:#FFD54A;--card:#171110}
+:root{--spray:"Sedgwick Ave Display","Permanent Marker",cursive;--cond:"Anton","Bebas Neue",Impact,"Arial Narrow",sans-serif;--font:"Clash Grotesk",ui-sans-serif,system-ui,sans-serif;color-scheme:dark;--bg:#0e0a09;--ink:#f3ece4;--mut:#9b8d84;--line:#3a2e2a;--red:#e3211c;--red2:#ff4a3d;--card:#171110}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip}
@@ -54,7 +54,7 @@ h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
 </div>
 <style>
 .lk{display:inline-flex;align-items:center;font:16px var(--spray)!important}
-.game{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#120c0c;box-shadow:0 30px 60px -30px rgba(242,194,48,.28);aspect-ratio:16/9}
+.game{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#120c0c;box-shadow:0 30px 60px -30px rgba(227,33,28,.35);aspect-ratio:16/9}
 .game iframe{display:block;width:100%;height:100%;border:0}
 .capa{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#120c0c url(img/capa3d.webp?v=21) center/cover;cursor:pointer}
 .capa div{background:rgba(14,10,9,.62);padding:18px 26px;border-radius:8px}
@@ -90,37 +90,10 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 @media(max-width:600px){.rec,.trilha{grid-template-columns:minmax(0,1fr)}#cd,.yt{justify-self:center}}
 </style>
 <style>
-/* Trilha do rolê: caixinha em pixel art (cinza com amarelo) */
+/* Trilha do rolê: caixinha em pixel art (vermelha) */
 .player{margin-top:36px;border-top:1px solid var(--line);padding-top:24px}
 .player h2{font:400 34px/1 var(--spray);text-transform:uppercase;margin:0 0 14px}
 .px{--p:4px;clip-path:polygon(0 calc(var(--p)*3),var(--p) calc(var(--p)*3),var(--p) var(--p),calc(var(--p)*3) var(--p),calc(var(--p)*3) 0,calc(100% - var(--p)*3) 0,calc(100% - var(--p)*3) var(--p),calc(100% - var(--p)) var(--p),calc(100% - var(--p)) calc(var(--p)*3),100% calc(var(--p)*3),100% calc(100% - var(--p)*3),calc(100% - var(--p)) calc(100% - var(--p)*3),calc(100% - var(--p)) calc(100% - var(--p)),calc(100% - var(--p)*3) calc(100% - var(--p)),calc(100% - var(--p)*3) 100%,calc(var(--p)*3) 100%,calc(var(--p)*3) calc(100% - var(--p)),var(--p) calc(100% - var(--p)),var(--p) calc(100% - var(--p)*3),0 calc(100% - var(--p)*3))}
-<<<<<<< HEAD
-.pxcard{max-width:600px;background:#3a3a3a;padding:8px;filter:drop-shadow(0 10px 28px rgba(242,194,48,.28))}
-.pxin{background:#161112;padding:12px;display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px}
-.pxtopo{grid-column:1/-1;background:#0b0809;padding:10px 12px;position:relative;overflow:hidden}
-.pxtopo b{display:block;font:400 15px/1.2 "Press Start 2P",monospace;color:#FFD54A;letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:clip;text-shadow:0 0 6px rgba(255,213,74,.5)}
-.pxtopo::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 45%,#0b0809 60%) 0 0/3px 3px;pointer-events:none}
-.pxvinil{background:#0b0809;display:grid;place-items:center;padding:6px}
-.pxvinil canvas{width:156px;height:156px;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
-.pxpainel{background:#3d3d3d;padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-width:0;color:#fff}
-.pxfaixa{display:flex;gap:12px;align-items:center;min-width:0}
-.pxfaixa canvas{width:52px;height:52px;image-rendering:pixelated;flex:none;background:#262626}
-.pxfaixa h3{margin:0;font:400 16px/1.3 "Press Start 2P",monospace;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pxfaixa span{display:block;font:400 22px/1 "VT323",monospace;color:#e9e3d3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pxbarra{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;background:#262626;padding:4px}
-.pxbarra i{height:12px;background:#555}
-.pxbarra i.on{background:#FFD54A}
-.pxbase{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.pxtempo{font:400 52px/.8 "VT323",monospace;letter-spacing:.02em}
-.pxtempo small{display:block;font-size:20px;color:#e9e3d3;margin-top:4px}
-.pxbt{margin-left:auto;display:flex;gap:8px}
-.pxbt button{width:40px;height:40px;background:#262626;color:#fff;border:0;cursor:pointer;font:400 14px "Press Start 2P",monospace;display:grid;place-items:center;padding:0}
-.pxbt button:hover{background:#111}
-.pxbt button.on{background:#FFD54A;color:#1a1a1a}
-.pxbt canvas{width:20px;height:20px;image-rendering:pixelated}
-.pxestado{font:400 20px/1 "VT323",monospace;color:#e9e3d3;margin:-2px 0 0}
-.sp{margin-top:12px;overflow:hidden;min-height:80px;background:#0b0809}
-=======
 .pxcard{max-width:460px;background:#3a3a3a;padding:6px;filter:drop-shadow(0 8px 22px rgba(217,177,59,.22))}
 .pxin{background:#1c1c1c;padding:9px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:9px}
 .pxtopo{grid-column:1/-1;background:#111;padding:7px 10px;position:relative;overflow:hidden}
@@ -148,7 +121,6 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 .sp{margin-top:8px;overflow:hidden;min-height:80px;background:#111;outline:0 solid #e8c55a;transition:outline-width .2s}
 .sp.chama{animation:chama 1s steps(2) infinite}
 @keyframes chama{50%{outline-width:4px}}
->>>>>>> a741f24ef4dd76a94fcce2973bffaa23140d75e8
 .sp iframe{display:block;width:100%;border:0}
 .plist{display:flex;justify-content:flex-end;margin-top:10px;max-width:460px}
 .plist a{display:inline-flex;align-items:center;gap:8px;background:#2b2b2b;color:#fff;padding:10px 16px;font:400 11px "Press Start 2P",monospace;text-decoration:none;letter-spacing:.04em}
@@ -186,10 +158,6 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 document.getElementById('capa').addEventListener('click',()=>{const f=document.createElement('iframe');f.id='jogo';f.src='jogo/index.html';f.title='Jogo Skate na rua 3D';f.allow='autoplay; fullscreen';
   const g=document.getElementById('game');g.innerHTML='';g.appendChild(f);setTimeout(()=>f.focus(),50);window.dispatchEvent(new Event('jogo'))});
 </script>
-<<<<<<< HEAD
-<script src="musica.js?v=amarelo"></script>
-=======
 <script src="musica.js?v=9"></script>
->>>>>>> a741f24ef4dd76a94fcce2973bffaa23140d75e8
 </body>
 </html>
