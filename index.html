@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=46">
+  <link rel="stylesheet" href="assets/style.css?v=47">
 </head>
 <body>
   <a class="pular" href="#vagas">Pular para as vagas</a>
@@ -141,16 +141,18 @@
       </div>
     </section>
 
-    <!-- JOGO -->
-    <section class="jogo ed" id="jogo">
-      <a class="jogo-tela" href="skate/" aria-label="Jogar Skate na rua" data-desliza="esquerda">
-        <img data-par=".14" data-zoom="1.16" src="skate/img/capa3d.webp?v=21" width="480" height="270" alt="Skatista de moletom preto e fones vermelhos andando de skate numa rua de São Paulo, ao pôr do sol" loading="lazy">
-      </a>
-      <div class="jogo-txt" data-desliza="direita">
-        <p class="kicker light">Pausa entre uma candidatura e outra</p>
-        <h2>Skate na rua</h2>
-        <p>Um rolê de fim de tarde por São Paulo: pule cones, tambores, sacos de lixo e cavaletes, e abaixe dos pombos. Quanto mais longe, mais rápido.</p>
-        <a class="btn btn-grad" href="skate/">Jogar <span aria-hidden="true">→</span></a>
+    <!-- JOGO: o controle chega desmontado, se monta com a rolagem e, montado, abre o jogo -->
+    <section class="jogo-ctrl" id="jogo">
+      <div class="jc-palco">
+        <div class="jc-txt">
+          <p class="ed-kicker">Pausa entre uma candidatura e outra</p>
+          <h2 class="jc-titulo">Skate na rua</h2>
+          <p class="jc-sub">Role para montar o controle. Montado, é só clicar nele para jogar.</p>
+        </div>
+        <canvas class="jc-tela" id="jc-tela" role="img" aria-label="Controle dourado se montando peça por peça"></canvas>
+        <a class="jc-alvo" id="jc-alvo" href="skate/" aria-label="Jogar Skate na rua" tabindex="-1"></a>
+        <p class="jc-dica" id="jc-dica"><span>Clique no controle para jogar</span></p>
+        <a class="jc-link" href="skate/">Jogar Skate na rua <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -174,5 +176,6 @@
   <script src="assets/app.js?v=41"></script>
   <script src="assets/samurai.js?v=1" defer></script>
   <script src="assets/parallax.js?v=1" defer></script>
+  <script src="assets/controle.js?v=2" defer></script>
 </body>
 </html>
