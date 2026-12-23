@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=39">
+  <link rel="stylesheet" href="assets/style.css?v=41">
 </head>
 <body>
   <a class="pular" href="#vagas">Pular para as vagas</a>
@@ -96,20 +96,17 @@
       </div>
     </section>
 
-    <!-- VAGAS: cardápio editorial (painel claro com a lista + foto do samurai ao lado) -->
-    <section class="ed ed-vagas" id="vagas">
-      <div class="ed-quadro">
-        <div class="ed-painel">
-          <header class="ed-cab">
-            <p class="ed-kicker">Radar de vagas · São Paulo e remoto</p>
-            <h2 class="ed-titulo">Vagas</h2>
-            <p class="ed-sub">Filtre, abra e candidate-se. A lista é atualizada todo dia de manhã.</p>
-            <label class="search ed-busca">
-              <span class="sr-only">Buscar vaga ou empresa</span>
-              <input type="search" id="busca" placeholder="Buscar vaga ou empresa" autocomplete="off">
-            </label>
-          </header>
-      <div class="filters ed-filtros" role="group" aria-label="Filtros">
+    <!-- VAGAS: cartelas em 3D (a do meio tem a vaga; as que passam viram figurinhas do samurai) -->
+    <section class="ed cartas-sec" id="vagas">
+      <header class="cartas-cab">
+        <p class="ed-kicker" data-par="-.08">Radar de vagas · São Paulo e remoto</p>
+        <h2 class="cartas-titulo" data-par="-.16">Vagas</h2>
+        <p class="cartas-sub">Passe as cartelas para os lados. Cada vaga que passa vira figurinha.</p>
+        <label class="search cartas-busca">
+          <span class="sr-only">Buscar vaga ou empresa</span>
+          <input type="search" id="busca" placeholder="Buscar vaga ou empresa" autocomplete="off">
+        </label>
+      <div class="filters ed-filtros cartas-filtros" role="group" aria-label="Filtros">
         <button class="filter is-on" data-f="todas">Todas</button>
         <button class="filter" data-f="agencias">Agências</button>
         <button class="filter" data-f="empresas">Empresas</button>
@@ -124,38 +121,39 @@
         <button class="filter" data-f="pendentes">A candidatar</button>
         <button class="filter" data-f="candidatei">Já me candidatei</button>
       </div>
-          <p class="count" id="count" aria-live="polite"></p>
-          <div class="ed-lista" id="grid"></div>
-        </div>
-        <aside class="ed-foto" aria-hidden="true">
-          <div class="ed-foto-fixa">
-            <img src="assets/samurai/retrato.webp" width="600" height="720" alt="" loading="lazy">
-            <p class="ed-legenda"><span>Nº 01</span><span>Samurai banana · guardião do radar</span></p>
-          </div>
-        </aside>
+      </header>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="palco-cartas" id="palco-cartas">
+        <div class="baralho" id="grid" aria-roledescription="carrossel" aria-label="Vagas"></div>
       </div>
+      <div class="cartas-ctrl">
+        <button class="c-seta" id="c-ant" aria-label="Vaga anterior">‹</button>
+        <div class="c-meio"><img id="c-mini" src="assets/samurai/fig/4.webp" alt="" width="44" height="44"><div><b id="c-titulo">—</b><span id="c-pos">—</span></div></div>
+        <button class="c-seta" id="c-prox" aria-label="Próxima vaga">›</button>
+      </div>
+      <div class="c-pontos" id="c-pontos" aria-hidden="true"></div>
     </section>
 
     <!-- COMO FUNCIONA -->
     <section class="como ed" id="como">
       <div class="como-inner">
         <p class="kicker light">Como o radar funciona</p>
-        <h2>Todo dia a busca roda sozinha.</h2>
+        <h2 data-par="-.18">Todo dia a busca roda sozinha.</h2>
         <div class="steps">
-          <div class="step"><span class="step-n">.01</span><h3>Busca</h3><p>Vagas do LinkedIn, Catho, Indeed e Trampos, mais as publicações do LinkedIn, das últimas 24 horas.</p></div>
-          <div class="step"><span class="step-n">.02</span><h3>Filtra</h3><p>Diretor de Arte Jr, Designer pleno e sênior e Assistente de Arte (inclusive em estúdio de fotografia). SP em qualquer modalidade, fora de SP só remoto.</p></div>
-          <div class="step"><span class="step-n">.03</span><h3>Organiza</h3><p>As novas entram na planilha com aderência, observações e status.</p></div>
-          <div class="step"><span class="step-n">.04</span><h3>Publica</h3><p>Esta página é atualizada sozinha, com as novas marcadas.</p></div>
+          <div class="step" data-desliza="baixo" data-atraso="0"><span class="step-n">.01</span><h3>Busca</h3><p>Vagas do LinkedIn, Catho, Indeed e Trampos, mais as publicações do LinkedIn, das últimas 24 horas.</p></div>
+          <div class="step" data-desliza="baixo" data-atraso=".08"><span class="step-n">.02</span><h3>Filtra</h3><p>Diretor de Arte Jr, Designer pleno e sênior e Assistente de Arte (inclusive em estúdio de fotografia). SP em qualquer modalidade, fora de SP só remoto.</p></div>
+          <div class="step" data-desliza="baixo" data-atraso=".16"><span class="step-n">.03</span><h3>Organiza</h3><p>As novas entram na planilha com aderência, observações e status.</p></div>
+          <div class="step" data-desliza="baixo" data-atraso=".24"><span class="step-n">.04</span><h3>Publica</h3><p>Esta página é atualizada sozinha, com as novas marcadas.</p></div>
         </div>
       </div>
     </section>
 
     <!-- JOGO -->
     <section class="jogo ed" id="jogo">
-      <a class="jogo-tela" href="skate/" aria-label="Jogar Skate na rua">
-        <img src="skate/img/capa3d.webp?v=21" width="480" height="270" alt="Skatista de moletom preto e fones vermelhos andando de skate numa rua de São Paulo, ao pôr do sol" loading="lazy">
+      <a class="jogo-tela" href="skate/" aria-label="Jogar Skate na rua" data-desliza="esquerda">
+        <img data-par=".14" data-zoom="1.16" src="skate/img/capa3d.webp?v=21" width="480" height="270" alt="Skatista de moletom preto e fones vermelhos andando de skate numa rua de São Paulo, ao pôr do sol" loading="lazy">
       </a>
-      <div class="jogo-txt">
+      <div class="jogo-txt" data-desliza="direita">
         <p class="kicker light">Pausa entre uma candidatura e outra</p>
         <h2>Skate na rua</h2>
         <p>Um rolê de fim de tarde por São Paulo: pule cones, tambores, sacos de lixo e cavaletes, e abaixe dos pombos. Quanto mais longe, mais rápido.</p>
@@ -164,7 +162,7 @@
     </section>
 
     <!-- CTA FINAL -->
-    <section class="final ed">
+    <section class="final ed" data-desliza="direita">
       <h2>A planilha completa, com status e anotações.</h2>
       <p>Marque o que já se candidatou, as entrevistas e os retornos. A página lê o que estiver lá na próxima atualização.</p>
       <a class="btn btn-dark" id="cta-planilha-2" href="#" target="_blank" rel="noopener">Abrir planilha <span aria-hidden="true">↗</span></a>
@@ -179,7 +177,9 @@
 
   <noscript><p class="noscript">Ative o JavaScript para ver as vagas, ou <a href="https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo">abra a planilha</a>.</p></noscript>
   <script src="data/vagas.js?v=33"></script>
-  <script src="assets/app.js?v=37"></script>
+  <script src="assets/cartas.js?v=1"></script>
+  <script src="assets/app.js?v=38"></script>
   <script src="assets/samurai.js?v=1" defer></script>
+  <script src="assets/parallax.js?v=1" defer></script>
 </body>
 </html>

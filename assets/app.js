@@ -132,24 +132,28 @@
     var classe = v.aderencia === "Alta" ? "alta" : v.aderencia === "Baixa" ? "baixa" : "media";
     var feito = FEITO.indexOf(v.status) > -1 && v.status !== "Salva";
     var marcou = candidatei(v);
-    var meta = [esc(v.empresa), esc(v.local), v.tipo ? esc(v.tipo) : "", v.publicada ? ddmm(v.publicada) : ""].filter(Boolean).join(" · ");
-    return '<article class="card linha' + (marcou ? " is-candidatei" : "") + '">' +
-      '<div class="l-topo"><span class="l-n">.' + String(i + 1).padStart(2, "0") + "</span>" +
-        "<h3>" + esc(v.vaga) + "</h3>" + '<i class="l-pontos" aria-hidden="true"></i>' +
-        (url ? '<a class="l-abrir" href="' + esc(url) + '" target="_blank" rel="noopener">Abrir vaga ↗</a>' : '<span class="l-abrir off">Sem link</span>') +
-      "</div>" +
-      '<p class="l-meta">' + meta + "</p>" +
-      (v.obs ? '<p class="obs">' + esc(v.obs) + "</p>" : "") +
-      '<div class="l-rodape"><div class="tags">' +
+    return '<article class="card carta' + (marcou ? " is-candidatei" : "") + '" data-i="' + i + '">' +
+      '<div class="carta-info">' +
+      '<div class="card-top"><div class="tags">' +
         '<span class="tag ' + classe + '">' + esc(v.aderencia) + "</span>" +
         (isNova(v) ? '<span class="tag nova">Nova</span>' : "") +
         (isAgencia(v) ? '<span class="tag agencia">Agência ' + esc(v.agencia.toLowerCase()) + "</span>" : '<span class="tag emp">Empresa</span>') +
         (isSinapro(v) ? '<span class="tag sinapro" title="Agência associada ao Sinapro-SP, sediada em São Paulo">Sinapro-SP</span>' : "") +
       "</div>" +
-      '<span class="status' + (feito || marcou ? " feito" : "") + '">' + esc(marcou ? "Candidatei ✓" : v.status) + "</span>" +
-      '<label class="check"><input type="checkbox" data-id="' + esc(idDe(v)) + '"' + (marcou ? " checked" : "") +
+      '<span class="status' + (feito || marcou ? " feito" : "") + '">' + esc(marcou ? "Candidatei ✓" : v.status) + "</span></div>" +
+      '<span class="carta-n">' + String(i + 1).padStart(2, "0") + "</span>" +
+      "<h3>" + esc(v.vaga) + "</h3>" +
+      '<p class="empresa">' + esc(v.empresa) + "</p>" +
+      '<div class="meta"><span>' + esc(v.local) + "</span>" +
+        (v.tipo ? "<span>" + esc(v.tipo) + "</span>" : "") +
+        (v.publicada ? "<span>" + ddmm(v.publicada) + "</span>" : "") + "</div>" +
+      (v.obs ? '<p class="obs">' + esc(v.obs) + "</p>" : '<p class="obs"></p>') +
+      '<div class="card-acoes">' +
+        (url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">Abrir vaga ↗</a>' : "") +
+        '<label class="check"><input type="checkbox" data-id="' + esc(idDe(v)) + '"' + (marcou ? " checked" : "") +
         '><span class="caixa" aria-hidden="true"></span><span>Me candidatei</span></label>' +
-      "</div>" +
+      "</div></div>" +
+      '<div class="carta-fig" aria-hidden="true"><img src="assets/samurai/fig/' + (i % 4 + 1) + '.webp" alt="" loading="lazy"></div>' +
       "</article>";
   }
 
@@ -160,15 +164,9 @@
       return !t || (v.vaga + " " + v.empresa + " " + v.local + " " + v.obs).toLowerCase().indexOf(t) > -1;
     });
     $("count").textContent = lista.length + (lista.length === 1 ? " vaga" : " vagas");
-    // separa a lista em dois blocos: agências primeiro, depois empresas
-    var ag = lista.filter(isAgencia), emp = lista.filter(function (v) { return !isAgencia(v); });
-    var bloco = function (titulo, desc, itens) {
-      return itens.length ? '<div class="grupo-titulo"><h3>' + titulo + " <span>" + itens.length + "</span></h3><p>" + desc + "</p></div>" + itens.map(card).join("") : "";
-    };
-    $("grid").innerHTML = lista.length
-      ? bloco("Agências", "Agências de publicidade e comunicação: grande, média e pequena.", ag) +
-        bloco("Empresas", "Marcas, varejo, indústria e outras empresas com time interno de criação.", emp)
-      : '<p class="empty">Nenhuma vaga com esse filtro.</p>';
+    window.__listaVagas = lista;
+    $("grid").innerHTML = lista.length ? lista.map(card).join("") : '<p class="empty">Nenhuma vaga com esse filtro.</p>';
+    if (window.cartasAtualiza) window.cartasAtualiza();
   }
 
   document.querySelectorAll(".filter").forEach(function (b) {
