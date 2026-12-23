@@ -1,0 +1,209 @@
+00:00.016  color_management | Using OCIO=E:\PROGRAMAS_SISTEM\STEAM\steamapps\common\Blender\5.1\datafiles\colormanagement\config.ocio
+00:00.500  blend            | Read blend: "E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\capa_cavaleiro.blend"
+00:00.641  render           | Rendering animation (frames 1..112)
+00:00.641  render           | Rendering frame 1
+00:00.641  render           | Start rendering: Scene, ViewLayer
+00:00.641  render           | Engine: EEVEE
+00:03.360  render           | Fra: 1 | Rendering 1 / 48 samples
+Blender 5.1.2 (hash ec6e62d40fa9 built 2026-05-19 01:37:34)
+00:06.407  render           | Fra: 1 | Rendering 25 / 48 samples
+00:09.250  render           | Fra: 1 | Rendering 48 / 48 samples
+00:09.579  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0001.jpg'
+00:09.579  render           | Time: 00:08.93 (Saving: 00:00.29)
+00:09.579  render           | Rendering frame 2
+00:09.579  render           | Start rendering: Scene, ViewLayer
+00:09.579  render           | Engine: EEVEE
+00:09.860  render           | Fra: 2 | Rendering 1 / 48 samples
+00:13.125  render           | Fra: 2 | Rendering 25 / 48 samples
+00:16.141  render           | Fra: 2 | Rendering 48 / 48 samples
+00:16.344  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0002.jpg'
+00:16.344  render           | Time: 00:06.77 (Saving: 00:00.17)
+00:16.344  render           | Rendering frame 3
+00:16.344  render           | Start rendering: Scene, ViewLayer
+00:16.344  render           | Engine: EEVEE
+00:16.625  render           | Fra: 3 | Rendering 1 / 48 samples
+00:20.204  render           | Fra: 3 | Rendering 25 / 48 samples
+00:23.250  render           | Fra: 3 | Rendering 48 / 48 samples
+00:23.391  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0003.jpg'
+00:23.391  render           | Time: 00:07.04 (Saving: 00:00.10)
+00:23.391  render           | Rendering frame 4
+00:23.391  render           | Start rendering: Scene, ViewLayer
+00:23.391  render           | Engine: EEVEE
+00:23.641  render           | Fra: 4 | Rendering 1 / 48 samples
+00:26.829  render           | Fra: 4 | Rendering 25 / 48 samples
+00:29.860  render           | Fra: 4 | Rendering 48 / 48 samples
+00:30.000  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0004.jpg'
+00:30.000  render           | Time: 00:06.61 (Saving: 00:00.10)
+00:30.000  render           | Rendering frame 5
+00:30.000  render           | Start rendering: Scene, ViewLayer
+00:30.000  render           | Engine: EEVEE
+00:30.250  render           | Fra: 5 | Rendering 1 / 48 samples
+00:33.329  render           | Fra: 5 | Rendering 25 / 48 samples
+00:36.235  render           | Fra: 5 | Rendering 48 / 48 samples
+00:36.375  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0005.jpg'
+00:36.375  render           | Time: 00:06.37 (Saving: 00:00.10)
+00:36.375  render           | Rendering frame 6
+00:36.375  render           | Start rendering: Scene, ViewLayer
+00:36.375  render           | Engine: EEVEE
+00:36.625  render           | Fra: 6 | Rendering 1 / 48 samples
+00:39.719  render           | Fra: 6 | Rendering 25 / 48 samples
+00:42.625  render           | Fra: 6 | Rendering 48 / 48 samples
+00:42.766  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0006.jpg'
+00:42.766  render           | Time: 00:06.39 (Saving: 00:00.10)
+00:42.766  render           | Rendering frame 7
+00:42.766  render           | Start rendering: Scene, ViewLayer
+00:42.766  render           | Engine: EEVEE
+00:43.016  render           | Fra: 7 | Rendering 1 / 48 samples
+00:46.282  render           | Fra: 7 | Rendering 25 / 48 samples
+00:49.250  render           | Fra: 7 | Rendering 48 / 48 samples
+00:49.391  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0007.jpg'
+00:49.391  render           | Time: 00:06.62 (Saving: 00:00.09)
+00:49.391  render           | Rendering frame 8
+00:49.391  render           | Start rendering: Scene, ViewLayer
+00:49.391  render           | Engine: EEVEE
+00:49.641  render           | Fra: 8 | Rendering 1 / 48 samples
+00:52.829  render           | Fra: 8 | Rendering 25 / 48 samples
+00:55.657  render           | Fra: 8 | Rendering 48 / 48 samples
+00:55.797  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0008.jpg'
+00:55.797  render           | Time: 00:06.40 (Saving: 00:00.10)
+00:55.797  render           | Rendering frame 9
+00:55.797  render           | Start rendering: Scene, ViewLayer
+00:55.797  render           | Engine: EEVEE
+00:56.032  render           | Fra: 9 | Rendering 1 / 48 samples
+00:59.063  render           | Fra: 9 | Rendering 25 / 48 samples
+01:02.110  render           | Fra: 9 | Rendering 48 / 48 samples
+01:02.250  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0009.jpg'
+01:02.250  render           | Time: 00:06.45 (Saving: 00:00.10)
+01:02.250  render           | Rendering frame 10
+01:02.250  render           | Start rendering: Scene, ViewLayer
+01:02.250  render           | Engine: EEVEE
+01:02.500  render           | Fra: 10 | Rendering 1 / 48 samples
+01:05.641  render           | Fra: 10 | Rendering 25 / 48 samples
+01:08.672  render           | Fra: 10 | Rendering 48 / 48 samples
+01:08.875  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0010.jpg'
+01:08.875  render           | Time: 00:06.61 (Saving: 00:00.16)
+01:08.875  render           | Rendering frame 11
+01:08.875  render           | Start rendering: Scene, ViewLayer
+01:08.875  render           | Engine: EEVEE
+01:09.141  render           | Fra: 11 | Rendering 1 / 48 samples
+01:12.250  render           | Fra: 11 | Rendering 25 / 48 samples
+01:15.172  render           | Fra: 11 | Rendering 48 / 48 samples
+01:15.344  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0011.jpg'
+01:15.344  render           | Time: 00:06.46 (Saving: 00:00.14)
+01:15.344  render           | Rendering frame 12
+01:15.344  render           | Start rendering: Scene, ViewLayer
+01:15.344  render           | Engine: EEVEE
+01:15.579  render           | Fra: 12 | Rendering 1 / 48 samples
+01:18.735  render           | Fra: 12 | Rendering 25 / 48 samples
+01:21.875  render           | Fra: 12 | Rendering 48 / 48 samples
+01:22.047  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0012.jpg'
+01:22.047  render           | Time: 00:06.69 (Saving: 00:00.12)
+01:22.047  render           | Rendering frame 13
+01:22.047  render           | Start rendering: Scene, ViewLayer
+01:22.047  render           | Engine: EEVEE
+01:22.297  render           | Fra: 13 | Rendering 1 / 48 samples
+01:25.454  render           | Fra: 13 | Rendering 25 / 48 samples
+01:28.594  render           | Fra: 13 | Rendering 48 / 48 samples
+01:28.750  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0013.jpg'
+01:28.750  render           | Time: 00:06.70 (Saving: 00:00.11)
+01:28.750  render           | Rendering frame 14
+01:28.750  render           | Start rendering: Scene, ViewLayer
+01:28.750  render           | Engine: EEVEE
+01:28.985  render           | Fra: 14 | Rendering 1 / 48 samples
+01:32.157  render           | Fra: 14 | Rendering 25 / 48 samples
+01:35.375  render           | Fra: 14 | Rendering 48 / 48 samples
+01:35.532  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0014.jpg'
+01:35.532  render           | Time: 00:06.78 (Saving: 00:00.12)
+01:35.532  render           | Rendering frame 15
+01:35.532  render           | Start rendering: Scene, ViewLayer
+01:35.532  render           | Engine: EEVEE
+01:35.782  render           | Fra: 15 | Rendering 1 / 48 samples
+01:38.750  render           | Fra: 15 | Rendering 25 / 48 samples
+01:41.704  render           | Fra: 15 | Rendering 48 / 48 samples
+01:41.829  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0015.jpg'
+01:41.829  render           | Time: 00:06.29 (Saving: 00:00.09)
+01:41.829  render           | Rendering frame 16
+01:41.829  render           | Start rendering: Scene, ViewLayer
+01:41.829  render           | Engine: EEVEE
+01:42.063  render           | Fra: 16 | Rendering 1 / 48 samples
+01:45.063  render           | Fra: 16 | Rendering 25 / 48 samples
+01:47.938  render           | Fra: 16 | Rendering 48 / 48 samples
+01:48.063  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0016.jpg'
+01:48.063  render           | Time: 00:06.24 (Saving: 00:00.09)
+01:48.063  render           | Rendering frame 17
+01:48.063  render           | Start rendering: Scene, ViewLayer
+01:48.063  render           | Engine: EEVEE
+01:48.297  render           | Fra: 17 | Rendering 1 / 48 samples
+01:51.485  render           | Fra: 17 | Rendering 25 / 48 samples
+01:54.375  render           | Fra: 17 | Rendering 48 / 48 samples
+01:54.500  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0017.jpg'
+01:54.500  render           | Time: 00:06.42 (Saving: 00:00.09)
+01:54.500  render           | Rendering frame 18
+01:54.500  render           | Start rendering: Scene, ViewLayer
+01:54.500  render           | Engine: EEVEE
+01:54.735  render           | Fra: 18 | Rendering 1 / 48 samples
+01:57.704  render           | Fra: 18 | Rendering 25 / 48 samples
+02:00.610  render           | Fra: 18 | Rendering 48 / 48 samples
+02:00.735  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0018.jpg'
+02:00.735  render           | Time: 00:06.23 (Saving: 00:00.09)
+02:00.735  render           | Rendering frame 19
+02:00.735  render           | Start rendering: Scene, ViewLayer
+02:00.735  render           | Engine: EEVEE
+02:00.969  render           | Fra: 19 | Rendering 1 / 48 samples
+02:04.016  render           | Fra: 19 | Rendering 25 / 48 samples
+02:07.063  render           | Fra: 19 | Rendering 48 / 48 samples
+02:07.188  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0019.jpg'
+02:07.188  render           | Time: 00:06.45 (Saving: 00:00.09)
+02:07.188  render           | Rendering frame 20
+02:07.188  render           | Start rendering: Scene, ViewLayer
+02:07.188  render           | Engine: EEVEE
+02:07.422  render           | Fra: 20 | Rendering 1 / 48 samples
+02:10.407  render           | Fra: 20 | Rendering 25 / 48 samples
+02:13.235  render           | Fra: 20 | Rendering 48 / 48 samples
+02:13.360  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0020.jpg'
+02:13.360  render           | Time: 00:06.17 (Saving: 00:00.10)
+02:13.360  render           | Rendering frame 21
+02:13.360  render           | Start rendering: Scene, ViewLayer
+02:13.360  render           | Engine: EEVEE
+02:13.594  render           | Fra: 21 | Rendering 1 / 48 samples
+02:16.610  render           | Fra: 21 | Rendering 25 / 48 samples
+02:19.532  render           | Fra: 21 | Rendering 48 / 48 samples
+02:19.813  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0021.jpg'
+02:19.813  render           | Time: 00:06.44 (Saving: 00:00.22)
+02:19.813  render           | Rendering frame 22
+02:19.813  render           | Start rendering: Scene, ViewLayer
+02:19.813  render           | Engine: EEVEE
+02:20.079  render           | Fra: 22 | Rendering 1 / 48 samples
+02:23.329  render           | Fra: 22 | Rendering 25 / 48 samples
+02:26.422  render           | Fra: 22 | Rendering 48 / 48 samples
+02:26.563  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0022.jpg'
+02:26.563  render           | Time: 00:06.75 (Saving: 00:00.11)
+02:26.563  render           | Rendering frame 23
+02:26.563  render           | Start rendering: Scene, ViewLayer
+02:26.563  render           | Engine: EEVEE
+02:26.813  render           | Fra: 23 | Rendering 1 / 48 samples
+02:30.079  render           | Fra: 23 | Rendering 25 / 48 samples
+02:33.157  render           | Fra: 23 | Rendering 48 / 48 samples
+02:33.282  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0023.jpg'
+02:33.282  render           | Time: 00:06.71 (Saving: 00:00.09)
+02:33.282  render           | Rendering frame 24
+02:33.282  render           | Start rendering: Scene, ViewLayer
+02:33.282  render           | Engine: EEVEE
+02:33.532  render           | Fra: 24 | Rendering 1 / 48 samples
+02:36.719  render           | Fra: 24 | Rendering 25 / 48 samples
+02:39.891  render           | Fra: 24 | Rendering 48 / 48 samples
+02:40.032  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0024.jpg'
+02:40.032  render           | Time: 00:06.75 (Saving: 00:00.10)
+02:40.032  render           | Rendering frame 25
+02:40.032  render           | Start rendering: Scene, ViewLayer
+02:40.032  render           | Engine: EEVEE
+02:40.297  render           | Fra: 25 | Rendering 1 / 48 samples
+02:43.532  render           | Fra: 25 | Rendering 25 / 48 samples
+02:46.547  render           | Fra: 25 | Rendering 48 / 48 samples
+02:46.672  render           | Saved: 'E:\PASTA DO JOTTA\VAGAS+Linkedin\capa_cavaleiro\frames\f_0025.jpg'
+02:46.672  render           | Time: 00:06.63 (Saving: 00:00.09)
+02:46.672  render           | Rendering frame 26
+02:46.672  render           | Start rendering: Scene, ViewLayer
+02:46.672  render           | Engine: EEVEE
+02:46.922  render           | Fra: 26 | Rendering 1 / 48 samples
+02:50.250  render           | Fra: 26 | Rendering 25 / 48 samples
