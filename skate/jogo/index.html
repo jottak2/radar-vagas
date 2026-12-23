@@ -206,6 +206,7 @@ const engine = new Engine(GODOT_CONFIG);
 	const ease = (t) => t * t * (3 - 2 * t);
 	let alvo = 0, atual = 0, pulo = 0;
 	function desenha(ts) {
+		if (!initializing || !el('ld-shape')) return;   // o jogo já abriu: a tela de carregamento saiu
 		atual += (alvo - atual) * 0.08;
 		if (alvo - atual < 0.05) atual = alvo;
 		const p = atual / 100;
@@ -223,6 +224,13 @@ const engine = new Engine(GODOT_CONFIG);
 		if (initializing) requestAnimationFrame(desenha);
 	}
 	requestAnimationFrame(desenha);
+	// enquanto o jogo abre (depois de baixar), o número continua andando devagar até 99%, pra não parecer travado
+	let sobe = 0, parado = 0;
+	function abrindo() {
+		if (sobe) return;
+		el('ld-txt').textContent = 'Abrindo a pasta';
+		sobe = setInterval(() => { alvo = Math.min(99, alvo + Math.max(0.15, (99 - alvo) * 0.04)); }, 200);
+	}
 	function setCarregado(v, txt) { alvo = Math.max(alvo, Math.min(100, v)); if (txt) el('ld-txt').textContent = txt; }
 
 	const missing = Engine.getMissingFeatures({
@@ -265,14 +273,18 @@ const engine = new Engine(GODOT_CONFIG);
 		engine.startGame({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
-					// baixar vai até 95%; os últimos 5% são o jogo abrindo
-					setCarregado((current / total) * 95, current >= total ? 'Abrindo a pasta' : 'Carregando o rolê');
+					// baixar vai até 90%; depois o jogo ainda precisa abrir (alguns segundos)
+					setCarregado((current / total) * 90);
+					// terminou de baixar (ou parou de chegar dado): começa a fase "abrindo"
+					clearTimeout(parado);
+					if (current / total >= 0.97) abrindo(); else parado = setTimeout(abrindo, 1500);
 				}
 			},
 		}).then(() => {
+			clearInterval(sobe); clearTimeout(parado);
 			setCarregado(100, 'Partiu!');
-			setTimeout(() => setStatusMode('hidden'), 350);
-		}, displayFailureNotice);
+			setTimeout(() => setStatusMode('hidden'), 700);
+		}, (err) => { clearInterval(sobe); displayFailureNotice(err); });
 	}
 }());
 		</script>
