@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skate na rua 3D</title>
+<title>Skate na rua</title>
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/icone-64.png">
 <link rel="preload" as="font" href="../assets/sedgwick-ave-display.woff2" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com">
@@ -49,7 +49,7 @@ h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
   <a href="../">← Radar de vagas</a><span>Jottak2 · um rolê em São Paulo</span>
 </header>
 <div class="head">
-  <p>Shape no pé, mochila nas costas. Agora em 3D.</p>
+  <p>Shape no pé, mochila nas costas.</p>
   <h1>Skate na rua<sup>®</sup></h1>
 </div>
 <style>
@@ -63,7 +63,7 @@ h1 sup{font-size:.32em;color:var(--red);vertical-align:top;margin-left:4px}
 .tip{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin:10px 0 0;font-family:var(--cond);text-transform:uppercase;letter-spacing:.04em}
 </style>
 <div class="game" id="game">
-  <button class="capa" id="capa" type="button"><div><b>Toque pra carregar</b><span>Jogo 3D · cerca de 20 MB · funciona melhor no computador</span></div></button>
+  <button class="capa" id="capa" type="button"><div><b>Toque pra carregar</b><span>Cerca de 20 MB · funciona melhor no computador</span></div></button>
 </div>
 <p class="tip"><span>W ou Espaço pula (segure pra subir mais) · S ou ↓ agacha · P pausa · M som.</span><span>No celular: toque à direita pra pular e segure à esquerda pra agachar.</span></p>
 <style>
@@ -155,7 +155,7 @@ footer{margin-top:36px;display:flex;justify-content:space-between;gap:12px;flex-
 <footer><span>Cada tombo é só o rascunho do próximo ollie.</span><span>Pule cones, tambores, sacos, caixotes e cavaletes. Abaixe dos pombos.</span></footer>
 </div>
 <script>
-document.getElementById('capa').addEventListener('click',()=>{const f=document.createElement('iframe');f.id='jogo';f.src='jogo/index.html';f.title='Jogo Skate na rua 3D';f.allow='autoplay; fullscreen';
+document.getElementById('capa').addEventListener('click',()=>{const f=document.createElement('iframe');f.id='jogo';f.src='jogo/index.html';f.title='Jogo Skate na rua';f.allow='autoplay; fullscreen';
   const g=document.getElementById('game');g.innerHTML='';g.appendChild(f);setTimeout(()=>f.focus(),50);window.dispatchEvent(new Event('jogo'))});
 </script>
 <script src="musica.js?v=9"></script>
