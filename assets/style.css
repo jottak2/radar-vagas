@@ -920,3 +920,5 @@ html, body { overflow-x: clip; }
 @media (max-width: 700px) { .c-seta-g { width: 40px; height: 70px; } .c-ant { left: 4px; } .c-prox { right: 4px; } }
 
 .carta .tag.destaque { background: #f2c230; color: #1a1209; box-shadow: none; }
+/* a figurinha (invisível na cartela do meio) não pode tampar os cliques do "Abrir vaga" e do "Me candidatei" */
+.carta-fig { pointer-events: none; }
