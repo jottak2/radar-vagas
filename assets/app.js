@@ -153,7 +153,7 @@
         '<label class="check"><input type="checkbox" data-id="' + esc(idDe(v)) + '"' + (marcou ? " checked" : "") +
         '><span class="caixa" aria-hidden="true"></span><span>Me candidatei</span></label>' +
       "</div></div>" +
-      '<div class="carta-fig" aria-hidden="true"><img src="assets/samurai/fig/' + (i % 4 + 1) + '.webp" alt="" loading="lazy"></div>' +
+      '<div class="carta-fig" aria-hidden="true"><img src="assets/samurai/fig/' + (i % 8 + 1) + '.webp" alt="" loading="lazy"></div>' +
       "</article>";
   }
 

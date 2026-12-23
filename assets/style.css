@@ -883,3 +883,16 @@ html, body { overflow-x: clip; }
 }
 @media (prefers-reduced-motion: reduce) { .baralho .card.carta { transition: none; } .baralho .card.carta.passou { animation: none; } }
 .carta .card-acoes .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; line-height: 1; }
+
+/* palco das cartelas ocupando a tela inteira */
+.cartas-sec { padding-bottom: 40px; }
+.palco-cartas { height: 100vh; height: 100svh; min-height: 620px; margin-top: 0; }
+.baralho .card.carta { --cw: min(560px, 84vw, 60vh); --ch: min(780px, 74vh);
+  width: var(--cw); height: var(--ch); margin: calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2); }
+.carta h3 { font-size: clamp(24px, 2.6vw, 34px); }
+.carta .obs { font-size: 14.5px; -webkit-line-clamp: 10; }
+.carta-info { padding: 30px 30px 26px; gap: 14px; }
+.carta-n { font-size: 84px; }
+.carta-fig img { object-fit: cover; object-position: 50% 60%; }
+.cartas-ctrl { margin-top: calc(-13vh + 12px); position: relative; z-index: 150; }
+@media (max-width: 700px) { .baralho .card.carta { --ch: min(780px, 70vh); } .cartas-ctrl { margin-top: calc(-15vh + 10px); } }

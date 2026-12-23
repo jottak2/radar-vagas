@@ -7,7 +7,7 @@
   var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function medidas() {
-    var w = Math.min(420, innerWidth * .8);
+    var w = Math.min(560, innerWidth * .84, innerHeight * .62);
     return { w: w, perto: w * (innerWidth < 700 ? .6 : .8), passo: w * (innerWidth < 700 ? .16 : .38) };
   }
   function posiciona() {
@@ -30,7 +30,7 @@
     var v = (window.__listaVagas || [])[atual];
     $("c-titulo").textContent = v ? v.vaga : "—";
     $("c-pos").textContent = cartas.length ? String(atual + 1).padStart(2, "0") + " / " + String(cartas.length).padStart(2, "0") + (v ? " · " + v.empresa : "") : "";
-    $("c-mini").src = "assets/samurai/fig/" + (atual % 4 + 1) + ".webp";
+    $("c-mini").src = "assets/samurai/fig/" + (atual % 8 + 1) + ".webp";
     $("c-ant").disabled = atual <= 0; $("c-prox").disabled = atual >= cartas.length - 1;
     var pontos = $("c-pontos"), n = cartas.length, ini = Math.max(0, Math.min(atual - 3, n - 7)), html = "";
     for (var k = ini; k < Math.min(n, ini + 7); k++) html += '<i class="' + (k === atual ? "on" : "") + '"></i>';
@@ -50,8 +50,8 @@
       var c = e.target.closest(".carta"); if (!c || c.classList.contains("centro")) return;
       e.preventDefault(); vai(cartas.indexOf(c));
     });
-    document.querySelectorAll(".cartas-filtros .filter").forEach(function (b) { b.addEventListener("click", function () { atual = 0; }); });
-    $("busca").addEventListener("input", function () { atual = 0; });
+    document.querySelectorAll(".cartas-filtros .filter").forEach(function (b) { b.addEventListener("click", function () { atual = 0; window.cartasAtualiza(); }); });
+    $("busca").addEventListener("input", function () { atual = 0; window.cartasAtualiza(); });
     addEventListener("keydown", function (e) {
       if (e.target.closest && e.target.closest("input, textarea")) return;
       var r = sec.getBoundingClientRect(); if (r.top > innerHeight * .6 || r.bottom < innerHeight * .4) return;
