@@ -90,7 +90,7 @@ body {
 	z-index: 1;
 }
 
-/* ---------- carregamento: o skate vira uma pasta, de 0 a 100% ---------- */
+/* ---------- carregamento: o skate rodando, de 0 a 100% ---------- */
 #status { background: #161414; }
 .ld { display: flex; flex-direction: column; align-items: center; gap: 18px; font-family: 'Arial Black', 'Arial', sans-serif; color: #e9e3d3; user-select: none; }
 .ld svg { width: min(46vw, 260px); height: auto; overflow: visible; }
@@ -195,7 +195,7 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 
 
-	/* animação de carregamento: o skate rola e, conforme carrega, vira uma pasta */
+	/* animação de carregamento: só o skate rodando até 100% */
 	const SKATE = [[20,50],[40,64],[160,64],[180,50],[184,54],[164,72],[36,72],[16,54]];
 	const PASTA = [[30,26],[82,26],[94,40],[170,40],[170,70],[170,104],[30,104],[30,64]];
 	const ABA_S = [[40,64],[40,64],[60,64],[60,64]], ABA_P = [[30,26],[82,26],[94,40],[30,40]];
@@ -210,7 +210,7 @@ const engine = new Engine(GODOT_CONFIG);
 		atual += (alvo - atual) * 0.08;
 		if (alvo - atual < 0.05) atual = alvo;
 		const p = atual / 100;
-		const m = ease(Math.min(1, Math.max(0, (p - 0.2) / 0.75)));      // a transformação acontece de 20% a 95%
+		const m = 0;                                                      // o skate não vira mais pasta
 		const quica = (1 - m) * Math.abs(Math.sin(ts / 260)) * 4;          // o skate quica enquanto rola
 		el('ld-shape').setAttribute('points', pts(lerp(SKATE, PASTA, m)));
 		el('ld-aba').setAttribute('points', pts(lerp(ABA_S, ABA_P, m)));
@@ -228,8 +228,7 @@ const engine = new Engine(GODOT_CONFIG);
 	let sobe = 0, parado = 0;
 	function abrindo() {
 		if (sobe) return;
-		el('ld-txt').textContent = 'Abrindo a pasta';
-		sobe = setInterval(() => { alvo = Math.min(99, alvo + Math.max(0.15, (99 - alvo) * 0.04)); }, 200);
+				sobe = setInterval(() => { alvo = Math.min(99, alvo + Math.max(0.15, (99 - alvo) * 0.04)); }, 200);
 	}
 	function setCarregado(v, txt) { alvo = Math.max(alvo, Math.min(100, v)); if (txt) el('ld-txt').textContent = txt; }
 

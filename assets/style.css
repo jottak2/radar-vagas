@@ -936,7 +936,7 @@ html, body { overflow-x: clip; }
 .jogo-ctrl.pronto .jc-tela { filter: drop-shadow(0 0 28px rgba(242, 194, 48, .35)) drop-shadow(0 0 60px rgba(227, 33, 28, .35)); animation: jc-pulsa 2.4s ease-in-out infinite; }
 @keyframes jc-pulsa { 50% { filter: drop-shadow(0 0 40px rgba(242, 194, 48, .55)) drop-shadow(0 0 90px rgba(227, 33, 28, .5)); } }
 .jc-alvo { position: absolute; z-index: 2; left: 22%; right: 22%; top: 34vh; bottom: 12vh; border-radius: 40%; pointer-events: none; }
-.jogo-ctrl.pronto .jc-alvo { pointer-events: auto; cursor: pointer; }
+.jogo-ctrl.pronto .jc-alvo { pointer-events: auto; cursor: pointer; touch-action: pan-y; }
 .jogo-ctrl.pronto .jc-palco:hover .jc-tela, .jogo-ctrl.pronto .jc-alvo:focus-visible ~ .jc-tela { transform: scale(1.025); }
 .jc-alvo:focus-visible { outline: 2px solid var(--ouro); outline-offset: 6px; }
 .jc-dica { position: absolute; z-index: 3; left: 0; right: 0; bottom: 5vh; margin: 0; text-align: center; pointer-events: none; opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .4s; }
