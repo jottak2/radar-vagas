@@ -21,7 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=49">
+  <link rel="stylesheet" href="assets/style.css?v=50">
+  <link rel="stylesheet" href="assets/ronin.css?v=1">
 </head>
 <body>
   <a class="pular" href="#vagas">Pular para as vagas</a>
@@ -36,7 +37,7 @@
       <nav class="nav-links" id="nav-links" aria-label="Menu principal">
         <a href="#vagas" class="ativo" aria-current="true">Vagas</a>
         <a href="#como">Como funciona</a>
-        <a class="nav-jogo" href="game/">Jogo</a>
+        <a class="nav-jogo" href="#jogo">Jogo</a>
       </nav>
       <div class="nav-icones">
         <a class="nav-ico px-corte" href="https://www.linkedin.com/in/jottak2/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
@@ -45,7 +46,7 @@
         <a class="nav-ico px-corte" href="https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo" target="_blank" rel="noopener" aria-label="Planilha de vagas" title="Planilha de vagas">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1 2v3h4V5H5Zm6 0v3h8V5h-8Zm-6 5v3h4v-3H5Zm6 0v3h8v-3h-8Zm-6 5v4h4v-4H5Zm6 0v4h8v-4h-8Z"/></svg>
         </a>
-        <a class="nav-ico px-corte" href="game/" aria-label="Jogo" title="Jogo">
+        <a class="nav-ico px-corte" href="#jogo" aria-label="Jogo" title="Jogo">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7h9a5.5 5.5 0 0 1 5.4 6.6l-.7 3.4a2.4 2.4 0 0 1-4.2 1L15.2 16H8.8L7 18a2.4 2.4 0 0 1-4.2-1l-.7-3.4A5.5 5.5 0 0 1 7.5 7Zm-.5 3v1.5H5.5V13H7v1.5h1.5V13H10v-1.5H8.5V10H7Zm9.25.25a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm-2 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>
         </a>
         <button class="nav-menu px-corte" id="nav-menu" aria-expanded="false" aria-controls="nav-links">Menu</button>
@@ -142,14 +143,39 @@
       </div>
     </section>
 
-    <!-- JOGO: o controle chega desmontado, se monta com a rolagem e, montado, abre o jogo -->
-    <section class="jogo-ctrl" id="jogo">
-      <div class="jc-palco">
-        <h2 class="sr-only">Skate na rua</h2>
-        <canvas class="jc-tela" id="jc-tela" role="img" aria-label="Controle dourado se montando peça por peça"></canvas>
-        <a class="jc-alvo" id="jc-alvo" href="game/" aria-label="Conhecer o controle RONIN" tabindex="-1"></a>
-        <p class="jc-dica" id="jc-dica"><span>Clique no controle para abrir</span></p>
-        <a class="jc-link" href="skate/">Jogar Skate na rua <span aria-hidden="true">→</span></a>
+    <!-- JOGO: o controle RONIN gira e desmonta com a rolagem; depois os projetos e, no fim, o botão Jogar -->
+    <section class="rn" id="jogo" aria-label="Jogo">
+      <div class="rn-palco" id="rn-palco">
+        <div class="rn-cena" id="rn-cena">
+          <canvas id="rn-tela" role="img" aria-label="Controle dourado RONIN girando e se desmontando peça por peça"></canvas>
+          <canvas id="rn-aneis" aria-hidden="true"></canvas>
+          <svg id="rn-linhas" aria-hidden="true"></svg>
+          <p class="rn-pct" id="rn-pct" aria-hidden="true">0%</p>
+          <div class="rn-capa" id="rn-capa">
+            <h2 class="rn-marca">R<i></i>NIN</h2>
+            <div class="rn-sob"><p>O controle forjado em ouro velho, lona e couro. Feito para durar mais que o seu save.</p><span class="rn-rola">Role para girar</span></div>
+          </div>
+          <div class="rn-bat rn-b1 rn-vidro" id="rn-b1">Precisão</div>
+          <div class="rn-bat rn-b2 rn-vidro" id="rn-b2">Controle</div>
+          <div class="rn-bat rn-b3" id="rn-b3"><h2>Cada risco conta uma partida.</h2><p>Placa de metal dourado envelhecido, gatilhos escovados e um botão central que acende quando ele liga.</p></div>
+          <div class="rn-bat rn-b4" id="rn-b4"><h2>Agora, por dentro.</h2><p>Continue rolando: o controle abre e mostra peça por peça.</p></div>
+          <p class="rn-palavras" id="rn-palavras">Precisão<br>Foco<br>Controle<br>Movimento</p>
+          <div class="rn-cards" id="rn-cards"></div>
+        </div>
+      </div>
+      <div class="rn-projs" id="projetos">
+        <div class="rn-in">
+          <h2>Projetos</h2>
+          <p class="rn-lead">Do key visual à campanha inteira. Clique para abrir o projeto no portfólio.</p>
+          <ul class="rn-lista" id="rn-lista"></ul>
+        </div>
+      </div>
+      <div class="rn-fim">
+        <div class="rn-in">
+          <p class="rn-marca" aria-hidden="true">R<i></i>NIN</p>
+          <p>Montado, desmontado, entendido. Agora é com você.</p>
+          <a class="rn-jogar" href="skate/">Jogar ▶</a>
+        </div>
       </div>
     </section>
 
@@ -167,6 +193,10 @@
   <script src="assets/app.js?v=42"></script>
   <script src="assets/trono.js?v=1" defer></script>
   <script src="assets/parallax.js?v=1" defer></script>
-  <script src="assets/controle.js?v=3" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="assets/ronin.js?v=1" defer></script>
 </body>
 </html>
