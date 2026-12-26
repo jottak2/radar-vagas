@@ -16,25 +16,6 @@
     { n: "07", t: "Motores de vibração", d: "Dois motores que fazem você sentir cada impacto na mão.", x: .727, y: .563, lado: "d" },
     { n: "08", t: "Pegadores de lona", d: "Tiras de couro costuradas e fivela de aço para firmar a pegada.", x: .816, y: .69, lado: "d" }
   ];
-  var PORTFOLIO = "https://portfolio-jotta-omega.vercel.app/projeto/";
-  var PROJETOS = [
-    ["A Reforma do Brasil", "MIP · Movimento Iniciativa Popular", "a-reforma-do-brasil"],
-    ["Pulsar", "Biolab&Co · pela AR Propaganda", "pulsar-biolab"],
-    ["Sarcoplex e Forceplex", "Biolab&Co · pela AR Propaganda", "sarcoplex-biolab"],
-    ["Integralmédica Whey", "Integralmédica", "integralmedica"],
-    ["Serra da Lua", "Biojoias artesanais", "serra-da-lua"],
-    ["João e Maria Bebê", "Cimed · projeto conceitual", "joao-e-maria-bebe"],
-    ["Floratta Red", "Projeto conceitual", "ritmo-da-cor"],
-    ["Havaianas Canarinho", "Projeto conceitual", "havaianas-canarinho"],
-    ["Nescau Boost", "Projeto conceitual", "nescau-boost"],
-    ["Ofie", "Projeto de estudo", "ofie"],
-    ["Yogurt Cream Strawberry", "Direção de arte", "novo-trabalho-4"]
-  ];
-  var esc = function (t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
-  document.getElementById("rn-lista").innerHTML = PROJETOS.map(function (p) {
-    return '<li><a href="' + PORTFOLIO + p[2] + '" target="_blank" rel="noopener"><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></a></li>';
-  }).join("");
-
   var cena = document.getElementById("rn-cena"), tela = document.getElementById("rn-tela"), ctx = tela.getContext("2d");
   var svg = document.getElementById("rn-linhas"), caixaCards = document.getElementById("rn-cards");
   caixaCards.innerHTML = PECAS.map(function (p, i) {
@@ -201,7 +182,7 @@
   function faixa(p, a, b) { return Math.min(1, Math.max(0, (p - a) / (b - a))); }
   function sino(p, a, b, m) { m = m || .25; var t = faixa(p, a, b); return Math.min(1, t / m, (1 - t) / m); }
   var el = function (id) { return document.getElementById(id); };
-  var capa = el("rn-capa"), b1 = el("rn-b1"), b2 = el("rn-b2"), b3 = el("rn-b3"), b4 = el("rn-b4"), pal = el("rn-palavras");
+  var jogar = el("rn-jogar"), capa = el("rn-capa"), b1 = el("rn-b1"), b2 = el("rn-b2"), b3 = el("rn-b3"), b4 = el("rn-b4"), pal = el("rn-palavras");
   var V0 = .05, V1 = .80;
   function atualiza(p) {
     var f = Math.round(faixa(p, V0, V1) * (N - 1));
@@ -216,7 +197,7 @@
     b3.style.opacity = a3; b3.style.transform = "translate(-50%," + (1 - a3) * 24 + "px)";
     b4.style.opacity = a4; b4.style.transform = "translate(-50%," + (1 - a4) * 24 + "px)";
     pal.style.opacity = sino(p, .06, .78, .08) * .9;
-    var H0 = .84, H1 = .98;
+    var H0 = .84, H1 = .96;
     PECAS.forEach(function (_, i) {
       if (celular) {
         var fatia = (H1 - H0 + .04) / PECAS.length, a = H0 - .02 + i * fatia;
@@ -224,14 +205,14 @@
         if (i === PECAS.length - 1 && p > a + fatia * .5) vis[i] = 1;
       } else { var a0 = H0 + i * (H1 - H0) / PECAS.length; vis[i] = faixa(p, a0, a0 + .02); }
     });
+    // no fim de tudo, só o botão Jogar
+    var aj = faixa(p, .975, .995);
+    jogar.style.opacity = aj; jogar.style.visibility = aj > .02 ? "visible" : "hidden";
+    jogar.style.transform = "translate(-50%," + (1 - aj) * 18 + "px) scale(" + (.92 + .08 * aj) + ")";
     aneis.set(faixa(p, 0, V1), 1 - faixa(p, .80, .86) * .75);
     if (mudou || p > .8) desenha();
   }
   ScrollTrigger.create({ trigger: "#rn-palco", start: "top top", end: "bottom bottom", scrub: true, onUpdate: function (s) { atualiza(s.progress); } });
-  gsap.utils.toArray(".rn-lista li").forEach(function (li) {
-    gsap.from(li, { y: 40, opacity: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: li, start: "top 92%" } });
-  });
-  gsap.from(".rn-fim .rn-in", { y: 60, opacity: 0, scale: .94, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: ".rn-fim", start: "top 70%" } });
   addEventListener("resize", function () { medidas(); ScrollTrigger.refresh(); });
   addEventListener("load", function () { ScrollTrigger.refresh(); });
   medidas(); atualiza(0);

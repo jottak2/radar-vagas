@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=50">
-  <link rel="stylesheet" href="assets/ronin.css?v=1">
+  <link rel="stylesheet" href="assets/ronin.css?v=2">
 </head>
 <body>
   <a class="pular" href="#vagas">Pular para as vagas</a>
@@ -143,7 +143,7 @@
       </div>
     </section>
 
-    <!-- JOGO: o controle RONIN gira e desmonta com a rolagem; depois os projetos e, no fim, o botão Jogar -->
+    <!-- JOGO: o controle RONIN gira e desmonta com a rolagem; no fim aparece o botão Jogar -->
     <section class="rn" id="jogo" aria-label="Jogo">
       <div class="rn-palco" id="rn-palco">
         <div class="rn-cena" id="rn-cena">
@@ -161,20 +161,7 @@
           <div class="rn-bat rn-b4" id="rn-b4"><h2>Agora, por dentro.</h2><p>Continue rolando: o controle abre e mostra peça por peça.</p></div>
           <p class="rn-palavras" id="rn-palavras">Precisão<br>Foco<br>Controle<br>Movimento</p>
           <div class="rn-cards" id="rn-cards"></div>
-        </div>
-      </div>
-      <div class="rn-projs" id="projetos">
-        <div class="rn-in">
-          <h2>Projetos</h2>
-          <p class="rn-lead">Do key visual à campanha inteira. Clique para abrir o projeto no portfólio.</p>
-          <ul class="rn-lista" id="rn-lista"></ul>
-        </div>
-      </div>
-      <div class="rn-fim">
-        <div class="rn-in">
-          <p class="rn-marca" aria-hidden="true">R<i></i>NIN</p>
-          <p>Montado, desmontado, entendido. Agora é com você.</p>
-          <a class="rn-jogar" href="skate/">Jogar ▶</a>
+          <a class="rn-jogar" id="rn-jogar" href="skate/">Jogar ▶</a>
         </div>
       </div>
     </section>
@@ -197,6 +184,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="assets/ronin.js?v=1" defer></script>
+  <script src="assets/ronin.js?v=2" defer></script>
 </body>
 </html>
