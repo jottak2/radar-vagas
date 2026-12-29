@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-29T08:46:31-03:00",
+  "atualizadoEm": "2026-12-29T14:26:12-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -913,6 +913,30 @@ window.VAGAS_DATA = {
       "obs": "Nectar Jobs. PJ, R$ 4.000 a R$ 5.000. Peças para redes sociais, campanhas de matrícula, uniformes, eventos e apresentações. Pede portfólio, Adobe e/ou Canva, início imediato. Nível não informado. Escola de futebol (in-house).",
       "tipo": "Designer Gráfico",
       "publicada": "2026-12-27",
+      "agencia": "Empresa (in-house)"
+    },
+    {
+      "vaga": "Designer Gráfico (PJ)",
+      "empresa": "Lopes Consultoria Imobiliária",
+      "local": "São Paulo – Presencial",
+      "aderencia": "Alta",
+      "status": "A candidatar",
+      "link": "https://vagaslopes.gupy.io/job/eyJqb2JJZCI6MTMwNzgwMDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+      "obs": "Gupy. PJ (prestação de serviços para o Marketing), salário não informado. Campanhas institucionais, comerciais e promocionais, social (posts, stories, reels, carrosséis), mídia paga, apresentações e impressos. Inscrições até 26/02/2027. Nível não informado.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-29",
+      "agencia": "Empresa (in-house)"
+    },
+    {
+      "vaga": "Designer Gráfico",
+      "empresa": "Sunguider e Mega Group",
+      "local": "São Paulo – Presencial",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://sunguider.gupy.io/job/eyJqb2JJZCI6MTMwNzkxNTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+      "obs": "Gupy. Efetivo (CLT), salário não informado. Campanhas e peças publicitárias, embalagens, banners e imagens para Amazon e marketplaces, criativos de Ads e social, catálogos e PDV. Benefícios: plano de saúde e odontológico, Wellhub, restaurante no local, estacionamento, VT. Nível não informado.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-28",
       "agencia": "Empresa (in-house)"
     }
   ]
