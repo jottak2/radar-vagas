@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-28T08:51:11-03:00",
+  "atualizadoEm": "2026-12-29T08:46:31-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -902,6 +902,18 @@ window.VAGAS_DATA = {
       "tipo": "Designer Sênior",
       "publicada": "2026-12-21",
       "agencia": "Média"
+    },
+    {
+      "vaga": "Designer",
+      "empresa": "ESP – Evolution Soccer Program",
+      "local": "São Paulo (Rua Fernandes Borges) – Presencial",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://nectarjobs.com/jobs/designer-at-esp-evolution-soccer-program-sao-paulo-94321312",
+      "obs": "Nectar Jobs. PJ, R$ 4.000 a R$ 5.000. Peças para redes sociais, campanhas de matrícula, uniformes, eventos e apresentações. Pede portfólio, Adobe e/ou Canva, início imediato. Nível não informado. Escola de futebol (in-house).",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-27",
+      "agencia": "Empresa (in-house)"
     }
   ]
 };
