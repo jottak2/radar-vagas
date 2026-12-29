@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2026-12-29T14:26:12-03:00",
+  "atualizadoEm": "2026-12-29T14:32:41-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -937,6 +937,18 @@ window.VAGAS_DATA = {
       "obs": "Gupy. Efetivo (CLT), salário não informado. Campanhas e peças publicitárias, embalagens, banners e imagens para Amazon e marketplaces, criativos de Ads e social, catálogos e PDV. Benefícios: plano de saúde e odontológico, Wellhub, restaurante no local, estacionamento, VT. Nível não informado.",
       "tipo": "Designer Gráfico",
       "publicada": "2026-12-28",
+      "agencia": "Empresa (in-house)"
+    },
+    {
+      "vaga": "Designer Gráfico",
+      "empresa": "Atrox Casual Club",
+      "local": "São Paulo – Presencial",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.catho.com.br/vagas/designer-grafico/39744899",
+      "obs": "Catho. CLT (efetivo), salário a combinar, seg–sex 9h–18h. Artes para campanhas promocionais de varejo, identidade visual de produtos, redes sociais e sinalização de PDV. Pede experiência em varejo; vídeo/animação básicos são desejáveis. Nível não informado.",
+      "tipo": "Designer Gráfico",
+      "publicada": "2026-12-18",
       "agencia": "Empresa (in-house)"
     }
   ]
