@@ -1,6 +1,6 @@
 /* Gerado automaticamente por scripts/gerar_vagas.py. Não edite à mão. */
 window.VAGAS_DATA = {
-  "atualizadoEm": "2027-01-01T08:45:22-03:00",
+  "atualizadoEm": "2027-01-01T08:45:52-03:00",
   "planilhaUrl": "https://claude.ai/artifact/SMu9EpjfEewV5nqZhCjUuo",
   "vagas": [
     {
@@ -949,6 +949,18 @@ window.VAGAS_DATA = {
       "obs": "Catho. CLT (efetivo), salário a combinar, seg–sex 9h–18h. Artes para campanhas promocionais de varejo, identidade visual de produtos, redes sociais e sinalização de PDV. Pede experiência em varejo; vídeo/animação básicos são desejáveis. Nível não informado.",
       "tipo": "Designer Gráfico",
       "publicada": "2026-12-18",
+      "agencia": "Empresa (in-house)"
+    },
+    {
+      "vaga": "Designer Pleno",
+      "empresa": "Vero RH (consultoria de RH; cliente do setor financeiro)",
+      "local": "São Paulo (Itaim Bibi) – Presencial",
+      "aderencia": "Média",
+      "status": "A candidatar",
+      "link": "https://www.empregos.com.br/vaga/12122370/designer-em-sao-paulo-sp",
+      "obs": "Empregos.com.br. CLT, salário a combinar. Peças para campanhas pagas e redes sociais, vídeo (Premiere/After), landing pages e e-mail; pede também UX, Figma e noções de gravação de podcast/lives. Sem exigência de idioma.",
+      "tipo": "Designer Pleno",
+      "publicada": "2026-12-31",
       "agencia": "Empresa (in-house)"
     }
   ]
